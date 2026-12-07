@@ -1,0 +1,34 @@
+default: [service-info]
+services:
+  documents: [documents, service-info]
+  accounts: [accounts]
+  authentication: [authentication, service-info]
+  geoip: [geoip, service-info]
+  graph: [graph]
+  listings: [listings]
+  profiles: [profiles, service-info]
+
+# Each entry names a policy file and the operations that its wildcard rules can cover.
+policies:
+  documents:
+    DocumentBytes: [upload, download, operatorList, operatorDownload]
+  service-info:
+    ServiceInfo: [read]
+  accounts:
+    Registration: [createPassword, createOAuth, activate, requestPasswordReset, resetPassword]
+    EmailVerification: [redeem]
+    SessionAccount: [lookup]
+    AccountEmails: [discover, emails.read, emails.add, emails.makePrimary]
+  authentication:
+    Credential: [ensurePassword, ensureOAuthIdentity, issuePasswordReset, resetPassword]
+    RegistrationPrincipal: [activate]
+    BrowserSession: [create, resolve, revoke]
+  geoip:
+    GeoIpLocation: [lookup]
+  graph:
+    Graph: [read, status]
+  listings:
+    ServiceInfo: [read]
+    SavedListing: [read]
+  profiles:
+    PersonalProfile: [provision, readName, updateName]

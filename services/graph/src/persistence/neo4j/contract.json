@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "label": "GraphResource",
+      "key": "key",
+      "properties": {
+        "key": "string",
+        "kind": "string",
+        "id": "UUID string"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "owns",
+      "from": "GraphResource",
+      "to": "GraphResource",
+      "key": "source"
+    },
+    {
+      "type": "owned_by",
+      "from": "GraphResource",
+      "to": "GraphResource",
+      "key": "source"
+    }
+  ],
+  "relationshipProperties": {
+    "source": "source record key"
+  },
+  "rules": [
+    "Graph labels its resources Account or Profile. A Profile source projects Account-owns-Profile and Profile-owned_by-Account atomically."
+  ]
+}

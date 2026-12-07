@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 export function ListingLoading() {
   return (
     <div className="loading-state" aria-busy="true" aria-label="Listing loading">
@@ -9,6 +10,6 @@ export function ListingLoading() {
 }
 
 export function ListingNotFound() {
-  return <section className="empty-state"><span className="eyebrow muted">Listing unavailable</span><h1>This home could not be found.</h1><p className="muted">It may no longer be listed. Explore homes to find another place.</p><a className="button button-primary" href="/listings">Back to Homes</a></section>
+  return <section className="empty-state"><span className="eyebrow muted">Listing unavailable</span><h1>This home could not be found.</h1><p className="muted">It may no longer be listed. Explore homes to find another place.</p><Link className="button button-primary" to="/listings">Back to Homes</Link></section>
 }
 

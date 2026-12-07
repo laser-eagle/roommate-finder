@@ -1,0 +1,24 @@
+services:
+  sql:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: ${GRAPH_TEST_PASSWORD:?}
+    ports: ["127.0.0.1::5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 40
+  neo:
+    image: neo4j:2026.10.2
+    environment:
+      NEO4J_AUTH: none
+      NEO4J_server_memory_heap_initial__size: 128m
+      NEO4J_server_memory_heap_max__size: 256m
+      NEO4J_server_memory_pagecache_size: 128m
+    ports: ["127.0.0.1::7687"]
+    healthcheck:
+      test: ["CMD", "cypher-shell", "RETURN 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 20

@@ -1,0 +1,18 @@
+{
+  "role": "roommate_organizations_runtime",
+  "privileges": [
+    {
+      "resource": {
+        "db": "roommate_organizations",
+        "collection": "business_profile"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    }
+  ],
+  "roles": []
+}

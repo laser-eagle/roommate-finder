@@ -1,6 +1,7 @@
+import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
-import { SiteHeader } from '../../components/SiteHeader/SiteHeader'
 import { Icon } from '../../components/Icon'
+import { managerCreateListingPath } from '../listing-create/route'
 import { ManagerListings } from './ManagerListings'
 import type { ListingFilter } from './ManagerListings'
 import { ManagerInbox, ManagerTours, ListingReadiness } from './ManagerActivity'
@@ -9,19 +10,20 @@ import { ManagerWorkspace } from './ManagerWorkspace'
 import { operationsInquiries, operationsListings, operationsTours } from './operations.data'
 import { initialInquiries, initialListings, initialTours } from './managers.mock'
 import type { ManagedListing, ManagerDialog as DialogState } from './managers.mock'
-import { useSavedHomes } from '../discovery/useSavedHomes'
 import './ManagersView.css'
 
-export function ManagersView() {
-  const workspace = window.location.pathname.replace(/\/+$/, '').startsWith('/managers/') || new URLSearchParams(window.location.search).get('view') === 'workspace'
-  const [listings, setListings] = useState(() => structuredClone(workspace ? operationsListings : initialListings))
+export function ManagersView({ workspace, initialDraft }: { workspace: boolean; initialDraft?: ManagedListing | null }) {
+  const [listings, setListings] = useState(() => {
+    const inventory = structuredClone(workspace ? operationsListings : initialListings)
+    if (initialDraft) inventory.push(initialDraft)
+    return inventory
+  })
   const [inquiries, setInquiries] = useState(() => structuredClone(workspace ? operationsInquiries : initialInquiries))
   const [tours, setTours] = useState(() => structuredClone(workspace ? operationsTours : initialTours))
   const [filter, setFilter] = useState<ListingFilter>('All')
   const [query, setQuery] = useState('')
   const [dialog, setDialog] = useState<DialogState | null>(null)
-  const [notice, setNotice] = useState('')
-  const { savedIds } = useSavedHomes()
+  const [notice, setNotice] = useState(initialDraft ? 'Draft created. Not published.' : '')
 
   useEffect(() => {
     const title = document.title
@@ -61,13 +63,15 @@ export function ManagersView() {
   ]
 
   return <>
-    <SiteHeader savedCount={savedIds.length} />
     {workspace ? <ManagerWorkspace listings={listings} inquiries={inquiries} tours={tours} notice={notice} onDismiss={() => setNotice('')}
-      onCreate={() => setDialog({ type: 'listing', listing: null })} onEdit={(listing) => setDialog({ type: 'listing', listing })}
+      onEdit={(listing) => setDialog({ type: 'listing', listing })}
       onInquiry={(inquiry) => setDialog({ type: 'inquiry', inquiry })} onTour={(tour) => setDialog({ type: 'tour', tour })}
       onBulkStatus={(ids, status) => { setListings((current) => current.map((listing) => ids.includes(listing.id) && listing.status !== 'Draft' ? { ...listing, status } : listing)); setNotice(`${ids.length} ${ids.length === 1 ? 'listing' : 'listings'} ${status === 'Live' ? 'resumed' : 'paused'}.`) }} /> : <main id="main-content" className="container manager-main" tabIndex={-1}>
-      <div className="manager-topline"><span className="eyebrow muted">Managers / Overview</span><nav className="manager-view-switch" aria-label="Manager layout"><a href="/managers?view=workspace">Workspace</a><a href="/managers" aria-current="page">Overview</a></nav></div>
-      <div className="manager-heading"><div><h1>Property management</h1><p className="muted">Manage listings, respond to inquiries, and review tour requests.</p></div><button className="button button-primary" onClick={() => setDialog({ type: 'listing', listing: null })}><span aria-hidden="true">＋</span>Add listing</button></div>
+      <div className="manager-topline"><span className="eyebrow muted">Managers / Overview</span><nav className="manager-view-switch" aria-label="Manager layout"><Link to="/managers?view=workspace">Workspace</Link><Link to="/managers" aria-current="page">Overview</Link></nav></div>
+      <div className="manager-heading">
+        <div><h1>Property management</h1><p className="muted">Manage listings, respond to inquiries, and review tour requests.</p></div>
+        <Link className="button button-primary" to={managerCreateListingPath}><span aria-hidden="true">＋</span>Add listing</Link>
+      </div>
       <nav className="manager-navigation" aria-label="Workspace sections"><a href="#manager-overview">Overview</a><a href="#manager-listings">Listings</a><a href="#manager-inquiries">Inquiries</a><a href="#manager-tours">Tours</a></nav>
       <section id="manager-overview" className="manager-stats" aria-label="Portfolio overview">
         {stats.map((stat) => <a key={stat.label} href={stat.href} className="manager-stat"><span className="small muted">{stat.label}</span><strong>{stat.value}</strong><span className="manager-stat-bottom small muted">{stat.detail}<Icon name="arrow" /></span></a>)}
@@ -75,14 +79,15 @@ export function ManagersView() {
       <div className="manager-workspace">
         <div className="manager-primary">
           <ManagerListings listings={listings} filter={filter} query={query} onFilter={setFilter} onQuery={setQuery}
-            onEdit={(listing) => setDialog({ type: 'listing', listing })} onToggle={toggleListing} onCreate={() => setDialog({ type: 'listing', listing: null })} />
+            onEdit={(listing) => setDialog({ type: 'listing', listing })} onToggle={toggleListing} />
           <ManagerInbox inquiries={inquiries} listings={listings} onOpen={(inquiry) => setDialog({ type: 'inquiry', inquiry })} />
         </div>
         <div className="manager-secondary"><ManagerTours tours={tours} listings={listings} onOpen={(tour) => setDialog({ type: 'tour', tour })} /><ListingReadiness /></div>
       </div>
       <div className={`manager-notice ${notice ? 'has-notice' : ''}`} role="status">{notice}{notice && <button aria-label="Dismiss notification" onClick={() => setNotice('')}><Icon name="close" /></button>}</div>
     </main>}
-    {dialog && <div className={workspace ? 'ops-dialog-host' : undefined}><ManagerDialog dialog={dialog} listings={listings} onClose={closeDialog} onSaveListing={saveListing}
+    {dialog && <div className={workspace ? 'ops-dialog-host' : undefined}><ManagerDialog dialog={dialog} listings={listings}
+      onClose={closeDialog} onSaveListing={saveListing}
       onReply={(id, reply) => { setInquiries((current) => current.map((inquiry) => inquiry.id === id ? { ...inquiry, reply } : inquiry)); closeDialog(); setNotice('Reply sent.') }}
       onConfirmTour={(id) => { setTours((current) => current.map((tour) => tour.id === id ? { ...tour, confirmed: true } : tour)); closeDialog(); setNotice('Tour confirmed.') }} /></div>}
   </>

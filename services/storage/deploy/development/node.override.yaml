@@ -1,0 +1,14 @@
+services:
+  garage:
+    environment:
+      NODE_EXTRA_CA_CERTS: /run/roommate-dev/hub.pem
+    volumes:
+      - dev-hub-trust:/run/roommate-dev:ro
+networks:
+  default:
+    external: true
+    name: roommate-storage-dev
+volumes:
+  dev-hub-trust:
+    external: true
+    name: roommate-storage-dev-trust

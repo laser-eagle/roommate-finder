@@ -1,0 +1,10 @@
+{
+  "service": "notifications",
+  "stores": {
+    "mongodb": {
+      "database": "roommate_notifications",
+      "collections": "mongodb/collections.json"
+    }
+  },
+  "format": "source"
+}

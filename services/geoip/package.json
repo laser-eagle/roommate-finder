@@ -1,0 +1,31 @@
+{
+  "name": "geoip",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../../tools/build-contracts.mjs && nest build",
+    "start:dev": "node --watch-path=proto --import ../../tools/build-contracts.mjs node_modules/@nestjs/cli/bin/nest.js start --watch",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "geoip:update": "node --env-file-if-exists=.env tools/update-geoip.mjs",
+    "test": "node ../../tools/build-contracts.mjs && vitest run"
+  },
+  "dependencies": {
+    "@connectrpc/connect": "2.3.0",
+    "@connectrpc/connect-node": "2.3.0",
+    "maxmind": "^5.1.1",
+    "@roommate-contracts/geoip": "workspace:*",
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/core": "^12.0.1",
+    "@nestjs/platform-express": "^12.0.1",
+    "@roommate/service-runtime": "workspace:*",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.2"
+  }
+}

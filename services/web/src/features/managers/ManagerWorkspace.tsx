@@ -1,5 +1,7 @@
+import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
 import { Icon } from '../../components/Icon'
+import { managerCreateListingPath } from '../listing-create/route'
 import { ManagerInventory } from './ManagerInventory'
 import { initialInventoryFilters } from './inventoryFilters'
 import { ManagerWorkQueues } from './ManagerWorkQueues'
@@ -11,12 +13,12 @@ import './ManagerWorkspace.css'
 
 const labels = { listings: 'Listings', inquiries: 'Inquiries', tours: 'Tours', vacant: 'Vacant units', notices: 'Notice given', 'pending-inquiries': 'Inquiries to reply', 'pending-tours': 'Tours to confirm', 'not-found': 'Manager page not found' }
 
-export function ManagerWorkspace({ listings, inquiries, tours, notice, onDismiss, onCreate, onEdit, onInquiry, onTour, onBulkStatus }: {
+export function ManagerWorkspace({ listings, inquiries, tours, notice, onDismiss, onEdit, onInquiry, onTour, onBulkStatus }: {
   listings: ManagedListing[]; inquiries: Inquiry[]; tours: Tour[]; notice: string
-  onDismiss: () => void; onCreate: () => void; onEdit: (listing: ManagedListing) => void
+  onDismiss: () => void; onEdit: (listing: ManagedListing) => void
   onInquiry: (inquiry: Inquiry) => void; onTour: (tour: Tour) => void; onBulkStatus: (ids: string[], status: ListingStatus) => void
 }) {
-  const { page, listingId, goTo, followLink } = useManagerRoute()
+  const { page, listingId, goTo } = useManagerRoute()
   const [filters, setFilters] = useState(() => structuredClone(initialInventoryFilters))
   const pendingInquiries = inquiries.filter((inquiry) => !inquiry.reply)
   const pendingTours = tours.filter((tour) => !tour.confirmed)
@@ -33,15 +35,19 @@ export function ManagerWorkspace({ listings, inquiries, tours, notice, onDismiss
 
   return <main id="main-content" tabIndex={-1} className="ops-main">
     <aside className="ops-sidebar" aria-label="Manager workspace navigation"><div className="ops-organization"><span className="ops-organization-icon"><Icon name="home" /></span><div><strong>Property management</strong><span>Seattle portfolio</span></div></div>
-      <nav aria-label="Manager tools">{(['listings', 'inquiries', 'tours'] as const).map((item) => <a key={item} href={managerPaths[item]} aria-current={section === item && page !== 'not-found' ? 'page' : undefined} onClick={(event) => followLink(event, item)}><Icon name={item === 'listings' ? 'list' : item === 'inquiries' ? 'inbox' : 'calendar'} /><span>{labels[item]}</span><b>{item === 'listings' ? listings.length : item === 'inquiries' ? pendingInquiries.length : pendingTours.length}</b></a>)}</nav>
-      <div className="ops-sidebar-links"><a href="/account/personal">Account settings<Icon name="arrow" /></a><a href="/listings">Renter site<Icon name="arrow" /></a></div>
+      <nav aria-label="Manager tools">{(['listings', 'inquiries', 'tours'] as const).map((item) => <Link key={item} to={managerPaths[item]} aria-current={section === item && page !== 'not-found' ? 'page' : undefined}><Icon name={item === 'listings' ? 'list' : item === 'inquiries' ? 'inbox' : 'calendar'} /><span>{labels[item]}</span><b>{item === 'listings' ? listings.length : item === 'inquiries' ? pendingInquiries.length : pendingTours.length}</b></Link>)}</nav>
+      <div className="ops-sidebar-links"><Link to="/account/personal">Account settings<Icon name="arrow" /></Link><Link to="/listings">Renter site<Icon name="arrow" /></Link></div>
     </aside>
-    <div id="ops-content" className="ops-content"><header className="ops-heading"><div><span className="ops-breadcrumb">Management / {labels[page]}</span><h1 tabIndex={-1}>{labels[page]}</h1>{page in descriptions && <p className="ops-page-description">{descriptions[page as keyof typeof descriptions]}</p>}</div><div className="ops-heading-actions">{page !== 'listings' ? <a href={managerPaths.listings} className="button ops-back-link" onClick={(event) => followLink(event, 'listings')}>Back to listings</a> : <nav className="manager-view-switch" aria-label="Manager layout"><a href={managerPaths.listings} aria-current="page" onClick={(event) => followLink(event, 'listings')}>Workspace</a><a href="/managers">Overview</a></nav>}<button className="button button-primary" onClick={() => { setFilters(structuredClone(initialInventoryFilters)); goTo('listings'); onCreate() }}><span aria-hidden="true">＋</span>Add listing</button></div></header>
+    <div id="ops-content" className="ops-content"><header className="ops-heading"><div><span className="ops-breadcrumb">Management / {labels[page]}</span><h1 tabIndex={-1}>{labels[page]}</h1>{page in descriptions && <p className="ops-page-description">{descriptions[page as keyof typeof descriptions]}</p>}</div>
+      <div className="ops-heading-actions">
+        {page !== 'listings' ? <Link to={managerPaths.listings} className="button ops-back-link">Back to listings</Link> : <nav className="manager-view-switch" aria-label="Manager layout"><Link to={managerPaths.listings} aria-current="page">Workspace</Link><Link to="/managers">Overview</Link></nav>}
+        <Link className="button button-primary" to={managerCreateListingPath}><span aria-hidden="true">＋</span>Add listing</Link>
+      </div></header>
       <section className="ops-metrics" aria-label="Portfolio work summary">
-        <a href={managerPaths.vacant} aria-current={page === 'vacant' ? 'page' : undefined} onClick={(event) => followLink(event, 'vacant')}><span>Vacant units</span><strong>{vacancies.length}</strong><small>View unit details<Icon name="arrow" /></small></a>
-        <a href={managerPaths.notices} aria-current={page === 'notices' ? 'page' : undefined} onClick={(event) => followLink(event, 'notices')}><span>Notice given</span><strong>{notices.length}</strong><small>View move-out plans<Icon name="arrow" /></small></a>
-        <a href={managerPaths['pending-inquiries']} aria-current={page === 'pending-inquiries' ? 'page' : undefined} onClick={(event) => followLink(event, 'pending-inquiries')}><span>Inquiries to reply</span><strong>{pendingInquiries.length}</strong><small>View pending inquiries<Icon name="arrow" /></small></a>
-        <a href={managerPaths['pending-tours']} aria-current={page === 'pending-tours' ? 'page' : undefined} onClick={(event) => followLink(event, 'pending-tours')}><span>Tours to confirm</span><strong>{pendingTours.length}</strong><small>View tour requests<Icon name="arrow" /></small></a>
+        <Link to={managerPaths.vacant} aria-current={page === 'vacant' ? 'page' : undefined}><span>Vacant units</span><strong>{vacancies.length}</strong><small>View unit details<Icon name="arrow" /></small></Link>
+        <Link to={managerPaths.notices} aria-current={page === 'notices' ? 'page' : undefined}><span>Notice given</span><strong>{notices.length}</strong><small>View move-out plans<Icon name="arrow" /></small></Link>
+        <Link to={managerPaths['pending-inquiries']} aria-current={page === 'pending-inquiries' ? 'page' : undefined}><span>Inquiries to reply</span><strong>{pendingInquiries.length}</strong><small>View pending inquiries<Icon name="arrow" /></small></Link>
+        <Link to={managerPaths['pending-tours']} aria-current={page === 'pending-tours' ? 'page' : undefined}><span>Tours to confirm</span><strong>{pendingTours.length}</strong><small>View tour requests<Icon name="arrow" /></small></Link>
       </section>
       {page === 'listings' ? <>
         <ManagerInventory listings={listings} inquiries={inquiries} tours={tours} filters={filters} onFilters={setFilters} onEdit={onEdit} onActivity={openActivity} onBulkStatus={onBulkStatus} />
@@ -53,8 +59,8 @@ export function ManagerWorkspace({ listings, inquiries, tours, notice, onDismiss
         <section className="ops-panel ops-schedule-panel" aria-labelledby="ops-schedule-title"><div className="ops-panel-title"><h2 id="ops-schedule-title">Upcoming tours</h2><button onClick={() => goTo('tours')}>View all<Icon name="arrow" /></button></div><ul>{tours.slice(0, 3).map((tour) => { const listing = listings.find((item) => item.id === tour.listingId); return <li key={tour.id}><span className="ops-date"><strong>{tour.day}</strong>{tour.month}</span><div><strong>{tour.name}</strong><span>{listing ? unitLabel(listing) : 'Listing unavailable'}</span><small>{tour.time}</small></div><button className={`ops-tag ${tour.confirmed ? '' : 'needs-action'}`} onClick={() => onTour(tour)} aria-label={`Review tour with ${tour.name}`}>{tour.confirmed ? 'Confirmed' : 'Confirm'}</button></li> })}</ul></section>
         </div>
       </> : page === 'vacant' || page === 'notices' ? <ManagerUnitReport key={page} kind={page} listings={listings} inquiries={inquiries} tours={tours} onEdit={onEdit} onActivity={openActivity} />
-        : section === 'inquiries' || section === 'tours' ? <ManagerWorkQueues key={page} section={section} listings={listings} inquiries={inquiries} tours={tours} listingId={listingId} onListing={(id) => goTo(page as 'inquiries' | 'tours' | 'pending-inquiries' | 'pending-tours', id)} pendingOnly={pendingOnly} onPending={(pending) => goTo(pending ? (section === 'inquiries' ? 'pending-inquiries' : 'pending-tours') : section, listingId)} onClear={() => goTo(section)} onInquiry={onInquiry} onTour={onTour} />
-          : <section className="ops-panel ops-empty"><h2>Page not found</h2><p>Use the manager navigation or return to your listings.</p><a className="button" href={managerPaths.listings} onClick={(event) => followLink(event, 'listings')}>Go to listings</a></section>}
+        : section === 'inquiries' || section === 'tours' ? <ManagerWorkQueues key={page} section={section} listings={listings} inquiries={inquiries} tours={tours} listingId={listingId} onListing={(id) => goTo(page as 'inquiries' | 'tours' | 'pending-inquiries' | 'pending-tours', id)} pendingOnly={pendingOnly} onClear={() => goTo(section)} onInquiry={onInquiry} onTour={onTour} />
+          : <section className="ops-panel ops-empty"><h2>Page not found</h2><p>Use the manager navigation or return to your listings.</p><Link className="button" to={managerPaths.listings}>Go to listings</Link></section>}
       <div className={`manager-notice ${notice ? 'has-notice' : ''}`} role="status">{notice}{notice && <button aria-label="Dismiss notification" onClick={onDismiss}><Icon name="close" /></button>}</div>
     </div>
   </main>

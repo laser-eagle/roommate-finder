@@ -1,0 +1,54 @@
+{
+  "role": "roommate_messaging_runtime",
+  "privileges": [
+    {
+      "resource": {
+        "db": "roommate_messaging",
+        "collection": "conversation"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_messaging",
+        "collection": "conversation_member"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_messaging",
+        "collection": "message"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_messaging",
+        "collection": "message_receipt"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    }
+  ],
+  "roles": []
+}

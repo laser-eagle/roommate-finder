@@ -1,0 +1,15 @@
+{
+  "service": "search",
+  "stores": {
+    "mongodb": {
+      "database": "roommate_search",
+      "collections": "mongodb/collections.json"
+    },
+    "neo4j": {
+      "prefix": "search",
+      "definition": "neo4j/schema.ts",
+      "contract": "neo4j/contract.json"
+    }
+  },
+  "format": "source"
+}

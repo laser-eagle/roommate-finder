@@ -1,0 +1,51 @@
+apiVersion: roommate/v1
+resource: Registration
+version: default
+rules:
+  - actions: [createPassword, createOAuth, activate, requestPasswordReset, resetPassword]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway"
+---
+apiVersion: roommate/v1
+resource: EmailVerification
+version: default
+rules:
+  - actions: [redeem]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway"
+---
+apiVersion: roommate/v1
+resource: SessionAccount
+version: default
+rules:
+  - actions: [lookup]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway" && target.selector == "email"
+  - actions: [lookup]
+    roles: [user]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: >-
+          caller.service == "gateway" &&
+          target.selector == "uuid" && actor.uuid == target.account_uuid
+---
+apiVersion: roommate/v1
+resource: AccountEmails
+version: default
+rules:
+  - actions: [discover, emails.read, emails.add, emails.makePrimary]
+    roles: [user]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway" && actor.uuid == target.account_uuid

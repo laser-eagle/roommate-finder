@@ -1,0 +1,54 @@
+{
+  "role": "roommate_analytics_runtime",
+  "privileges": [
+    {
+      "resource": {
+        "db": "roommate_analytics",
+        "collection": "analytics_event"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_analytics",
+        "collection": "source_checkpoint"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_analytics",
+        "collection": "aggregation_run"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_analytics",
+        "collection": "metric_bucket"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    }
+  ],
+  "roles": []
+}

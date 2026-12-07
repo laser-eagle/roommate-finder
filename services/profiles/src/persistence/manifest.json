@@ -1,0 +1,12 @@
+{
+  "service": "profiles",
+  "format": "source",
+  "stores": {
+    "postgresql": {
+      "namespace": "profiles",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    }
+  }
+}

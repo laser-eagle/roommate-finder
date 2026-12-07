@@ -1,0 +1,32 @@
+syntax = "proto3";
+package roommate.v1;
+
+service ProfilesService {
+  // Idempotent on account_uuid; must never overwrite an existing person's name.
+  rpc EnsurePersonalProfile(EnsurePersonalProfileRequest) returns (EnsurePersonalProfileResponse);
+  rpc GetPersonalProfileName(GetPersonalProfileNameRequest) returns (GetPersonalProfileNameResponse);
+  rpc UpdatePersonalProfileName(UpdatePersonalProfileNameRequest) returns (GetPersonalProfileNameResponse);
+}
+message EnsurePersonalProfileRequest {
+  string account_uuid = 1;
+  optional string full_name = 2;
+}
+message EnsurePersonalProfileResponse {
+  string uuid = 1;
+  string account_uuid = 2;
+}
+
+message GetPersonalProfileNameRequest {
+  string account_uuid = 1;
+}
+
+message GetPersonalProfileNameResponse {
+  repeated string permissions = 3;
+  string account_uuid = 1;
+  optional string full_name = 2;
+}
+
+message UpdatePersonalProfileNameRequest {
+  string account_uuid = 1;
+  string full_name = 2;
+}

@@ -1,0 +1,33 @@
+{
+  "name": "storage",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "files": ["dist", "tools/operator.mjs", "agent/compose.yaml", "README.md", ".env.example"],
+  "scripts": {
+    "build": "node ../../tools/build-contracts.mjs && nest build",
+    "start:dev": "node --watch-path=proto --import ../../tools/build-contracts.mjs node_modules/@nestjs/cli/bin/nest.js start --watch",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "admin": "node --env-file-if-exists=.env tools/operator.mjs",
+    "file-operator": "node --env-file-if-exists=.env dist/operator-grant.js",
+    "restore": "node --env-file-if-exists=.env dist/restore.js",
+    "test": "node --test test/*.test.mjs",
+    "test:garage": "node --test test/garage.integration.mjs",
+    "test:documents": "node --test test/documents.integration.mjs"
+  },
+  "dependencies": {
+    "@roommate/storage": "workspace:*",
+    "@roommate-contracts/storage": "workspace:*",
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/core": "^12.0.1",
+    "@nestjs/platform-express": "^12.0.1",
+    "@roommate/service-runtime": "workspace:*",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2"
+  }
+}

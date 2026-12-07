@@ -1,0 +1,21 @@
+name: roommate-storage-node
+services:
+  garage:
+    image: ${STORAGE_NODE_IMAGE:-roommate-garage-node:2.6.0}
+    restart: unless-stopped
+    stop_grace_period: 45s
+    cap_add: [NET_ADMIN]
+    ports:
+      - "127.0.0.1:${STORAGE_DASHBOARD_PORT:-3911}:3911"
+    environment:
+      - STORAGE_COORDINATOR_URL
+      - STORAGE_ZONE
+      - STORAGE_CAPACITY_GIB
+      - STORAGE_JOIN_KEY_FILE
+    volumes:
+      - ./config:/run/roommate-config:ro
+      - identity:/var/lib/roommate/state
+      - data:/var/lib/roommate/data
+volumes:
+  identity:
+  data:

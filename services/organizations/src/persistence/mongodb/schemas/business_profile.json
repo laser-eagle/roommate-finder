@@ -1,0 +1,52 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "BUSINESS_PROFILE",
+    "required": [
+      "_id",
+      "organization_id_ref",
+      "public_name",
+      "contact_details",
+      "schema_version",
+      "version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "organization_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "public_name": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "description": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "contact_details": {
+        "bsonType": "object"
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

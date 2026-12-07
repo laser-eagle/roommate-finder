@@ -1,0 +1,13 @@
+{
+  "service": "rentals",
+  "stores": {
+    "postgresql": {
+      "namespace": "rentals",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts",
+      "bootstrap": "postgresql/bootstrap.ts"
+    }
+  },
+  "format": "source"
+}

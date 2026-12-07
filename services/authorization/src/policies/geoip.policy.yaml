@@ -1,0 +1,10 @@
+apiVersion: roommate/v1
+resource: GeoIpLocation
+version: default
+rules:
+  - actions: [lookup]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway" && origin.service == "gateway"

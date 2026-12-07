@@ -1,0 +1,77 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "SEARCH_RUN",
+    "required": [
+      "_id",
+      "occurrence_key",
+      "trigger_type",
+      "criteria_snapshot",
+      "status",
+      "schema_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "search_id_ref": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "account_id_ref": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "occurrence_key": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "trigger_type": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "search_version": {
+        "bsonType": [
+          "int",
+          "long",
+          "null"
+        ],
+        "minimum": 1
+      },
+      "criteria_snapshot": {
+        "bsonType": "object"
+      },
+      "scheduled_for": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      },
+      "status": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "completed_at": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "LISTING",
+        "required": [
+          "_id",
+          "property_id_ref",
+          "created_by_account_id_ref",
+          "listing_type",
+          "status",
+          "title",
+          "description",
+          "location",
+          "amenities",
+          "accessibility_features",
+          "pet_policy",
+          "lease_terms",
+          "availability_confirmed",
+          "updated_at",
+          "schema_version",
+          "version",
+          "costs",
+          "media"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "property_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "unit_id_ref": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "room_id_ref": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "created_by_account_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "household_id_ref": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "listing_type": {
+            "bsonType": "string",
+            "minLength": 1,
+            "enum": [
+              "apartment",
+              "room",
+              "sublet",
+              "household"
+            ]
+          },
+          "status": {
+            "bsonType": "string",
+            "minLength": 1,
+            "enum": [
+              "draft",
+              "active",
+              "paused",
+              "archived"
+            ]
+          },
+          "title": {
+            "bsonType": "string"
+          },
+          "description": {
+            "bsonType": "string"
+          },
+          "location": {
+            "bsonType": "object",
+            "properties": {
+              "point": {
+                "bsonType": "object",
+                "required": [
+                  "type",
+                  "coordinates"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "Point"
+                    ]
+                  },
+                  "coordinates": {
+                    "bsonType": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "bsonType": [
+                        "int",
+                        "long",
+                        "double",
+                        "decimal"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "amenities": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": [
+                "object",
+                "array",
+                "string",
+                "bool",
+                "int",
+                "long",
+                "double",
+                "decimal",
+                "null"
+              ]
+            }
+          },
+          "accessibility_features": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": [
+                "object",
+                "array",
+                "string",
+                "bool",
+                "int",
+                "long",
+                "double",
+                "decimal",
+                "null"
+              ]
+            }
+          },
+          "pet_policy": {
+            "bsonType": "object"
+          },
+          "furnishing": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "lease_terms": {
+            "bsonType": "object"
+          },
+          "available_on": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "availability_confirmed": {
+            "bsonType": "bool"
+          },
+          "published_at": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "bsonType": "date"
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          },
+          "version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          },
+          "costs": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "title": "LISTING_COST",
+              "required": [
+                "cost_id",
+                "category",
+                "label",
+                "currency",
+                "frequency",
+                "required",
+                "estimated"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "cost_id": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "category": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "enum": [
+                    "rent",
+                    "recurring_fee",
+                    "utility",
+                    "deposit",
+                    "move_in"
+                  ]
+                },
+                "label": {
+                  "bsonType": "string",
+                  "minLength": 1
+                },
+                "amount_minor": {
+                  "bsonType": [
+                    "int",
+                    "long",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "currency": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "pattern": "^[A-Z]{3}$"
+                },
+                "frequency": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "enum": [
+                    "monthly",
+                    "one_time"
+                  ]
+                },
+                "required": {
+                  "bsonType": "bool"
+                },
+                "estimated": {
+                  "bsonType": "bool"
+                }
+              }
+            }
+          },
+          "media": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "title": "LISTING_MEDIA",
+              "required": [
+                "media_id",
+                "file_version_id_ref",
+                "media_type",
+                "mime_type",
+                "alt_text",
+                "display_order",
+                "upload_status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "media_id": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "file_version_id_ref": {
+                  "bsonType": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "media_type": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "enum": [
+                    "photo",
+                    "video",
+                    "floor_plan"
+                  ]
+                },
+                "mime_type": {
+                  "bsonType": "string",
+                  "minLength": 1
+                },
+                "alt_text": {
+                  "bsonType": "string"
+                },
+                "display_order": {
+                  "bsonType": [
+                    "int",
+                    "long"
+                  ],
+                  "minimum": 0
+                },
+                "upload_status": {
+                  "bsonType": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$eq": [
+                  {
+                    "$type": "$location.point"
+                  },
+                  "missing"
+                ]
+              },
+              {
+                "$and": [
+                  {
+                    "$gte": [
+                      {
+                        "$arrayElemAt": [
+                          "$location.point.coordinates",
+                          0
+                        ]
+                      },
+                      -180
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      {
+                        "$arrayElemAt": [
+                          "$location.point.coordinates",
+                          0
+                        ]
+                      },
+                      180
+                    ]
+                  },
+                  {
+                    "$gte": [
+                      {
+                        "$arrayElemAt": [
+                          "$location.point.coordinates",
+                          1
+                        ]
+                      },
+                      -90
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      {
+                        "$arrayElemAt": [
+                          "$location.point.coordinates",
+                          1
+                        ]
+                      },
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

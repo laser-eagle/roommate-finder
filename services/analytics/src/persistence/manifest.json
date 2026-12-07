@@ -1,0 +1,10 @@
+{
+  "service": "analytics",
+  "stores": {
+    "mongodb": {
+      "database": "roommate_analytics",
+      "collections": "mongodb/collections.json"
+    }
+  },
+  "format": "source"
+}

@@ -1,0 +1,19 @@
+title = "Roommate Finder secret detection"
+
+[extend]
+useDefault = true
+
+# Keep the default rules. Do not exclude tests, templates, or documentation.
+
+[[rules]]
+id = "putty-private-key"
+description = "PuTTY private key file"
+regex = '''PuTTY-User-Key-File-[23]:'''
+keywords = ["PuTTY-User-Key-File"]
+
+[[rules]]
+id = "wireguard-private-key"
+description = "WireGuard private key assignment"
+regex = '''(?i)privatekey\s*=\s*([A-Za-z0-9+/]{43}=)'''
+secretGroup = 1
+keywords = ["privatekey"]

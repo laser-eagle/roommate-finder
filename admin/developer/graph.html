@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live graph · Developer · Roommate Finder</title>
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/graph.css">
+  <script type="module" src="/graph.js"></script>
+</head>
+<body data-environment="Developer">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="brandbar"><a href="/" class="brand">Roommate Finder<span class="brand-divider">Developer</span></a></header>
+  <main id="main" class="layout">
+    <nav class="admin-nav" aria-label="Developer tools">
+      <a href="/">Local services</a><a href="/admin/traces">Request traces</a><a href="/admin/graph" aria-current="page">Live graph</a>
+      <a href="/admin/storage">Storage</a>
+    </nav>
+    <section class="panel graph-panel" aria-label="Ownership map">
+      <div class="map-tools">
+        <details id="settings">
+          <summary aria-label="Graph settings" title="Graph settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.2 2h3.6l.7 2.5 1.4.8 2.5-.6 1.8 3.1-1.8 1.9v1.6l1.8 1.9-1.8 3.1-2.5-.6-1.4.8-.7 2.5h-3.6l-.7-2.5-1.4-.8-2.5.6-1.8-3.1 1.8-1.9V9.7L3.8 7.8l1.8-3.1 2.5.6 1.4-.8Z" transform="translate(0 1.5)"/>
+              <circle cx="12" cy="12" r="3.2"/>
+            </svg>
+          </summary>
+          <div class="settings-menu">
+            <fieldset id="limits"><legend>Node limits</legend>
+              <label>Accounts <input id="accounts" type="number" min="0" max="100" step="1" value="10" required></label>
+              <label>Profiles <input id="profiles" type="number" min="0" max="100" step="1" value="10" required></label>
+            </fieldset>
+          </div>
+        </details>
+        <div class="map-status"><span id="updated"></span><span id="connection" class="connection" role="status">Connecting</span></div>
+      </div>
+      <div id="map" class="map" role="region" aria-label="Scrollable graph map" tabindex="0">
+        <svg id="drawing" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Account and Profile nodes and their ownership relationships">
+          <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0 L8 4 L0 8 z" fill="#587081"></path>
+          </marker></defs>
+          <g id="scene"></g>
+        </svg>
+        <p id="message">Loading graph…</p>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to view the live graph.</noscript>
+  </main>
+</body>
+</html>

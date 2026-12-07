@@ -1,0 +1,22 @@
+name: roommate_finder
+
+volumes:
+  developer-panel-tls:
+    external: true
+    name: roommate_finder_developer-panel-tls
+
+services:
+  docs-portal:
+    extends:
+      file: compose.common.yaml
+      service: docs-portal
+  developer-panel:
+    extends:
+      file: compose.common.yaml
+      service: developer-panel
+    environment:
+      DEVELOPER_PANEL_BIND: 0.0.0.0
+      DEVELOPER_PANEL_PROBE_HOST: host.docker.internal
+    ports:
+      - "127.0.0.1:443:9091"
+      - "127.0.0.1:80:9080"

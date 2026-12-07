@@ -1,0 +1,109 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Personal profile operations",
+    "version": "1.0",
+    "description": "Gateway forwards profile name changes to Profiles. Use your roommate_session cookie value for $SESSION."
+  },
+  "servers": [
+    {
+      "url": "https://roommatefinder.local/api"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "browserSession": { "type": "apiKey", "in": "cookie", "name": "roommate_session", "description": "Signed-in session cookie" }
+    }
+  },
+  "security": [{ "browserSession": [] }],
+  "paths": {
+    "/profile/name": {
+      "patch": {
+        "operationId": "setFullName",
+        "summary": "Update the personal profile name",
+        "description": "Replaces the full name on the signed-in account's personal profile. Profiles trims surrounding whitespace and returns the name it saved.",
+        "tags": [
+          "PersonalProfile"
+        ],
+        "x-required-permission": "profile.updateFullName",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullName": {
+                    "type": "string",
+                    "description": "New full name. After trimming surrounding whitespace, the name must contain 1 to 200 UTF-16 code units."
+                  }
+                },
+                "required": [
+                  "fullName"
+                ]
+              },
+              "example": {
+                "fullName": "  Alex Rivera  "
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The response contains the full name as stored on the personal profile.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fullName": {
+                      "type": "string",
+                      "description": "Saved name with surrounding whitespace removed."
+                    }
+                  },
+                  "required": [
+                    "fullName"
+                  ]
+                },
+                "example": {
+                  "fullName": "Alex Rivera"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The name is missing, blank, too long, or contains an invalid character.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 400,
+                  "message": "Invalid profile details.",
+                  "error": "Bad Request"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The service could not find the personal profile to update.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 404,
+                  "message": "Personal profile not found.",
+                  "error": "Not Found"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl -i -X PATCH 'https://roommatefinder.local/api/profile/name' \\\n  --cookie \"roommate_session=$SESSION\" \\\n  --header 'Origin: https://roommatefinder.local' \\\n  --json '{\"fullName\":\"  Alex Rivera  \"}'"
+          }
+        ]
+      }
+    }
+  }
+}

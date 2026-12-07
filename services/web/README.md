@@ -3,7 +3,7 @@
 This React and TypeScript app presents the planned customer interface with representative placeholder data.
 The visual system follows the listing specification in `docs/web.ui.md`.
 Feature scope follows `../../docs/Project Features.pdf`.
-No backend is connected. Submission, relationship, and delivery states run locally.
+Sign-up, email verification, and password sessions use Gateway. Listings and account preferences still use local preview data.
 
 Customer screens use product copy, real field labels, and intended action states.
 Keep construction notices, simulation warnings, and implementation details in developer documentation.
@@ -11,16 +11,32 @@ Use neutral media placeholders when an asset is missing. Use empty states only w
 
 ## Preview
 
-From `services/web`, run:
+From the workspace root, run:
 
 ```powershell
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5174
+pnpm install
+pnpm --filter web dev --host 127.0.0.1 --port 5174
 ```
 
 Open `http://127.0.0.1:5174/listings`.
 
+## Test sign-up
+
+Start Docker. From the workspace root, run `pnpm install` and `pnpm build` for the initial setup. Run `pnpm dev` to start the local databases, Mailpit, Gateway and its registration services, and the web app.
+
+Open `https://roommatefinder.local/signup` or select **Sign up** in the site navigation. Enter a new test email, full name, and password. Select any reasons that apply or leave them blank, then select **Create account**. Open the message in Mailpit at `http://127.0.0.1:38025`. Follow the verification link and select **Activate account**. Find the saved account in the `accounts` schema of the local `roommate_finder` database. [Local database and Adminer details](../../docs/service-design/registration.md#local-development-with-docker-and-pm2)
+
+Vite removes the `/api` prefix from `/api/registration` and `/api/auth` requests. It forwards these requests to Gateway at `http://127.0.0.1:3100` by default.
+
+To use a different Gateway origin, set `REGISTRATION_GATEWAY_URL` in `services/web/.env.local`. When you host the built app, forward these API requests to Gateway on the same public origin. Remove the `/api` prefix before forwarding each request.
+
+## Sign in and sign out
+
+Open `https://roommatefinder.local/login` and use the email and password from signup. Email verification is independent of sign-in. The circular account badge links to personal details. Signed-in users see **Saved**, **For managers**, and **Sign out**. Guests see **Sign in** and **Sign up** instead.
+
 ## Routes and interactions
+
+React Router handles internal links, programmatic redirects, and browser history. The site header and signed-in session stay mounted while the active page changes.
 
 - `/listings` filters and sorts three homes by location, housing type, total monthly cost, and availability.
 - `/listings/{id}` shows the matching home, costs, household details, and contact dialogs.
@@ -33,22 +49,20 @@ Open `http://127.0.0.1:5174/listings`.
 - `/managers/vacant` and `/managers/notices` show detailed unit preparation, lifecycle dates, asking rents, and leasing activity.
 - `/managers/inquiries/pending` and `/managers/tours/pending` show work requiring a reply or confirmation; parent paths show all activity.
 - Manager summary links open these pages. Internal Back/Forward and Back to listings preserve inventory filters and local record updates.
-- `/account/personal` shows locked personal details and an email verification indicator. The edit icon opens an authentication check.
+- `/account/personal` lets a signed-in user edit their name and add an email address. Verify an added address before you make it primary.
 - `/account/preferences`, `/account/notifications`, and `/account/security` open their corresponding settings sections.
-- `/account`, `/accounts`, and plural section aliases resolve to canonical account paths.
+- `/account` opens the personal section; section links use canonical account paths.
+- `/signup` submits a registration through Gateway and directs users to their email.
+- `/forgot-password` requests a password reset email. Its link opens `/reset-password` to choose a new password.
 - `/` opens the original Ballard detail. Unknown listing paths show the unavailable-listing state.
 
-Saved home IDs persist in session storage, including migration from the older single-home favorite.
-Account section links preserve local settings and drafts, support Back/Forward, and relock personal details when changing sections.
+Saved home IDs persist in session storage, using the current saved-homes list.
+Account section links preserve local settings and drafts and support Back/Forward.
 Manager workspace routes also retain local record state during internal navigation.
 Other interaction state resets on refresh or navigation outside the current feature.
-No email, password reset, tour, connection request, post, or message is sent to a service.
-The success screens depict the intended product flow.
+Tours, connection requests, posts, and messages use local previews.
 
-The personal-details authentication adapter is a local fixture. Its code is `482631`; no email is delivered.
-Incorrect codes do not unlock editing. Codes and editing access expire after five minutes.
-Three incorrect attempts require a new challenge. Save, discard, manual lock, or account section navigation revokes editing access.
-Production must replace this adapter with server-owned verification, rate limiting, and write authorization.
+The signed-in account screen displays the actual name and email as read-only fields. Housing and other preferences remain browser previews.
 
 Add `?review=1` to a listing detail URL to inspect loading, missing-photo, cost, permission, and failure states.
 Normal customer routes do not show these review controls.
@@ -81,9 +95,10 @@ The production work includes inventory, authentication, favorites, matching, per
 ## Checks
 
 ```powershell
-npm run build
-npm run lint
-npm test
+pnpm --filter web... build
+pnpm --filter web lint
+pnpm --filter web test
+pnpm --filter web test:e2e
 ```
 
 Tests use the built-in Node test runner and TypeScript stripping available in Node 22.17 or newer.

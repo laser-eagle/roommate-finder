@@ -1,0 +1,66 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "REMINDER",
+    "required": [
+      "_id",
+      "recipient_account_id_ref",
+      "source_service",
+      "source_resource_id_ref",
+      "source_version",
+      "reminder_kind",
+      "due_at",
+      "status",
+      "deduplication_key",
+      "schema_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "recipient_account_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "source_service": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "source_resource_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "source_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "reminder_kind": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "due_at": {
+        "bsonType": "date"
+      },
+      "status": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "deduplication_key": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

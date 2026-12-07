@@ -1,0 +1,98 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "CONVERSATION_MEMBER",
+        "required": [
+          "_id",
+          "conversation_id_ref",
+          "account_id_ref",
+          "role",
+          "joined_at",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "conversation_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "account_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "role": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "joined_at": {
+            "bsonType": "date"
+          },
+          "left_at": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "last_read_message_id_ref": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$eq": [
+                  {
+                    "$ifNull": [
+                      "$joined_at",
+                      null
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "$eq": [
+                  {
+                    "$ifNull": [
+                      "$left_at",
+                      null
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "$lte": [
+                  "$joined_at",
+                  "$left_at"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

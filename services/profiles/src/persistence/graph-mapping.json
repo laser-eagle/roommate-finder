@@ -1,0 +1,13 @@
+[
+  {
+    "kind": "Profile",
+    "table": "profiles.personal_profile",
+    "id": "uuid",
+    "edge": {
+      "type": "owns",
+      "inverse": "owned_by",
+      "from": ["Account", "account_uuid"],
+      "to": ["Profile", "uuid"]
+    }
+  }
+]

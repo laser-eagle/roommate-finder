@@ -1,0 +1,164 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Authorization",
+    "version": "0.0.1",
+    "description": "For the cURL example, set AUTHORIZATION_URL to the Authorization service origin and DELEGATION_JWT to the signed delegation for the original request."
+  },
+  "paths": {
+    "/internal/authorization/decisions": {
+      "post": {
+        "operationId": "checkAccess",
+        "summary": "Decide whether the original caller can perform an operation",
+        "description": "Authorization evaluates the resource, action, and target against the policy of the service that received the original request. The allowed flag tells that service whether to proceed.",
+        "security": [
+          {
+            "signedDelegation": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL (sh)",
+            "source": "curl --include --request POST \\\n  \"$AUTHORIZATION_URL/internal/authorization/decisions\" \\\n  --header \"Authorization: Bearer $DELEGATION_JWT\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\"resource\":\"PersonalProfile\",\"action\":\"updateName\",\"target\":{\"uuid\":\"00000000-0000-4000-8000-000000000001\"}}'"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              },
+              "example": {
+                "resource": "PersonalProfile",
+                "action": "updateName",
+                "target": {
+                  "uuid": "00000000-0000-4000-8000-000000000001"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Only an explicit allow permits the receiving service to proceed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "allowed"
+                  ],
+                  "properties": {
+                    "allowed": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "examples": {
+                  "allow": {
+                    "value": {
+                      "allowed": true
+                    }
+                  },
+                  "deny": {
+                    "value": {
+                      "allowed": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body does not match the decision schema.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 400,
+                  "error": "Bad Request",
+                  "message": "Invalid authorization decision request."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The caller did not supply a valid signed delegation to Authorization.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 401,
+                  "error": "Unauthorized",
+                  "message": "A signed delegation to Authorization is required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authorization could not read a required relationship from Neo4j.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 503,
+                  "error": "Service Unavailable",
+                  "message": "Authorization graph unavailable."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "signedDelegation": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a bearer JWT that the original recipient signs for Authorization. The delegation includes the signed original request."
+      }
+    },
+    "schemas": {
+      "DecisionRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,95}$",
+            "description": "The resource kind bound to the protected operation."
+          },
+          "action": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,95}$",
+            "description": "The action that the receiving service requests for this resource."
+          },
+          "target": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,95}$"
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "description": "Scalar attributes that the receiving service supplies for the target. Use an empty object for an operation without target attributes."
+          }
+        },
+        "required": [
+          "resource",
+          "action",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

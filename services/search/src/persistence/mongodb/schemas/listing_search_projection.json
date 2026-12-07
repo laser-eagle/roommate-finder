@@ -1,0 +1,180 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "LISTING_SEARCH_PROJECTION",
+        "required": [
+          "_id",
+          "source_version",
+          "publication_status",
+          "location",
+          "searchable_attributes",
+          "costs",
+          "indexed_at",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "canonical_target_id_ref": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "source_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          },
+          "publication_status": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "location": {
+            "bsonType": "object",
+            "properties": {
+              "point": {
+                "bsonType": "object",
+                "required": [
+                  "type",
+                  "coordinates"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "Point"
+                    ]
+                  },
+                  "coordinates": {
+                    "bsonType": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "bsonType": [
+                        "int",
+                        "long",
+                        "double",
+                        "decimal"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "searchable_attributes": {
+            "bsonType": "object"
+          },
+          "costs": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": [
+                "object",
+                "array",
+                "string",
+                "bool",
+                "int",
+                "long",
+                "double",
+                "decimal",
+                "null"
+              ]
+            }
+          },
+          "available_on": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "indexed_at": {
+            "bsonType": "date"
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$eq": [
+                  {
+                    "$type": "$location.point"
+                  },
+                  "missing"
+                ]
+              },
+              {
+                "$and": [
+                  {
+                    "$gte": [
+                      {
+                        "$arrayElemAt": [
+                          "$location.point.coordinates",
+                          0
+                        ]
+                      },
+                      -180
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      {
+                        "$arrayElemAt": [
+                          "$location.point.coordinates",
+                          0
+                        ]
+                      },
+                      180
+                    ]
+                  },
+                  {
+                    "$gte": [
+                      {
+                        "$arrayElemAt": [
+                          "$location.point.coordinates",
+                          1
+                        ]
+                      },
+                      -90
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      {
+                        "$arrayElemAt": [
+                          "$location.point.coordinates",
+                          1
+                        ]
+                      },
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

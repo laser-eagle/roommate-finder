@@ -1,0 +1,10 @@
+apiVersion: roommate/v1
+resource: Graph
+version: default
+rules:
+  - actions: [read, status]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == origin.service

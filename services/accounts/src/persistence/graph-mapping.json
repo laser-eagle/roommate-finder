@@ -1,0 +1,10 @@
+[
+  {
+    "kind": "Account",
+    "table": "accounts.account",
+    "id": "uuid",
+    "exclude": {
+      "status": "deleted"
+    }
+  }
+]

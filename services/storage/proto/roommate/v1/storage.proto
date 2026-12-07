@@ -1,0 +1,20 @@
+syntax = "proto3";
+package roommate.v1;
+
+// Control messages use protobuf JSON names. Object bytes travel as HTTP streams.
+message StoredObject {
+  string key = 1;
+  double size = 2;
+  string sha256 = 3;
+}
+message StorageInvitation { string invitation = 1; }
+message StorageEnrollment {
+  string invitation = 1;
+  string public_key = 2;
+  string credential = 3;
+}
+message StorageHeartbeat {
+  double free = 1;
+  optional string fault = 2;
+  optional string node_id = 3;
+}

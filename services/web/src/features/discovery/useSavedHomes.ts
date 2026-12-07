@@ -1,26 +1,39 @@
 import { useEffect, useState } from 'react'
+import { useSession } from '../accounts/browser-session'
 
-const storageKey = 'roommate-finder:saved-homes'
+const storagePrefix = 'roommate-finder:saved-homes'
 
-function readSavedHomes(): string[] {
+function readSavedHomes(storageKey: string): string[] {
   try {
     const stored = sessionStorage.getItem(storageKey)
     if (stored) {
       const ids: unknown = JSON.parse(stored)
       if (Array.isArray(ids)) return [...new Set(ids.filter((id): id is string => typeof id === 'string'))]
     }
-    return sessionStorage.getItem('roommate-finder:mock:ballard-room:saved') === 'true' ? ['ballard-room'] : []
+    return []
   } catch { return [] }
 }
 
-export function useSavedHomes() {
-  const [savedIds, setSavedIds] = useState(readSavedHomes)
+export interface SavedHomes {
+  savedIds: string[]
+  toggleSaved: (id: string) => void
+}
+
+export function useSavedHomes(): SavedHomes {
+  const { account } = useSession()
+  const storageKey = account ? `${storagePrefix}:${account.accountUuid}` : storagePrefix
+  const [saved, setSaved] = useState(() => ({ key: storageKey, ids: readSavedHomes(storageKey) }))
+  const savedIds = saved.key === storageKey ? saved.ids : readSavedHomes(storageKey)
   useEffect(() => {
-    try { sessionStorage.setItem(storageKey, JSON.stringify(savedIds)) } catch { /* Current page remains usable. */ }
-  }, [savedIds])
+    if (saved.key !== storageKey) return
+    try { sessionStorage.setItem(storageKey, JSON.stringify(saved.ids)) } catch { /* Current page remains usable. */ }
+  }, [saved, storageKey])
 
   function toggleSaved(id: string) {
-    setSavedIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
+    setSaved((current) => {
+      const ids = current.key === storageKey ? current.ids : readSavedHomes(storageKey)
+      return { key: storageKey, ids: ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id] }
+    })
   }
   return { savedIds, toggleSaved }
 }

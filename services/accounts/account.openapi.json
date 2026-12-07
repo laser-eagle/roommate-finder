@@ -1,0 +1,288 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Account entity operations",
+    "version": "1.0",
+    "description": "Gateway forwards email requests to Accounts. Use your roommate_session cookie value for $SESSION."
+  },
+  "servers": [
+    {
+      "url": "https://roommatefinder.local/api"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "browserSession": { "type": "apiKey", "in": "cookie", "name": "roommate_session", "description": "Signed-in session cookie" }
+    }
+  },
+  "security": [{ "browserSession": [] }],
+  "paths": {
+    "/account/emails": {
+      "post": {
+        "operationId": "addEmail",
+        "summary": "Add an email address",
+        "description": "Adds an unverified address to the signed-in account and sends a verification link to that address. The link expires after 24 hours. When the email list shows canResend as true, submit the same address to send a new link.",
+        "tags": [
+          "AccountEmails"
+        ],
+        "x-required-permission": "emails.add",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Address that will receive the verification link. Accounts trims surrounding whitespace and stores the address in lowercase."
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              },
+              "example": {
+                "email": "alex.work@example.test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Accounts sent the verification link. The response has no body."
+          },
+          "400": {
+            "description": "The email address is missing or has an invalid format.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 400,
+                  "message": "Enter a valid email address."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The address is unavailable, a verification link is still active, or adding the address would exceed the limit of 10 addresses per account.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 409,
+                  "message": "A verification link is already active for this address."
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl -i 'https://roommatefinder.local/api/account/emails' \\\n  --cookie \"roommate_session=$SESSION\" \\\n  --header 'Origin: https://roommatefinder.local' \\\n  --json '{\"email\":\"alex.work@example.test\"}'"
+          }
+        ]
+      },
+      "get": {
+        "operationId": "loadEmails",
+        "summary": "List account email addresses",
+        "description": "Returns the current addresses for the signed-in account, with the primary address first. Each entry includes the address UUID, its verification status, and whether it qualifies for a new verification link.",
+        "tags": [
+          "AccountEmails"
+        ],
+        "x-required-permission": "emails.read",
+        "responses": {
+          "200": {
+            "description": "Account email addresses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "emails": {
+                      "type": "array",
+                      "description": "Current email addresses, starting with the primary address.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "uuid": {
+                            "type": "string",
+                            "description": "Identifier to use when selecting this address as primary."
+                          },
+                          "email": {
+                            "type": "string",
+                            "description": "Email address in lowercase."
+                          },
+                          "verified": {
+                            "type": "boolean",
+                            "description": "True after the account holder verifies this address."
+                          },
+                          "primary": {
+                            "type": "boolean",
+                            "description": "True for the current primary address."
+                          },
+                          "canResend": {
+                            "type": "boolean",
+                            "description": "True when an additional, unverified address qualifies for a replacement verification link."
+                          }
+                        },
+                        "required": [
+                          "uuid",
+                          "email",
+                          "verified",
+                          "primary",
+                          "canResend"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "emails"
+                  ]
+                },
+                "example": {
+                  "emails": [
+                    {
+                      "uuid": "b43630e3-44c4-4bd1-8be2-17370145fd97",
+                      "email": "alex@example.test",
+                      "verified": true,
+                      "primary": true,
+                      "canResend": false
+                    },
+                    {
+                      "uuid": "d7b48221-3e0b-4e23-90b8-70f446f47aad",
+                      "email": "alex.work@example.test",
+                      "verified": true,
+                      "primary": false,
+                      "canResend": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl -i 'https://roommatefinder.local/api/account/emails' \\\n  --cookie \"roommate_session=$SESSION\""
+          }
+        ]
+      }
+    },
+    "/account/emails/verify": {
+      "post": {
+        "operationId": "verifyAddedEmail",
+        "summary": "Verify an added email address",
+        "description": "Confirms an additional email address using the token from its verification link. The token is valid for 24 hours and works without a browser session.",
+        "tags": ["AccountEmails"],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": { "type": "string", "description": "Copy the part of the verification link after the #." }
+                },
+                "required": ["token"]
+              },
+              "example": { "token": "<token from the verification link>" }
+            }
+          }
+        },
+        "responses": {
+          "204": { "description": "The address is verified and can become primary. The response has no body." },
+          "410": {
+            "description": "The link is invalid or expired.",
+            "content": {
+              "application/json": {
+                "example": { "statusCode": 410, "message": "This verification link is invalid or expired." }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl -i 'https://roommatefinder.local/api/account/emails/verify' \\\n  --header 'Origin: https://roommatefinder.local' \\\n  --json '{\"token\":\"<token from the verification link>\"}'"
+          }
+        ]
+      }
+    },
+    "/account/emails/{emailUuid}/primary": {
+      "put": {
+        "operationId": "makePrimaryEmail",
+        "summary": "Change the primary email address",
+        "description": "Selects a verified address from the signed-in account's email list as its new primary address. The previous primary address stays on the account. Selecting the current primary address also succeeds.",
+        "tags": [
+          "AccountEmails"
+        ],
+        "x-required-permission": "emails.makePrimary",
+        "parameters": [
+          {
+            "name": "emailUuid",
+            "description": "UUID of the address to make primary. Use the uuid field from the account email list.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "d7b48221-3e0b-4e23-90b8-70f446f47aad"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The selected address is primary. The response has no body."
+          },
+          "400": {
+            "description": "The address identifier is not a valid UUID.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 400,
+                  "message": "Invalid email address identifier.",
+                  "error": "Bad Request"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The account has no current email address with this UUID.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 404,
+                  "message": "Email address not found."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The account holder must verify this address before selecting it as primary.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "statusCode": 409,
+                  "message": "Verify this email address before making it primary."
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl -i -X PUT 'https://roommatefinder.local/api/account/emails/d7b48221-3e0b-4e23-90b8-70f446f47aad/primary' \\\n  --cookie \"roommate_session=$SESSION\" \\\n  --header 'Origin: https://roommatefinder.local'"
+          }
+        ]
+      }
+    }
+  }
+}

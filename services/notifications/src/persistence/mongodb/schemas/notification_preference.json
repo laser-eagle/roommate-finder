@@ -1,0 +1,116 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "NOTIFICATION_PREFERENCE",
+    "required": [
+      "_id",
+      "account_id_ref",
+      "event_type",
+      "channel",
+      "schema_version",
+      "version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "account_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "event_type": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "channel": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "search_id_ref": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "enabled": {
+        "bsonType": "bool"
+      },
+      "frequency": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "minimum_match_score": {
+        "bsonType": [
+          "int",
+          "long",
+          "double",
+          "decimal",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "quiet_start_local": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "minLength": 1,
+        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+      },
+      "quiet_end_local": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "minLength": 1,
+        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+      },
+      "time_zone": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    },
+    "anyOf": [
+      {
+        "required": [
+          "enabled",
+          "frequency",
+          "time_zone"
+        ],
+        "properties": {
+          "search_id_ref": {
+            "bsonType": "null"
+          }
+        }
+      },
+      {
+        "required": [
+          "search_id_ref"
+        ],
+        "properties": {
+          "search_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          }
+        }
+      }
+    ]
+  }
+}

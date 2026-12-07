@@ -1,0 +1,13 @@
+{
+  "service": "households",
+  "stores": {
+    "postgresql": {
+      "namespace": "households",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts",
+      "bootstrap": "postgresql/bootstrap.ts"
+    }
+  },
+  "format": "source"
+}

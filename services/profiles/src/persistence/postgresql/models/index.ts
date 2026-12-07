@@ -1,0 +1,11 @@
+export type { ProfileReference, NewProfileReference } from './profile_reference.js';
+export type { SavedProfile, NewSavedProfile } from './saved_profile.js';
+export type { PersonalProfile, NewPersonalProfile } from './personal_profile.js';
+export type { HousingPreference, NewHousingPreference } from './housing_preference.js';
+export type { CompatibilityProfile, NewCompatibilityProfile } from './compatibility_profile.js';
+export type { ProfileEducation, NewProfileEducation } from './profile_education.js';
+export type { ProfileEmployment, NewProfileEmployment } from './profile_employment.js';
+export type { CompatibilityQuestionnaire, NewCompatibilityQuestionnaire } from './compatibility_questionnaire.js';
+export type { CompatibilityQuestion, NewCompatibilityQuestion } from './compatibility_question.js';
+export type { CompatibilityOption, NewCompatibilityOption } from './compatibility_option.js';
+export type { CompatibilityAnswer, NewCompatibilityAnswer } from './compatibility_answer.js';

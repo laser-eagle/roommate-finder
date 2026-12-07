@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Location data and credits | Roommate Finder</title>
+  <style>
+    body { max-width: 43rem; margin: 3rem auto; padding: 0 1.25rem; color: #23372e; font: 1rem/1.6 system-ui,sans-serif; }
+    h1,h2 { line-height: 1.2; } a { color: #166143; }
+  </style>
+</head>
+<body><main>
+  <h1>Location data and credits</h1>
+  <p>The city and neighborhood lists use the November 18, 2026 release of Overture Maps divisions.
+    The lists include named cities, towns, villages, and hamlets in the United States, the United Kingdom, and the European Union.</p>
+  <p>Overture supplies the names and place IDs. Roommate Finder selects the covered regions, groups neighborhoods by city, and builds the search index.
+    Local neighborhood coverage varies. You can enter a name that does not appear in the list.</p>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and Overture Maps Foundation.
+    The source database and this derived catalog use the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.
+    Additional division sources include geoBoundaries, Esri Community Maps contributors, and Land Information New Zealand.
+    See the <a href="https://docs.overturemaps.org/attribution/#divisions">Overture source credits</a>.</p>
+  <h2>Catalog files</h2>
+  <p>The <a href="/locations/2026-11-18.0/catalog.json">catalog index</a> contains the country codes, record counts, and city page boundaries.
+    Each page contains gzip-compressed JSON and uses its zero-based position in the index.
+    City pages use <code>cities-N.gz</code>. Neighborhood pages use <code>neighborhoods-N.gz</code>, with N from 0 through 255.
+    All pages share the index directory.</p>
+  <p>Each city entry contains a search name, a place ID, a display label, a ranking value, and a country code.
+    Neighborhood pages use the city ID to group local names and English names.</p>
+</main></body></html>

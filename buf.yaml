@@ -1,0 +1,12 @@
+version: v2
+lint:
+  use:
+    - STANDARD
+modules:
+  - path: services/accounts/proto
+  - path: services/authentication/proto
+  - path: services/profiles/proto
+  - path: services/graph/proto
+  - path: services/authorization/proto
+  - path: services/geoip/proto
+  - path: services/storage/proto

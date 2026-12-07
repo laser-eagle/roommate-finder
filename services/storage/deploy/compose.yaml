@@ -1,0 +1,16 @@
+services:
+  garage:
+    image: dxflrs/garage:v2.6.0
+    restart: unless-stopped
+    environment:
+      GARAGE_RPC_SECRET: ${STORAGE_GARAGE_RPC_SECRET:?Set the cluster RPC secret}
+      GARAGE_ADMIN_TOKEN: ${STORAGE_GARAGE_ADMIN_TOKEN:?Set the Garage administration token}
+    ports:
+      - "127.0.0.1:3900:3900"
+      - "10.78.0.1:3901:3901"
+      - "127.0.0.1:3903:3903"
+    volumes:
+      - ./garage.toml:/etc/garage.toml:ro
+      - seed:/var/lib/garage
+volumes:
+  seed: {}

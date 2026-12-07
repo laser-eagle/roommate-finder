@@ -1,0 +1,15 @@
+flowchart TD
+    accTitle: Sign-out
+    start(["POST /api/auth/logout"]) --> origin{"Does the request origin match the configured web origin?"}
+    origin -->|No| deny(["403 Forbidden"])
+    origin -->|Yes| cookie{"Does the browser have a well-formed roommate_session cookie?"}
+    cookie -->|Yes| revoke["Authentication revokes the matching session if it exists"]
+    revoke --> clear["Gateway clears the session cookie"]
+    cookie -->|No| clear
+    clear --> done(["204 No Content"])
+    all(["POST /api/auth/logout-all"]) --> sameOrigin{"Does the request origin match the configured web origin?"}
+    sameOrigin -->|No| deny
+    sameOrigin -->|Yes| valid{"Does the cookie identify an active session?"}
+    valid -->|No| expired(["401 Unauthorized"])
+    valid -->|Yes| revokeAll["Authentication revokes all sessions for this account"]
+    revokeAll --> clear

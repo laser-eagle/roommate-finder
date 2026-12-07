@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Storage · Roommate Finder</title>
+  <link rel="stylesheet" href="/admin.css"><link rel="stylesheet" href="/storage.css">
+  <script src="/storage.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="brandbar"><a class="brand" href="/">Roommate Finder<span class="brand-divider" id="environment">Administration</span></a></header>
+  <main class="layout" id="main">
+    <nav class="admin-nav" aria-label="Administration"><a href="/">Admin home</a><a href="/admin/storage" aria-current="page">Storage</a></nav>
+    <div class="page-heading"><h1>Storage</h1><button id="refresh" class="button">Refresh</button></div>
+    <nav id="sections" aria-label="Storage views">
+      <a href="#overview">Overview</a><a href="#devices">Devices</a><a href="#backends">Backends</a><a href="#backups">Backups</a><a href="#files">Files</a>
+    </nav>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="overview" aria-label="Overview">
+      <div id="metrics" class="storage-metrics"></div>
+      <div class="panel"><h2>Maintenance activity</h2><div id="jobs"></div></div>
+    </section>
+    <section id="devices" aria-label="Devices" hidden>
+      <div class="panel"><h2>Storage devices</h2><div id="fleet"></div></div>
+      <div class="panel"><h2>Connect a Garage node with Docker</h2>
+        <p id="garage-setup-status" role="status"></p>
+        <div id="local-node-setup" hidden>
+          <label>Coordinator URL<input id="local-node-url" readonly></label>
+          <button class="button" id="show-join-key" type="button">Show join key</button>
+          <label id="local-key-result" hidden>Garage join key<input id="local-node-key" readonly autocomplete="off"></label>
+        </div>
+        <ol>
+          <li>Download the Compose file to the storage host. Load the node image with <code>docker load -i roommate-garage-node.tar</code> or set <code>STORAGE_NODE_IMAGE</code> to your registry image.</li>
+          <li>Run <code>docker compose up -d</code> on that host.</li>
+          <li>Open <code>http://127.0.0.1:3911</code> on the host. Enter the coordinator’s HTTPS URL, Garage join key, failure zone, and disk allocation. Preconfigured hosts connect automatically.</li>
+        </ol>
+        <a class="button primary" href="/api/storage/node-compose" download="compose.yaml">Download Compose file</a>
+        <a id="node-image" class="button" href="/api/storage/node-image" download hidden>Download node image</a>
+      </div>
+      <details class="panel"><summary>Native agent or storage adapter</summary>
+        <form id="invite"><label>Role<select name="role"><option value="garage">Garage disk node</option><option value="adapter">Storage adapter</option></select></label>
+          <label>Zone<input name="zone" required maxlength="40" pattern="[a-z0-9-]+" placeholder="office-a"></label>
+          <label>Allocation (GiB)<input name="capacity" type="number" min="0.001" step="any" required></label>
+          <button class="button primary">Create invitation</button></form>
+        <label id="invitation-result" hidden>One-time invitation · expires in 24 hours<input id="invitation" readonly autocomplete="off"></label>
+        <ol><li>Install Node.js 24.11 or later and WireGuard. Garage disk nodes also need Docker.</li>
+          <li>Extract the agent bundle on the device. Copy <code>.env.example</code> to a protected environment file.</li>
+          <li>Set <code>STORAGE_ENROLL_URL</code>, <code>STORAGE_INVITATION</code>, <code>STORAGE_AGENT_VOLUME</code>, and <code>STORAGE_AGENT_STATE</code>.</li>
+          <li>Run <code>sudo sh installers/install-unix.sh /path/to/agent.env</code> on Linux or macOS. On Windows, run <code>installers\install-windows.ps1 -EnvironmentFile C:\path\agent.env</code> in an elevated PowerShell.</li></ol>
+        <a id="agent-bundle" class="button" href="/api/storage/agent" hidden>Download agent bundle</a>
+      </details>
+    </section>
+    <section id="backends" aria-label="Backends" hidden>
+      <div class="panel"><h2>Storage connections</h2><div id="connections"></div></div>
+      <details class="panel" id="editor"><summary>Add or edit a connection</summary>
+        <form id="profile" autocomplete="off">
+          <label>Approved destination<select id="approved"><option value="">Choose a destination</option></select></label>
+          <label>Connection name<input name="name" required maxlength="80"></label>
+          <label>Backend<select name="BACKEND"><option value="filesystem">Filesystem</option><option value="s3">S3 / Garage</option><option value="agent">Enrolled adapter</option></select></label>
+          <label data-kind="filesystem">Directory on coordinator<input name="ROOT"></label>
+          <label data-kind="agent">Adapter<select name="DEVICE_ID"></select></label>
+          <label data-kind="s3">Bucket<input name="BUCKET"></label><label data-kind="s3">Region<input name="REGION" placeholder="us-east-1"></label>
+          <label data-kind="s3">Endpoint (optional)<input type="url" name="ENDPOINT" placeholder="https://s3.example.org"></label>
+          <label data-kind="s3">Key prefix<input name="PREFIX" placeholder="objects/"></label>
+          <label data-kind="s3">Access key ID<input name="ACCESS_KEY_ID" autocomplete="off"></label>
+          <label data-kind="s3">Secret access key<input name="SECRET_ACCESS_KEY" type="password" autocomplete="new-password"></label>
+          <label data-kind="s3">Session token (optional)<input name="SESSION_TOKEN" type="password" autocomplete="new-password"></label>
+          <label data-kind="s3">Saved credentials<select name="credentialMode"><option value="keep">Keep existing values</option><option value="replace">Replace all values (empty uses host credentials)</option></select></label>
+          <button class="button primary">Test and save</button><button id="clear-profile" class="button" type="button">Clear form</button>
+        </form>
+        <p class="muted small">When editing, leave credential fields empty to keep the stored values. Create a new connection to change its destination.</p>
+      </details>
+    </section>
+    <section id="backups" aria-label="Backups" hidden>
+      <div class="panel"><div class="page-heading"><h2>Automatic backups</h2><button class="button primary" id="backup">Run backup</button></div>
+        <p id="schedule"></p></div>
+      <div class="panel"><h2>Recovery points</h2><div id="points"></div></div>
+      <div class="panel"><h2>Maintenance activity</h2><div id="backup-jobs"></div></div>
+    </section>
+    <section id="files" aria-label="Files" hidden>
+      <div class="panel"><h2>File catalog</h2>
+        <form id="unlock" hidden><label>Local operator code<input name="code" type="password" autocomplete="off" required></label><button class="button">Unlock files</button></form>
+        <form id="search"><label>Find a file<input name="q" type="search" maxlength="120" placeholder="File name or object key"></label><button class="button">Search</button></form>
+        <p id="file-status" role="status" class="muted"></p><div id="catalog"></div>
+        <div class="paging"><button class="button" id="previous" hidden>Previous page</button><button class="button" id="next" hidden>Next page</button></div>
+      </div>
+    </section>
+  </main>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Garage node · Roommate Finder</title>
+  <link rel="stylesheet" href="/node.css"><script src="/node.js" defer></script>
+</head>
+<body>
+  <header><div>Roommate Finder <span>Storage</span></div></header>
+  <main>
+    <div class="heading"><h1>Garage node</h1><strong id="state" role="status">Loading</strong></div>
+    <p id="fault" role="alert" hidden></p>
+    <section id="setup" hidden>
+      <h2>Connect this host</h2>
+      <p>Use the HTTPS address and Garage join key from your storage coordinator.</p>
+      <form method="post" autocomplete="off">
+        <label>Coordinator URL<input name="url" type="url" placeholder="https://storage.example.org" required></label>
+        <label>Garage join key<input name="key" type="password" minlength="32" maxlength="1024" autocomplete="off" required></label>
+        <div class="pair">
+          <label>Failure zone<input name="zone" placeholder="office-a" pattern="[a-z0-9\-]{1,40}" maxlength="40" required></label>
+          <label>Allocation (GiB)<input name="capacity" type="number" min="1" step="1" placeholder="100" required></label>
+        </div>
+        <button type="submit">Connect node</button>
+      </form>
+    </section>
+    <section id="details" hidden><h2>Node status</h2><dl>
+      <dt>Cluster membership</dt><dd id="phase"></dd>
+      <dt>Last heartbeat</dt><dd id="heartbeat"></dd>
+      <dt>Failure zone</dt><dd id="zone"></dd>
+      <dt>Disk allocation</dt><dd id="capacity"></dd>
+      <dt>Free on volume</dt><dd id="free"></dd>
+      <dt>Tunnel address</dt><dd id="address"></dd>
+      <dt>Device ID</dt><dd id="id"></dd>
+      <dt>Garage node ID</dt><dd id="nodeId"></dd>
+    </dl></section>
+    <noscript>Enable JavaScript to set up this node and see its status.</noscript>
+  </main>
+</body>
+</html>

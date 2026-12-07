@@ -1,0 +1,28 @@
+[
+  {
+    "kind": "Organization",
+    "table": "organizations.organization",
+    "id": "organization_id"
+  },
+  {
+    "kind": "Membership",
+    "table": "organizations.organization_member",
+    "id": "membership_id",
+    "edgeOnly": true,
+    "edge": {
+      "type": "MEMBER_OF",
+      "from": [
+        "Account",
+        "account_id"
+      ],
+      "to": [
+        "Organization",
+        "organization_id"
+      ],
+      "when": {
+        "status": "active",
+        "ended_at": null
+      }
+    }
+  }
+]

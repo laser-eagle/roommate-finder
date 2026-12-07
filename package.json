@@ -1,0 +1,45 @@
+{
+  "name": "roommate-finder",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "docs:generate": "pnpm --filter \"./services/*\" --if-present run docs:generate && node tools/generate-docs-catalog.mjs",
+    "service:new": "node tools/create-service.mjs",
+    "generate:account": "node tools/generate-account-operations.mjs",
+    "dev": "node infrastructure/Development/manage-local-apps.mjs start",
+    "dev:panel": "node infrastructure/Development/manage-developer-panel.mjs start",
+    "dev:panel:stop": "node infrastructure/Development/manage-developer-panel.mjs stop",
+    "dev:panel:setup": "node infrastructure/Development/configure-developer-https.mjs",
+    "dev:stop": "node infrastructure/Development/manage-local-apps.mjs stop",
+    "mailpit:start": "docker compose --project-name roommate_finder --env-file infrastructure/Development/compose.local.env -f infrastructure/Development/registration-e2e/compose.yaml up --wait --wait-timeout 30 mailpit",
+    "build": "pnpm --workspace-concurrency=1 -r build",
+    "db:init": "pnpm build && node packages/persistence/dist/dev/initialize-local.js",
+    "db:init:test": "pnpm build && node packages/persistence/dist/dev/initialize-test.js",
+    "db:rebuild": "pnpm build && node packages/persistence/dist/dev/initialize-local.js --rebuild",
+    "db:rebuild:staging": "pnpm build && node packages/persistence/dist/dev/initialize-staging.js",
+    "registration:build": "pnpm --filter geoip... --filter graph... --filter authorization... --filter authentication... --filter profiles... --filter accounts... --filter gateway... --workspace-concurrency=1 -r build",
+    "registration:start": "node infrastructure/Development/manage-local-apps.mjs start --registration",
+    "registration:prepare": "node infrastructure/Development/prepare-registration.mjs",
+    "registration:stop": "node infrastructure/Development/manage-local-apps.mjs stop --registration",
+    "registration:smoke": "node infrastructure/Development/smoke-registration.mjs",
+    "e2e:registration": "pnpm e2e:registration:dev",
+    "e2e:registration:dev": "pnpm registration:build && node packages/persistence/dist/dev/prepare-registration-database.js && docker compose --project-name roommate_finder --env-file infrastructure/Development/compose.local.env -f infrastructure/Development/registration-e2e/compose.yaml run --rm --build -T playwright",
+    "e2e:registration:staging": "pnpm registration:build && playwright test --config infrastructure/Development/registration-e2e/playwright.staging.config.ts",
+    "test": "pnpm --filter @roommate/service-runtime test && pnpm test:persistence && pnpm test:services && pnpm test:e2e",
+    "test:services": "pnpm --filter \"./services/*\" --workspace-concurrency=1 -r --if-present test",
+    "test:e2e": "pnpm --filter \"./services/*\" --workspace-concurrency=1 -r --if-present test:e2e",
+    "test:persistence": "pnpm --filter @roommate/persistence test",
+    "check:persistence": "pnpm --filter @roommate/persistence check"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "mailparser": "3.14.5",
+    "pm2": "7.1.2",
+    "smtp-server": "3.21.6"
+  }
+}

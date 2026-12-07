@@ -1,0 +1,63 @@
+services:
+  docs-portal:
+    build:
+      context: ../..
+      dockerfile: admin/docs/Dockerfile
+    image: roommate-finder-docs:local
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/docs/catalog.json]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  developer-panel:
+    build:
+      context: ../..
+      dockerfile: admin/developer/Dockerfile
+    image: roommate-finder-developer-panel:local
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=1m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    user: "${DEVELOPER_PANEL_UID:-1000}:${DEVELOPER_PANEL_GID:-1000}"
+    environment:
+      MONGO_GATEWAY_USERNAME: ${MONGO_GATEWAY_USERNAME:-admin}
+      STORAGE_ADMIN_TOKEN: ${STORAGE_ADMIN_TOKEN:-}
+      STORAGE_PANEL_TOKEN: ${STORAGE_PANEL_TOKEN:-}
+      STORAGE_PANEL_URL: ${STORAGE_PANEL_URL:-}
+      MONGO_GATEWAY_PASSWORD: ${MONGO_GATEWAY_PASSWORD:-}
+      ADMINER_GATEWAY_USERNAME: ${ADMINER_GATEWAY_USERNAME:-roommate}
+      ADMINER_GATEWAY_PASSWORD: ${ADMINER_GATEWAY_PASSWORD:-}
+      ADMINER_GATEWAY_DATABASE: ${ADMINER_GATEWAY_DATABASE:-roommate_finder}
+      PM2_HOME: /pm2
+      DEVELOPER_PANEL_TLS_DIR: /tls
+      DEVELOPER_NEO4J_HTTP_PORT: ${DEVELOPER_NEO4J_HTTP_PORT:-7474}
+      DEVELOPER_NEO4J_BOLT_PORT: ${DEVELOPER_NEO4J_BOLT_PORT:-7687}
+    volumes:
+      - type: bind
+        source: ../../.temp/registration-traces/developer/dashboard
+        target: /app/.temp/registration-traces/developer/dashboard
+        read_only: true
+      - type: volume
+        source: developer-panel-tls
+        target: /tls
+        read_only: true
+      - type: bind
+        source: "${DEVELOPER_PANEL_LOG_DIR:-${PM2_HOME:-${USERPROFILE:-${HOME}}/.pm2}/logs}"
+        target: /pm2/logs
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: [CMD, python, -c, "import os, ssl, urllib.request; urllib.request.urlopen('https://127.0.0.1:' + os.environ.get('DEVELOPER_PANEL_PORT', '9091') + '/', context=ssl.create_default_context(cafile='/tls/certificate.pem'), timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      start_period: 5s
+      retries: 3

@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the private security dashboard evidence
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=1min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

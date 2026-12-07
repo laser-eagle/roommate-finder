@@ -1,0 +1,16 @@
+{
+  "service": "applications",
+  "stores": {
+    "postgresql": {
+      "namespace": "applications",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    },
+    "mongodb": {
+      "database": "roommate_applications",
+      "collections": "mongodb/collections.json"
+    }
+  },
+  "format": "source"
+}

@@ -1,0 +1,21 @@
+{
+  "service": "community",
+  "stores": {
+    "postgresql": {
+      "namespace": "community",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    },
+    "mongodb": {
+      "database": "roommate_community",
+      "collections": "mongodb/collections.json"
+    },
+    "neo4j": {
+      "prefix": "community",
+      "definition": "neo4j/schema.ts",
+      "contract": "neo4j/contract.json"
+    }
+  },
+  "format": "source"
+}

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { SiteHeader } from '../../components/SiteHeader/SiteHeader'
+import { useLocation } from 'react-router'
 import { listingForPreview } from './listing.mock'
 import { homes } from '../discovery/housing.data'
-import { useSavedHomes } from '../discovery/useSavedHomes'
+import type { SavedHomes } from '../discovery/useSavedHomes'
 import type { ContactAction, PreviewState } from './listing.types'
 import { ListingHeading } from './components/ListingHeading'
 import { ListingPhotoGallery } from './components/ListingPhotoGallery'
@@ -15,19 +15,19 @@ import { MockupControls } from './components/MockupControls'
 import { ListingLoading, ListingNotFound } from './components/ListingStates'
 import './ListingDetailView.css'
 
-export function ListingDetailView() {
+export function ListingDetailView({ savedIds, toggleSaved }: SavedHomes) {
   const [preview, setPreview] = useState<PreviewState>('default')
-  const { savedIds, toggleSaved } = useSavedHomes()
   const [pending, setPending] = useState(false)
   const [notice, setNotice] = useState('')
   const [contact, setContact] = useState<ContactAction | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const { pathname, search } = useLocation()
+  const path = pathname.replace(/\/+$/, '') || '/'
   const source = path === '/' ? homes[0] : homes.find((home) => path === `/listings/${home.id}`)
   const listing = listingForPreview(preview, source)
   const saved = savedIds.includes(listing.id)
   const isDetail = Boolean(source)
-  const showReviewControls = new URLSearchParams(window.location.search).get('review') === '1'
+  const showReviewControls = new URLSearchParams(search).get('review') === '1'
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
   useEffect(() => {
@@ -62,7 +62,6 @@ export function ListingDetailView() {
 
   return (
     <>
-      <SiteHeader savedCount={savedIds.length} />
       <main id="main-content" className="container listing-main" tabIndex={-1}>
         {!isDetail || preview === 'not-found' ? <ListingNotFound /> : preview === 'loading' ? <ListingLoading /> : (
           <>

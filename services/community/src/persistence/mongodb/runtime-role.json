@@ -1,0 +1,42 @@
+{
+  "role": "roommate_community_runtime",
+  "privileges": [
+    {
+      "resource": {
+        "db": "roommate_community",
+        "collection": "post"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_community",
+        "collection": "post_comment"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_community",
+        "collection": "post_reaction"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    }
+  ],
+  "roles": []
+}

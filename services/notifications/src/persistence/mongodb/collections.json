@@ -1,0 +1,207 @@
+{
+  "collections": [
+    {
+      "collection": "notification_preference",
+      "validator": "schemas/notification_preference.json",
+      "indexes": [
+        {
+          "key": {
+            "account_id_ref": 1,
+            "event_type": 1,
+            "channel": 1,
+            "search_id_ref": 1
+          },
+          "name": "notification_preference_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "search_id_ref": 1
+          },
+          "name": "notification_preference_02",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "channel_endpoint",
+      "validator": "schemas/channel_endpoint.json",
+      "indexes": [
+        {
+          "key": {
+            "account_id_ref": 1
+          },
+          "name": "channel_endpoint_01",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "reminder",
+      "validator": "schemas/reminder.json",
+      "indexes": [
+        {
+          "key": {
+            "status": 1,
+            "due_at": 1
+          },
+          "name": "reminder_01",
+          "unique": false
+        },
+        {
+          "key": {
+            "recipient_account_id_ref": 1
+          },
+          "name": "reminder_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "source_resource_id_ref": 1
+          },
+          "name": "reminder_03",
+          "unique": false
+        },
+        {
+          "key": {
+            "deduplication_key": 1
+          },
+          "name": "reminder_04",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "notification",
+      "validator": "schemas/notification.json",
+      "indexes": [
+        {
+          "key": {
+            "event_id": 1,
+            "recipient_key": 1,
+            "notification_kind": 1
+          },
+          "name": "notification_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "recipient_key": 1,
+            "created_at": -1
+          },
+          "name": "notification_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "recipient_account_id_ref": 1
+          },
+          "name": "notification_03",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "delivery",
+      "validator": "schemas/delivery.json",
+      "indexes": [
+        {
+          "key": {
+            "notification_id_ref": 1,
+            "channel": 1,
+            "endpoint_id_ref": 1
+          },
+          "name": "delivery_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "status": 1,
+            "scheduled_at": 1
+          },
+          "name": "delivery_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "endpoint_id_ref": 1
+          },
+          "name": "delivery_03",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "delivery_attempt",
+      "validator": "schemas/delivery_attempt.json",
+      "indexes": [
+        {
+          "key": {
+            "delivery_id_ref": 1,
+            "attempt_number": 1
+          },
+          "name": "delivery_attempt_01",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "delivery_secret",
+      "validator": "schemas/delivery_secret.json",
+      "indexes": [
+        {
+          "key": {
+            "expires_at": 1
+          },
+          "name": "delivery_secret_01",
+          "unique": false,
+          "expireAfterSeconds": 0
+        },
+        {
+          "key": {
+            "delivery_id_ref": 1
+          },
+          "name": "delivery_secret_02",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "digest",
+      "validator": "schemas/digest.json",
+      "indexes": [
+        {
+          "key": {
+            "recipient_key": 1,
+            "channel": 1,
+            "window_start": 1,
+            "window_end": 1
+          },
+          "name": "digest_01",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "digest_item",
+      "validator": "schemas/digest_item.json",
+      "indexes": [
+        {
+          "key": {
+            "digest_id_ref": 1,
+            "notification_id_ref": 1
+          },
+          "name": "digest_item_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "notification_id_ref": 1
+          },
+          "name": "digest_item_02",
+          "unique": false
+        }
+      ]
+    }
+  ]
+}

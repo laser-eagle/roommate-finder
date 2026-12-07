@@ -1,0 +1,9 @@
+.create-listing-page { max-width: 720px; padding-block: clamp(32px, 5vw, 64px); }
+.create-listing-page h1 { margin-bottom: 28px; }
+.create-listing-page .listing-form {
+  padding: clamp(16px, 4vw, 36px); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.create-listing-page .listing-form-actions {
+  display: flex; flex-wrap: wrap; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line);
+}

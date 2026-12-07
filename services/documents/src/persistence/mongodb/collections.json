@@ -1,0 +1,51 @@
+{
+  "collections": [
+    {
+      "collection": "file_asset",
+      "validator": "schemas/file_asset.json",
+      "indexes": [
+        {
+          "key": {
+            "owner_account_id_ref": 1
+          },
+          "name": "file_asset_01",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "file_version",
+      "validator": "schemas/file_version.json",
+      "indexes": [
+        {
+          "key": {
+            "file_id_ref": 1,
+            "version_number": 1
+          },
+          "name": "file_version_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "storage_key": 1
+          },
+          "name": "file_version_02",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "file_scan",
+      "validator": "schemas/file_scan.json",
+      "indexes": [
+        {
+          "key": {
+            "file_version_id_ref": 1
+          },
+          "name": "file_scan_01",
+          "unique": false
+        }
+      ]
+    }
+  ]
+}

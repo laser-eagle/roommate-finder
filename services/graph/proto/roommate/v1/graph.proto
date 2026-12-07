@@ -1,0 +1,17 @@
+syntax = "proto3";
+package roommate.v1;
+
+// JSON representation of a directed, owner-declared relationship.
+message GraphRelationship {
+  string type = 1;
+  string from = 2;
+  string to = 3;
+}
+
+// GET /internal/graph/resources/{kind}/{id}
+message GraphResourceResponse {
+  string kind = 1;
+  string id = 2;
+  repeated GraphRelationship relationships = 3;
+  optional string next_cursor = 4;
+}

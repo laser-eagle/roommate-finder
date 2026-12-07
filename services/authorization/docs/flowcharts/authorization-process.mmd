@@ -1,0 +1,22 @@
+flowchart TD
+    accTitle: Authorization flow
+    request(["Receiving service requests a decision"])
+    request --> delegation{"Valid delegation to Authorization from the original recipient?"}
+    delegation -->|No| unauthorized(["401 Unauthorized"])
+    delegation -->|Yes| body{"Valid resource, action and target fields?"}
+    body -->|No| invalid(["400 Bad Request"])
+    body -->|Yes| select["Select the original audience's policy or the catalog default"]
+
+    select --> rules["Find rules for the resource and action, deny rules first"]
+    rules --> candidate{"Another rule to check?"}
+    candidate -->|No| deny(["200 with allowed = false"])
+    candidate -->|Yes| conditions{"Role and expression match?"}
+    conditions -->|No| candidate
+    conditions -->|Yes| relationship{"Does the rule require a relationship?"}
+    relationship -->|No| effect{"Rule effect?"}
+    relationship -->|Yes| lookup["Check the directed edge in Neo4j"]
+    lookup -->|Edge absent| candidate
+    lookup -->|Edge present| effect
+    lookup -->|Query fails| unavailable(["503 Service Unavailable"])
+    effect -->|Deny| deny
+    effect -->|Allow| allow(["200 with allowed = true"])

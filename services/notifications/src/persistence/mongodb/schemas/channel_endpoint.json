@@ -1,0 +1,57 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "CHANNEL_ENDPOINT",
+    "required": [
+      "_id",
+      "recipient_key",
+      "channel",
+      "address_ciphertext",
+      "status",
+      "schema_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "account_id_ref": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "recipient_key": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "channel": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "address_ciphertext": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "status": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "verified_at": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+name: roommate_finder
+
+volumes:
+  developer-panel-tls:
+    external: true
+    name: roommate_finder_developer-panel-tls
+
+services:
+  docs-portal:
+    extends:
+      file: compose.common.yaml
+      service: docs-portal
+    ports:
+      - "127.0.0.1:9182:8080"
+  developer-panel:
+    extends:
+      file: compose.common.yaml
+      service: developer-panel
+    # Native Linux host services bind to loopback, not the Docker bridge gateway.
+    network_mode: host
+    # Bind HTTPS and redirect ports, then drop UID/GID before serving requests.
+    user: "0:0"
+    cap_add: [NET_BIND_SERVICE, SETUID, SETGID]
+    environment:
+      DEVELOPER_PANEL_PORT: "443"
+      DEVELOPER_PANEL_HTTP_PORT: "80"
+      DEVELOPER_PANEL_RUN_UID: "${DEVELOPER_PANEL_UID:-1000}"
+      DEVELOPER_PANEL_RUN_GID: "${DEVELOPER_PANEL_GID:-1000}"
+      DEVELOPER_PANEL_BIND: 127.0.0.1
+      DEVELOPER_PANEL_PROBE_HOST: 127.0.0.1
+      DOCS_PORTAL_HOST: 127.0.0.1
+      DOCS_PORTAL_PORT: "9182"

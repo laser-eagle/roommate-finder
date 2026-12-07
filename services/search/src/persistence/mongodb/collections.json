@@ -1,0 +1,211 @@
+{
+  "collections": [
+    {
+      "collection": "saved_search",
+      "validator": "schemas/saved_search.json",
+      "indexes": [
+        {
+          "key": {
+            "schedule.next_run_at": 1
+          },
+          "name": "saved_search_01",
+          "unique": false,
+          "partialFilterExpression": {
+            "schedule.paused": false
+          }
+        },
+        {
+          "key": {
+            "account_id_ref": 1
+          },
+          "name": "saved_search_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "shared_search_id_ref": 1
+          },
+          "name": "saved_search_03",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "search_run",
+      "validator": "schemas/search_run.json",
+      "indexes": [
+        {
+          "key": {
+            "search_id_ref": 1
+          },
+          "name": "search_run_01",
+          "unique": false
+        },
+        {
+          "key": {
+            "account_id_ref": 1
+          },
+          "name": "search_run_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "occurrence_key": 1
+          },
+          "name": "search_run_03",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "search_attempt",
+      "validator": "schemas/search_attempt.json",
+      "indexes": [
+        {
+          "key": {
+            "run_id_ref": 1,
+            "attempt_number": 1
+          },
+          "name": "search_attempt_01",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "match_result",
+      "validator": "schemas/match_result.json",
+      "indexes": [
+        {
+          "key": {
+            "run_id_ref": 1,
+            "target_type": 1,
+            "target_id_ref": 1
+          },
+          "name": "match_result_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "target_id_ref": 1
+          },
+          "name": "match_result_02",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "canonical_housing_target",
+      "validator": "schemas/canonical_housing_target.json",
+      "indexes": [
+        {
+          "key": {
+            "unit_id_ref": 1,
+            "room_id_ref": 1
+          },
+          "name": "canonical_housing_target_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "room_id_ref": 1
+          },
+          "name": "canonical_housing_target_02",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "listing_search_projection",
+      "validator": "schemas/listing_search_projection.json",
+      "indexes": [
+        {
+          "key": {
+            "location.point": "2dsphere"
+          },
+          "name": "listing_search_projection_01",
+          "unique": false
+        },
+        {
+          "key": {
+            "publication_status": 1,
+            "available_on": 1
+          },
+          "name": "listing_search_projection_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "canonical_target_id_ref": 1
+          },
+          "name": "listing_search_projection_03",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "search_change_signal",
+      "validator": "schemas/search_change_signal.json",
+      "indexes": [
+        {
+          "key": {
+            "listing_id_ref": 1
+          },
+          "name": "search_change_signal_01",
+          "unique": false
+        },
+        {
+          "key": {
+            "search_id_ref": 1
+          },
+          "name": "search_change_signal_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "change_key": 1
+          },
+          "name": "search_change_signal_03",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "search_destination",
+      "validator": "schemas/search_destination.json",
+      "indexes": [
+        {
+          "key": {
+            "search_id_ref": 1
+          },
+          "name": "search_destination_01",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "commute_estimate",
+      "validator": "schemas/commute_estimate.json",
+      "indexes": [
+        {
+          "key": {
+            "destination_id_ref": 1,
+            "destination_version": 1,
+            "listing_id_ref": 1,
+            "listing_location_version": 1,
+            "travel_mode": 1,
+            "routing_data_version": 1
+          },
+          "name": "commute_estimate_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "listing_id_ref": 1
+          },
+          "name": "commute_estimate_02",
+          "unique": false
+        }
+      ]
+    }
+  ]
+}
