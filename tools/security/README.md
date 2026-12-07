@@ -44,6 +44,8 @@ The catalog review covers 1,799 lookup-name and location-ID matches in 282 compr
 from Overture Maps release `2026-11-18.0`. For staged and worktree scans, the scanner checks
 each shard's path and SHA-256 against `reviewed-location-shards.sha256`. Only matching
 archives qualify for the Gitleaks exception for the generic API key rule's lookup-name/ID pattern.
+A history scan checks the SHA-256 of the Git blob for each commit that touches the release.
+The exception applies only to commits containing the reviewed bytes at the reviewed path.
 A changed or renamed shard gets the default checks. Review its reported matches against the
 catalog records before updating a checksum.
 

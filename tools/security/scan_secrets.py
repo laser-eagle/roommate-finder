@@ -1,6 +1,7 @@
 """Scan the exact Git index, commit-eligible working files, or Git history."""
 
 import argparse
+from collections import defaultdict
 import hashlib
 import json
 import os
@@ -89,38 +90,72 @@ def working_contents(root):
     return contents
 
 
-def snapshot_config(snapshot):
-    catalog = snapshot / LOCATION_RELEASE
-    if not catalog.is_dir():
-        return CONFIG
-
-    names = []
+def location_reviews():
+    reviews = {}
     for line in LOCATION_REVIEWS.read_text(encoding="ascii").splitlines():
         digest, name = line.split()
         if not re.fullmatch(r"(?:cities|prefixes)-[0-9]+\.gz", name):
             raise ValueError("Invalid shard name in the location review.")
-        shard = catalog / name
-        if shard.is_file() and hashlib.sha256(shard.read_bytes()).hexdigest() == digest:
-            names.append(re.escape(name))
-    if not names:
+        reviews[name] = digest
+    return reviews
+
+
+def reviewed_history(root, reviews):
+    release = LOCATION_RELEASE.as_posix()
+    commits = git("rev-list", "--all", "--reflog", "--full-history", "--", release, root=root).splitlines()
+    groups = defaultdict(list)
+    digests = {}
+    for rev in commits:
+        commit = rev.decode("ascii")
+        entries = {}
+        for row in git("ls-tree", "-r", "-z", commit, "--", release, root=root).split(b"\0"):
+            if row:
+                meta, path = row.split(b"\t", 1)
+                mode, _, oid = meta.split()
+                path = PurePosixPath(os.fsdecode(path))
+                if mode in (b"100644", b"100755") and path.parent.as_posix() == release and path.name in reviews:
+                    entries[path.name] = oid.decode("ascii")
+        unseen = set(entries.values()) - digests.keys()
+        for oid, data in index_contents([(oid, oid) for oid in unseen], root):
+            digests[oid] = hashlib.sha256(data).hexdigest()
+        names = tuple(sorted(name for name, oid in entries.items() if digests[oid] == reviews[name]))
+        if names:
+            groups[names].append(commit)
+    return groups
+
+
+def scan_config(snapshot, root, mode):
+    reviews = location_reviews()
+    catalog = snapshot / LOCATION_RELEASE
+    if mode == "history":
+        groups = reviewed_history(root, reviews)
+    else:
+        names = tuple(name for name, digest in reviews.items() if (catalog / name).is_file()
+                      and hashlib.sha256((catalog / name).read_bytes()).hexdigest() == digest)
+        groups = {names: []} if names else {}
+    if not groups:
         return CONFIG
 
-    # Gitleaks can report snapshot files with native or slash-separated paths.
     def path_pattern(path):
         return r"[/\\]".join(re.escape(part) for part in path.as_posix().split("/"))
 
-    path = rf"^(?:{path_pattern(snapshot)}[/\\])?{path_pattern(LOCATION_RELEASE)}[/\\](?:{'|'.join(names)})$"
+    prefix = "" if mode == "history" else rf"(?:{path_pattern(snapshot)}[/\\])?"
     uuid_prefix = r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-"
     # One Gitleaks read boundary ends inside the final ID for a "kapi" lookup.
     matches = [rf'^[^"\r\n]+","{uuid_prefix}[0-9a-f]{{12}}"$', rf'^kapi","{uuid_prefix}[0-9a-f]{{11}}$']
     config = snapshot.parent / "reviewed-locations.toml"
-    config.write_text(
-        CONFIG.read_text(encoding="utf-8") + '\n[[allowlists]]\n'
-        'description = "Reviewed Overture lookup names followed by location IDs"\n'
-        'targetRules = ["generic-api-key"]\ncondition = "AND"\nregexTarget = "match"\n'
-        + f"paths = [{json.dumps(path)}]\nregexes = {json.dumps(matches)}\n",
-        encoding="utf-8",
-    )
+    sections = [CONFIG.read_text(encoding="utf-8")]
+    for names, commits in groups.items():
+        filenames = "|".join(re.escape(name) for name in names)
+        path = rf"^{prefix}{path_pattern(LOCATION_RELEASE)}[/\\](?:{filenames})$"
+        sections.append(
+            '\n[[allowlists]]\ndescription = "Reviewed Overture lookup names followed by location IDs"\n'
+            'targetRules = ["generic-api-key"]\ncondition = "AND"\nregexTarget = "match"\n'
+            + f"paths = [{json.dumps(path)}]\nregexes = {json.dumps(matches)}\n"
+        )
+        if commits:
+            sections.append(f"commits = {json.dumps(commits)}\n")
+    config.write_text("".join(sections), encoding="utf-8")
     return config
 
 
@@ -156,7 +191,7 @@ def run_scan(mode, root=ROOT, scanner=None):
                 destination.write_bytes(data)
             command = ["dir", str(snapshot)]
         command += [
-            "--config", str(CONFIG if mode == "history" else snapshot_config(snapshot)),
+            "--config", str(scan_config(snapshot, root, mode)),
             "--ignore-gitleaks-allow", "--gitleaks-ignore-path", str(temp / "no-ignores"),
             "--redact=100", "--no-banner", "--no-color", "--log-level", "error",
             "--max-archive-depth", "3", "--timeout", "60",

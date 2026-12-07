@@ -115,7 +115,9 @@ class SecretGuardTests(unittest.TestCase):
 
     def test_reviewed_bytes_still_scan_other_rules_and_generic_assignments(self):
         # Approve a synthetic checksum to exercise the content restriction independently.
-        records = [["key", str(uuid.uuid4())], {"api_key": str(uuid.uuid4()), "value": self.fake}]
+        location_id = uuid.UUID(int=0x0123456789ABCDEF0123456789ABCDEF, version=4)
+        example_value = uuid.uuid5(uuid.NAMESPACE_DNS, "secret-test.example.invalid")
+        records = [["key", str(location_id)], {"api_key": str(example_value), "value": self.fake}]
         archive = gzip.compress(json.dumps(records, separators=(",", ":")).encode())
         shard = self.root / LOCATION_RELEASE / "cities-1.gz"
         shard.parent.mkdir(parents=True)
@@ -125,9 +127,37 @@ class SecretGuardTests(unittest.TestCase):
         self.git("add", ".")
         with patch("scan_secrets.LOCATION_REVIEWS", review):
             result, output = self.scan()
+            self.git("commit", "-qm", "Test rule and path restrictions in history")
+            history_result, history_output = self.scan("history")
         self.assertEqual(result, 1)
         self.assertEqual(output.count("(generic-api-key)"), 1)
         self.assertIn("github-pat", output)
+        self.assertEqual(history_result, 1)
+        self.assertEqual(history_output.count("(generic-api-key)"), 1)
+        self.assertIn("github-pat", history_output)
+
+    def test_history_uses_the_blob_from_each_commit_after_restore_and_deletion(self):
+        source = ROOT / LOCATION_RELEASE / "cities-1.gz"
+        shard = self.root / LOCATION_RELEASE / source.name
+        shard.parent.mkdir(parents=True)
+        shutil.copyfile(source, shard)
+        self.git("add", ".")
+        self.git("commit", "-qm", "Add reviewed catalog")
+        self.assertEqual(self.scan("history")[0], 0)
+        records = json.loads(gzip.decompress(shard.read_bytes()))
+        records.append([self.fake])
+        shard.write_bytes(gzip.compress(json.dumps(records, separators=(",", ":")).encode()))
+        self.git("commit", "-qam", "Add synthetic credential")
+        bad_commit = subprocess.check_output(["git", "-C", str(self.root), "rev-parse", "HEAD"])[:12].decode()
+        shutil.copyfile(source, shard)
+        self.git("commit", "-qam", "Restore reviewed catalog")
+        shard.unlink()
+        self.git("commit", "-qam", "Remove catalog")
+        result, output = self.scan("history")
+        self.assertEqual(result, 1)
+        self.assertIn("(github-pat) " + bad_commit, output)
+        self.assertIn("(generic-api-key) " + bad_commit, output)
+        self.assertTrue(all(line.endswith(bad_commit) for line in output.splitlines()))
 
     def test_documentation_and_websocket_test_still_block_tokens(self):
         targets = ["services/listings/README.md", "admin/developer/tests/test_neo4j_proxy.py"]
