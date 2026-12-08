@@ -61,7 +61,7 @@ class DockerSetupTests(unittest.TestCase):
     def test_installation_rechecks_docker_and_compose(self):
         with patch.object(setup_docker, "find_docker", side_effect=[None, "docker"]), \
                 patch.object(setup_docker, "install_docker") as install, \
-                patch.object(setup_docker, "run_command", side_effect=["Docker 29", "2.17.0"]):
+                patch.object(setup_docker, "run_command", side_effect=["Docker 29", "2.20.3"]):
             self.assertEqual(setup_docker.ensure_docker(assume_yes=True), "docker")
             install.assert_called_once_with(True)
 
@@ -75,8 +75,8 @@ class DockerSetupTests(unittest.TestCase):
 
     def test_old_compose_is_rejected(self):
         with patch.object(setup_docker, "find_docker", return_value="docker"), \
-                patch.object(setup_docker, "run_command", side_effect=["Docker 29", "2.16.0"]):
-            with self.assertRaisesRegex(RuntimeError, "2.17"):
+                patch.object(setup_docker, "run_command", side_effect=["Docker 29", "2.20.2"]):
+            with self.assertRaisesRegex(RuntimeError, "2.20.3"):
                 setup_docker.ensure_docker()
 
     def test_windows_and_mac_install_commands(self):

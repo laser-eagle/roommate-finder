@@ -2,16 +2,17 @@
 
 Start the web app, backend services, and developer tools from the repository root.
 
-## Prerequisites
+## First-time setup
 
-Start Docker with Linux containers. Use Node.js 24.11 or later and pnpm 12.21.0.
-
-## Install and build
-
-Install the workspace dependencies and build the services.
+With Git and Python 3.10 or later installed, run the setup command from the repository root. [Development setup](../README.md#development-setup)
 
 ```sh
-pnpm install --frozen-lockfile
+python setup.py
+```
+
+Open a new terminal if setup installed tools, start Docker with Linux containers, and build the services.
+
+```sh
 pnpm build
 ```
 

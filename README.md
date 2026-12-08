@@ -22,14 +22,19 @@ This project is in prototype mode. Current schema definitions initialize fresh s
 
 # Development setup
 
-Create an internal HTTP service with `pnpm service:new <name>`, then run `pnpm install` to link its workspace dependencies and `pnpm --filter <name>... build` to build it. The scaffold includes a service-owned proto directory and an `@roommate-contracts/<name>` workspace package. The service build generates its exports, and `pnpm --filter <name> start:dev` regenerates them when its schemas change. The scaffold copies its resource policy to `src/service.policy.yaml`. Each YAML document names one resource and lists its action rules. The root endpoint permits `ServiceInfo/read` for a signed Gateway service context. The service enforces the policy with CASL. The Nest build includes the policy in the compiled service. Configure `SERVICE_CONTEXT_PUBLIC_KEYS` with the public PEM for each trusted signer. A service that makes outbound calls also needs its own `SERVICE_CONTEXT_PRIVATE_KEY`.
-
-Use Docker for local development. Use the shared server for testing and staging. [Local database setup](infrastructure/Development/README.md) · [Shared server guide](infrastructure/Development/SERVER.md)
-
-Use Node.js 24.11 or later and pnpm 12.21.0. Start Docker and run these commands from the repository root.
+After cloning the repository, run this command from the repository root with Git and Python 3.10 or later on your PATH. On macOS and Linux, use `python3` if that is the name of your Python interpreter.
 
 ```sh
-pnpm install --frozen-lockfile
+python setup.py
+```
+
+Setup checks the Node.js minimum and exact pnpm version in `package.json`, installs missing or incompatible tools for your user account, checks Docker and Compose, enables the Gitleaks pre-commit and pre-push hooks, and installs workspace dependencies from `pnpm-lock.yaml`. You can rerun it after an interrupted installation.
+
+If Docker is missing, setup offers to install it using WinGet on Windows, Homebrew on macOS, or Docker's installer on supported Linux distributions. The installer can request administrator access. If Docker is already installed and Compose needs an update, setup prints the required version. [Docker setup and supported platforms](infrastructure/Development/README.md#check-or-install-docker)
+
+If setup installed command-line tools, open a new terminal to pick up PATH changes. Start Docker with Linux containers, then build and start the app from the repository root.
+
+```sh
 pnpm build
 pnpm dev
 ```
@@ -60,10 +65,8 @@ Their entities, custom persistence operations, schema setup, and tests remain un
 The [workspace guide](packages/persistence/README.md) covers service commands, fresh database setup, and packaging.
 For the frontend, use `pnpm --filter web build` or `pnpm --filter web dev`.
 
-Install the local secret checks before the first commit:
+Use Docker for local development. Use the shared server for testing and staging. [Local database setup](infrastructure/Development/README.md) · [Shared server guide](infrastructure/Development/SERVER.md)
 
-```sh
-python tools/security/install.py
-```
+Create an internal HTTP service with `pnpm service:new <name>`, then run `pnpm install` to link its workspace dependencies and `pnpm --filter <name>... build` to build it. The scaffold includes a service-owned proto directory and an `@roommate-contracts/<name>` workspace package. The service build generates its exports, and `pnpm --filter <name> start:dev` regenerates them when its schemas change. The scaffold copies its resource policy to `src/service.policy.yaml`. Each YAML document names one resource and lists its action rules. The root endpoint permits `ServiceInfo/read` for a signed Gateway service context. The service enforces the policy with CASL. The Nest build includes the policy in the compiled service. Configure `SERVICE_CONTEXT_PUBLIC_KEYS` with the public PEM for each trusted signer. A service that makes outbound calls also needs its own `SERVICE_CONTEXT_PRIVATE_KEY`.
 
 See [Secret checks](tools/security/README.md) for scan commands and credential handling.

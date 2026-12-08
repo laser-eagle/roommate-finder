@@ -170,9 +170,9 @@ def ensure_docker(*, assume_yes=False, check_only=False):
             "Finish Docker Desktop setup or install the Docker Compose plugin.\n"
             "https://docs.docker.com/compose/install/\n" + str(error)
         ) from error
-    match = re.search(r"(\d+)\.(\d+)", version)
-    if not match or tuple(map(int, match.groups())) < (2, 17):
-        raise RuntimeError("Docker Compose 2.17 or later is required. Update your Compose plugin or Docker Desktop.")
+    match = re.search(r"(\d+)\.(\d+)(?:\.(\d+))?", version)
+    if not match or tuple(map(int, match.groups(default="0"))) < (2, 20, 3):
+        raise RuntimeError("Docker Compose 2.20.3 or later is required. Update your Compose plugin or Docker Desktop.")
     return docker
 
 
