@@ -35,7 +35,7 @@ class AdminTlsTests(unittest.TestCase):
         original = (self.root / "admin.crt").read_bytes()
         tls.configure()
         self.assertEqual((self.root / "admin.crt").read_bytes(), original)
-        identities = [("-verify_hostname", host) for host in (tls.HOST, tls.DATABASE_HOST, tls.MONGO_EXPRESS_HOST)]
+        identities = [("-verify_hostname", host) for host in (tls.HOST, tls.APP_HOST, tls.DATABASE_HOST, tls.MONGO_EXPRESS_HOST)]
         for flag, identity in identities + [("-verify_ip", tls.ADDRESS)]:
             tls.run("openssl", "verify", "-CAfile", str(self.root / "ca.crt"),
                     "-purpose", "sslserver", flag, identity, str(self.root / "admin.crt"))

@@ -14,6 +14,7 @@ no-resolv
 server=127.0.0.53
 local=/roommatefinder.staging/
 local=/db.staging/
+host-record=roommatefinder.staging,10.77.0.1
 host-record=adminer.db.staging,10.77.0.1
 host-record=mongo-express.db.staging,10.77.0.1
 host-record=mongo.db.staging,10.77.0.1

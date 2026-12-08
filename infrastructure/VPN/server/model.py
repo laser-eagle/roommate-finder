@@ -13,7 +13,7 @@ import time
 STATE = Path(os.environ.get("RFVPN_STATE", "/var/lib/roommate-vpn"))
 CONFIG = Path(os.environ.get("RFVPN_CONFIG", "/etc/roommate-vpn/settings.json"))
 PROFILES = {
-    "developer": [5432, 27017, 8080, 8081],
+    "developer": [5432, 27017, 8080, 8081, 9185],
     "postgres": [5432], "mongo": [27017], "databases": [5432, 27017],
     "panels": [8080, 8081], "db-admin": [5432, 27017, 8080, 8081],
     "server-admin": [22, 5432, 27017, 8080, 8081],

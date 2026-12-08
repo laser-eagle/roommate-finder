@@ -6,6 +6,7 @@ import tempfile
 
 ROOT = Path("/etc/roommate-vpn")
 HOST = "admin.roommatefinder.staging"
+APP_HOST = "roommatefinder.staging"
 DATABASE_HOST = "adminer.db.staging"
 MONGO_EXPRESS_HOST = "mongo-express.db.staging"
 ADDRESS = "10.77.0.1"
@@ -31,6 +32,8 @@ def configure():
             run("openssl", "verify", "-CAfile", str(ROOT / "ca.crt"),
                 "-purpose", "sslserver", "-verify_hostname", MONGO_EXPRESS_HOST, str(ROOT / "admin.crt"))
             run("openssl", "verify", "-CAfile", str(ROOT / "ca.crt"),
+                "-purpose", "sslserver", "-verify_hostname", APP_HOST, str(ROOT / "admin.crt"))
+            run("openssl", "verify", "-CAfile", str(ROOT / "ca.crt"),
                 "-verify_ip", ADDRESS, str(ROOT / "admin.crt"))
             return
         except subprocess.CalledProcessError:
@@ -41,7 +44,7 @@ def configure():
             "-subj", "/CN=" + HOST, "-keyout", str(temp / "admin.key"),
             "-out", str(temp / "admin.csr"))
         (temp / "admin.ext").write_text(
-            f"subjectAltName=DNS:{HOST},DNS:{DATABASE_HOST},DNS:{MONGO_EXPRESS_HOST},IP:{ADDRESS}\n"
+            f"subjectAltName=DNS:{HOST},DNS:{APP_HOST},DNS:{DATABASE_HOST},DNS:{MONGO_EXPRESS_HOST},IP:{ADDRESS}\n"
             "basicConstraints=critical,CA:FALSE\n"
             "keyUsage=critical,digitalSignature,keyEncipherment\n"
             "extendedKeyUsage=serverAuth\n")

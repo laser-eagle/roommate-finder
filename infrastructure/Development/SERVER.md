@@ -11,6 +11,8 @@ The [public onboarding page](https://admin.roommatefinder.eu/) provides access-t
 The [private admin panel](https://admin.roommatefinder.staging/) requires VPN DNS, administration permission, and administrator credentials.
 The [admin guide](../../admin/README.md) covers deployment and DNS.
 
+The [staging app guide](../Staging/README.md) covers the prepared VPN hostname and deployment from `main`. Activation is pending the server upgrade.
+
 Docker Engine and Compose come from the official Docker package repository.
 Docker starts at boot. Both databases and admin panels use the `unless-stopped` restart policy.
 Named volumes store database data.
@@ -28,7 +30,8 @@ Local copies are in the ignored `.secrets/development` directory:
 - `MongoDB.env`
 - `PostGreSQL.env`
 
-The SSH key is `.ssh/roommate_finder`. Its passphrase is in `.ssh/pass.txt`.
+Read the staging SSH address from `.ssh/server-ip.txt` in the repository root.
+The SSH user is `root`. OpenSSH uses `.ssh/roommate_finder`, and PuTTY uses `.ssh/roommate_finder.ppk`. The key passphrase is in `.ssh/pass.txt`.
 No credentials belong in version control.
 
 ## Connect through the VPN

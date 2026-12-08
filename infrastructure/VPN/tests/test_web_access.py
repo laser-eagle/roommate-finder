@@ -41,6 +41,14 @@ class WebAccessTests(unittest.TestCase):
         self.db.execute("UPDATE devices SET revoked=1 WHERE address='10.77.0.6'")
         self.assertFalse(web_access.permitted(self.db, "10.77.0.6", 8081))
 
+    def test_staging_app_has_its_own_device_permission(self):
+        self.assertFalse(web_access.permitted(self.db, "10.77.0.2", 9185))
+        self.db.execute("UPDATE devices SET ports='[9185]' WHERE address='10.77.0.2'")
+        self.assertTrue(web_access.permitted(self.db, "10.77.0.2", 9185))
+        self.assertFalse(web_access.permitted(self.db, "10.77.0.2", 9090))
+        self.db.execute("UPDATE devices SET revoked=1 WHERE address='10.77.0.2'")
+        self.assertFalse(web_access.permitted(self.db, "10.77.0.2", 9185))
+
     def test_invalid_addresses_and_unrelated_services_fail_closed(self):
         for address in ("invalid", "10.77.0.2, 127.0.0.1", "::1", None):
             self.assertFalse(web_access.permitted(self.db, address, 8080))

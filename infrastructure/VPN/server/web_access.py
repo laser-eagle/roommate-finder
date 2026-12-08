@@ -3,9 +3,11 @@ import ipaddress
 import json
 import socket
 
+WEB_SERVICES = (8080, 8081, 9090, 9185)
+
 
 def permitted(db, address, port):
-    if type(port) is not int or port not in (8080, 8081, 9090):
+    if type(port) is not int or port not in WEB_SERVICES:
         return False
     try:
         address = str(ipaddress.IPv4Address(address))
@@ -53,7 +55,7 @@ def storage_actor(environ):
 
 def check_service(environ, port):
     """Authorize a fixed service for any HTTP method using nginx's identity."""
-    if environ.get("REMOTE_ADDR") != "127.0.0.1" or type(port) is not int or port not in (8080, 8081, 9090):
+    if environ.get("REMOTE_ADDR") != "127.0.0.1" or type(port) is not int or port not in WEB_SERVICES:
         return 403
     try:
         address = str(ipaddress.IPv4Address(environ.get("HTTP_X_REAL_IP", "")))

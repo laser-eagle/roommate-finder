@@ -20,7 +20,7 @@ class NetworkTests(unittest.TestCase):
     def test_new_invites_and_bundles_default_to_all_developer_services(self):
         for command in ("invite", "bundle"):
             self.assertEqual(admin.parse_args([command, "test-laptop"]).profile, "developer")
-        self.assertEqual(set(PROFILES["developer"]), {5432, 27017, 8080, 8081})
+        self.assertEqual(set(PROFILES["developer"]), {5432, 27017, 8080, 8081, 9185})
 
     def test_explicit_restricted_access_remains_available(self):
         self.assertEqual(admin.parse_args(["bundle", "test", "--profile", "postgres"]).profile, "postgres")
@@ -61,6 +61,7 @@ class NetworkTests(unittest.TestCase):
             {"address": "10.77.0.3", "ports": "[9090]"},
             {"address": "10.77.0.4", "ports": "[8080]"},
             {"address": "10.77.0.5", "ports": "[8081]"},
+            {"address": "10.77.0.6", "ports": "[9185]"},
         ], CFG)
         for address in ("10.77.0.2", "10.77.0.3"):
             for protocol in ("tcp", "udp"):
@@ -68,6 +69,7 @@ class NetworkTests(unittest.TestCase):
         self.assertIn('ip saddr 10.77.0.3 ip daddr 10.77.0.1 tcp dport { 9090, 80, 443 } accept', rules)
         self.assertIn('ip saddr 10.77.0.4 ip daddr 10.77.0.1 tcp dport { 8080, 80, 443 } accept', rules)
         self.assertIn('ip saddr 10.77.0.5 ip daddr 10.77.0.1 tcp dport { 8081, 80, 443 } accept', rules)
+        self.assertIn('ip saddr 10.77.0.6 ip daddr 10.77.0.1 tcp dport { 9185, 80, 443 } accept', rules)
         self.assertIn('ip saddr 10.77.0.2 ip daddr 10.77.0.1 tcp dport { 5432 } accept', rules)
         self.assertNotIn('dport { 9090, 80, 443 }', network.firewall([], CFG))
         self.assertNotIn('dport 53 accept', network.firewall([], CFG))

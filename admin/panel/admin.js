@@ -102,7 +102,7 @@ function render(data) {
     actions(action('Revoke', 'revoke-token', { id: token.id }, true))])
   $('devices').replaceChildren()
   if (!data.devices.length) emptyTable($('devices'), 5, 'No computers have enrolled yet.')
-  const services = { 5432: 'PostgreSQL', 27017: 'MongoDB', 8080: 'Adminer', 8081: 'mongo-express', 22: 'SSH', 9090: 'Administration' }
+  const services = { 5432: 'PostgreSQL', 27017: 'MongoDB', 8080: 'Adminer', 8081: 'mongo-express', 22: 'SSH', 9090: 'Administration', 9185: 'Staging app' }
   for (const device of data.devices) row($('devices'), [device.email || device.label, device.address,
     JSON.parse(device.ports).map((port) => services[port] || `TCP ${port}`).join(', '),
     node('span', device.revoked ? 'Revoked' : 'Active', device.revoked ? 'badge disabled' : 'badge'),

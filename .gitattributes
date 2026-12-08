@@ -1,2 +1,3 @@
 .githooks/* text eol=lf
 infrastructure/Development/MongoDB/start-replica.sh text eol=lf
+infrastructure/Staging/*.sh text eol=lf

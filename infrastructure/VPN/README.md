@@ -58,6 +58,7 @@ Adminer and mongo-express retain their separate VPN permissions. Native database
 
 | Service | VPN address | TCP port |
 | --- | --- | --- |
+| [Staging app](../Staging/README.md) (pending activation) | `https://roommatefinder.staging/` | `443` (requires VPN permission `9185`) |
 | PostgreSQL | `postgres.db.staging` | `5432` |
 | MongoDB | `mongo.db.staging` | `27017` |
 | Adminer | `https://adminer.db.staging/` | `443` (requires VPN permission `8080`) |

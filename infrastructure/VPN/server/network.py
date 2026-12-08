@@ -6,6 +6,7 @@ import json
 import subprocess
 
 from model import STATE, ports, public_key
+from web_access import WEB_SERVICES
 
 
 @contextmanager
@@ -43,7 +44,7 @@ def firewall(devices, cfg):
             rules.append(f'add rule inet roommate_vpn input iifname "wg0" '
                          f'ip saddr {address} ip daddr {server} {protocol} dport 53 accept')
         # Nginx checks the logical service permission on every HTTPS request.
-        if any(port in allowed for port in (9090, 8080, 8081)):
+        if any(port in allowed for port in WEB_SERVICES):
             for port in (80, 443):
                 if port not in allowed:
                     allowed.append(port)
