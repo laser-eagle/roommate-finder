@@ -1,0 +1,130 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "COMMUTE_ESTIMATE",
+        "required": [
+          "_id",
+          "destination_id_ref",
+          "destination_version",
+          "listing_id_ref",
+          "listing_location_version",
+          "travel_mode",
+          "routing_data_version",
+          "estimate_kind",
+          "computed_at",
+          "expires_at",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "destination_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "destination_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          },
+          "listing_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "listing_location_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          },
+          "travel_mode": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "routing_data_version": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "duration_seconds": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "distance_meters": {
+            "bsonType": [
+              "int",
+              "long",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "estimate_kind": {
+            "bsonType": "string",
+            "minLength": 1,
+            "enum": [
+              "route",
+              "straight_line"
+            ]
+          },
+          "computed_at": {
+            "bsonType": "date"
+          },
+          "expires_at": {
+            "bsonType": "date"
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$gt": [
+              "$expires_at",
+              "$computed_at"
+            ]
+          },
+          {
+            "$or": [
+              {
+                "$ne": [
+                  "$estimate_kind",
+                  "straight_line"
+                ]
+              },
+              {
+                "$eq": [
+                  {
+                    "$ifNull": [
+                      "$duration_seconds",
+                      null
+                    ]
+                  },
+                  null
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

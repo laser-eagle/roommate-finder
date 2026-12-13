@@ -1,0 +1,139 @@
+name: roommate-staging
+x-service: &service
+  image: ${STAGING_IMAGE:?select a built staging revision}
+  pull_policy: never
+  network_mode: host
+  init: true
+  restart: unless-stopped
+  command: ["node", "dist/main.js"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  healthcheck:
+    test: ["CMD", "node", "-e", "const s=require('node:net').connect(Number(process.env.PORT),'127.0.0.1',()=>s.end()); s.setTimeout(2000,()=>process.exit(1)); s.on('error',()=>process.exit(1))"]
+    interval: 10s
+    timeout: 4s
+    retries: 5
+    start_period: 30s
+  logging:
+    driver: local
+    options: {max-size: "10m", max-file: "3"}
+x-common: &common
+  HOST: 127.0.0.1
+  AUTHORIZATION_URL: http://127.0.0.1:3122
+services:
+  authorization:
+    <<: *service
+    working_dir: /app/services/authorization
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/authorization.env
+      - /etc/roommate-staging/authorization.env
+    environment:
+      <<: *common
+      PORT: "3122"
+  geoip:
+    <<: *service
+    working_dir: /app/services/geoip
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/geoip.env
+    environment:
+      <<: *common
+      PORT: "3123"
+      GEOIP_DATABASE_PATH: /geoip/dbip-city.mmdb
+    volumes:
+      - /var/lib/roommate-staging/geoip:/geoip:ro
+  authentication:
+    <<: *service
+    working_dir: /app/services/authentication
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/authentication.env
+      - /etc/roommate-staging/authentication.env
+    environment:
+      <<: *common
+      PORT: "3101"
+  profiles:
+    <<: *service
+    working_dir: /app/services/profiles
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/profiles.env
+      - /etc/roommate-staging/profiles.env
+    environment:
+      <<: *common
+      PORT: "3118"
+  accounts:
+    <<: *service
+    working_dir: /app/services/accounts
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/accounts.env
+      - /etc/roommate-staging/keys/account-email-proof.env
+      - /etc/roommate-staging/accounts.env
+    environment:
+      <<: *common
+      PORT: "3104"
+      AUTHENTICATION_RPC_URL: http://127.0.0.1:3101
+      PROFILES_RPC_URL: http://127.0.0.1:3118
+      REGISTRATION_PUBLIC_ORIGIN: https://roommatefinder.staging
+  graph:
+    <<: *service
+    working_dir: /app/services/graph
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/graph.env
+      - /etc/roommate-staging/graph.env
+    environment:
+      <<: *common
+      PORT: "3021"
+  documents:
+    <<: *service
+    working_dir: /app/services/documents
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/documents.env
+      - /etc/roommate-staging/documents.env
+    environment:
+      <<: *common
+      PORT: "3011"
+      STORAGE_URL: http://127.0.0.1:3024
+  storage:
+    <<: *service
+    working_dir: /app/services/storage
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/storage.env
+      - /etc/roommate-staging/storage.env
+    environment:
+      <<: *common
+      PORT: "3024"
+      STORAGE_STATE: /state/control.db
+      STORAGE_BACKEND: filesystem
+      STORAGE_ROOT: /state/objects
+      BACKUP_BACKEND: filesystem
+      BACKUP_ROOT: /state/backups
+      STORAGE_STANDALONE: "false"
+      DOCUMENTS_RECOVERY_ENV: /run/documents-recovery.env
+    volumes:
+      - /var/lib/roommate-staging/storage:/state
+      - type: bind
+        source: /etc/roommate-staging/documents-recovery.env
+        target: /run/documents-recovery.env
+        read_only: true
+        bind: {create_host_path: false}
+  gateway:
+    <<: *service
+    working_dir: /app/services/gateway
+    env_file:
+      - /etc/roommate-staging/keys/public-keys.env
+      - /etc/roommate-staging/keys/gateway.env
+    environment:
+      <<: *common
+      PORT: "3100"
+      ACCOUNTS_HTTP_URL: http://127.0.0.1:3104
+      AUTHENTICATION_RPC_URL: http://127.0.0.1:3101
+      PROFILES_RPC_URL: http://127.0.0.1:3118
+      GEOIP_RPC_URL: http://127.0.0.1:3123
+      GEOIP_TRUSTED_PROXIES: loopback
+      REGISTRATION_PUBLIC_ORIGIN: https://roommatefinder.staging

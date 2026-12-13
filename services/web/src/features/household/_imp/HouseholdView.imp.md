@@ -5,7 +5,7 @@
 - Status: `in-progress`
 - Scope: household agreement, move-in/move-out checklists, shared expenses, rent payments, lease details, and resident maintenance requests for a roommate household
 - Route: `/household`
-- Updated: 2026-10-29
+- Updated: 2026-12-12
 - Files: `HouseholdView.tsx`, `HouseholdAgreement.tsx`, `MoveChecklists.tsx`, `SharedExpenses.tsx`, `RentPayments.tsx`, `Lease.tsx`, `Maintenance.tsx`, `household.data.ts`, `money.data.ts`, `lease.data.ts`, `maintenance.data.ts`, `Household.css`
 - Requirements source: SRS Features 1 Household Planning Tools, 5 Move-in and Move-out Checklists, 20 Shared Expense Tracking, 21 Resident Service Portal, 44 Lease and Renewal Workflows, and 46 Rent Collection and Payment Records; UC-2.6 Resolve Maintenance Request; UC-4.7 Sign or Renew Lease; SRS 8.1 conceptual data (Household, Household Rule, Household Task, Move Checklist, Checklist Item, Condition Record, Shared Expense, Expense Share, Payment Record, Charge, Receipt); prototype checklist items 2.18, 2.19, 2.20, and 2.22
 
@@ -13,7 +13,7 @@
 
 Help roommates agree on how they will share a home and organize moving in and out.
 
-- [x] Render at `/household`, linked from the Account sidebar (Household planning).
+- [x] Render at `/household` for signed-in users, linked from the Account sidebar (Household planning).
 - [x] Show the members (Jordan Ellis and Avery Chen) and the home (Capitol Hill sublet, linked).
 - [x] Switch between Household agreement, Move checklists, Shared expenses, Rent payments, Lease, and Maintenance without losing changes.
 - [x] Agreement: list Expectations, Shared-space rules, Chores, and Responsibilities.
@@ -56,7 +56,7 @@ Help roommates agree on how they will share a home and organize moving in and ou
 <HouseholdView />
 ```
 
-App selects the component for `/household`. The page title is `Household planning | Roommate Finder`.
+App renders the component for `/household` inside RequireSession and renders the shared SiteHeader above it. The home link is a React Router Link. The page title is `Household planning | Roommate Finder`.
 HouseholdView owns agreement items, checklists, and the shared time, and passes them to HouseholdAgreement and MoveChecklists.
 MoveChecklists owns the selected checklist, photo file names, and meter readings per checklist.
 SharedExpenses owns expenses and recorded payments. RentPayments owns charges and rent payments. Lease owns the key-date reminder choices. Maintenance owns requests and the selected photo names.

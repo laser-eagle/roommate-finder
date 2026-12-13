@@ -4,7 +4,7 @@
 
 - Status: `in-progress`
 - Milestone: interactive mockup
-- Updated: 2026-10-29
+- Updated: 2026-12-12
 - Source: [Listing detail specification](../../../../docs/web.ui.md)
 - Location: `src/features/listing-detail`
 
@@ -28,13 +28,13 @@ The current implementation uses fictional data. Production services remain pendi
 
 ## Design
 
-`ListingDetailView` owns the preview scenario, favorite state, pending save, active contact dialog, report dialog, and report number.
+`ListingDetailView` owns the preview scenario, pending save, save notice, active contact dialog, report dialog, and report number.
+App owns the saved collection and passes it in as props.
 `listing.mock.ts` provides independent fixture copies. `listing.types.ts` defines the current presentation model.
 The shared cost rule provides the monthly total for both panels.
 
 | Unit | Responsibility |
 | --- | --- |
-| SiteHeader | Navigation and compact menu |
 | ListingHeading | Breadcrumb, title, subtitle, favorite control |
 | ListingPhotoGallery | Single photo or missing-photo state |
 | InquiryCard | Price, availability, lease, contact permission, verification |
@@ -53,24 +53,23 @@ The mobile about section remains visible between inquiry and match information.
 ## Usage
 
 ```tsx
-<ListingDetailView />
+<ListingDetailView key={pathname + search} savedIds={savedIds} toggleSaved={toggleSaved} />
 ```
 
-`/listings/ballard-room` shows the sample detail. `/` opens WelcomeView.
-Header destinations use real URLs. `/managers` opens the separate ManagersView mockup.
-`/accounts` and its `/account` alias open AccountsView.
-DiscoveryView handles `/listings`, `/saved`, `/roommates`, and `/community`.
-Each home in its catalog opens the corresponding detail by ID. Optional trailing slashes are supported.
+Props are the `SavedHomes` value from App's single useSavedHomes call. App renders SiteHeader once above the routes.
+App mounts this view for `/listings/:listingId`, `/saved/*`, and the `*` fallback route. The key remounts it, resetting the scenario, on every path or query change.
+The view reads the path and `?review=1` from `useLocation`. Only `/listings/{id}` for a catalog home resolves, with an optional trailing slash.
+`/` renders WelcomeView, not a listing. Unknown paths, including `/saved/{anything}`, show the missing-listing state and the title `Listing unavailable | Roommate Finder`.
 The selected record supplies its type, caption, contact context, costs, and document title.
-Unrecognized paths show the missing-listing state.
+Breadcrumb, Apply, business, and Back to Homes links are React Router `Link`s.
 
 ## State and error behavior
 
-The shared useSavedHomes hook stores multiple home IDs in session storage and supports the previous Ballard favorite key.
-The header count reflects the full collection. If storage is unavailable, the current page retains its in-memory state.
+useSavedHomes stores home IDs in session storage under a key scoped to the signed-in account (see SavedHomes.imp.md).
+The header count, shown to signed-in users, reflects the full collection. If storage is unavailable, App retains the in-memory state until reload.
 A simulated save delay exposes pending state. Failure preserves the previous favorite value.
 Changing the scenario cancels any pending save and closes the contact preview and report dialog.
-No inventory, authentication, favorites, or contact API is connected.
+No inventory, favorites, or contact API is connected. The page is public; the Apply destination requires a session.
 The UI uses intended product wording without mockup banners. Sent states remain simulated.
 Scenario controls are available only when the URL includes `?review=1`.
 
@@ -82,6 +81,7 @@ Scenario controls are available only when the URL includes `?review=1`.
 - Muted text uses `#5C6C62` for improved contrast on pale surfaces.
 - Fonts load from Google Fonts with local fallback families.
 - The mock service boundary is a presentation model, not a final API contract.
+- App renders SiteHeader and holds saved homes, so the view stays a routed page that receives favorites as props. `/` no longer falls back to the first home; it is the WelcomeView landing page.
 
 ## Testing and acceptance
 
@@ -110,7 +110,6 @@ Desktop and mobile screenshots show the supplied bedroom crop without the surrou
 Layouts at 320, 390, 768, 960, and 1440px had no horizontal overflow.
 The headline and subtitle retained a visible gap.
 Keyboard review covered saving, menu dismissal, dialog focus wrapping, form validation, and focus restoration.
-Navigation review covered all six destinations and session favorite state.
 The browser console reported no errors in the final review.
 Build, lint, and six automated behavior tests passed.
 Production integration checkboxes remain open. They do not block the current mockup milestone.

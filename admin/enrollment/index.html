@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer access · Roommate Finder</title>
+  <link rel="stylesheet" href="/admin/enrollment.css?v=2">
+  <script src="/admin/enrollment.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to developer access</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Roommate Finder developer access">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4 11 8-7 8 7v9H4z"/><path d="M9 20v-7h6v7"/></svg></span>
+        Roommate Finder
+      </a>
+      <span class="header-label">Developer workspace</span>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Get connected</p>
+      <h1 id="page-title">Developer access</h1>
+      <p class="intro-copy">Connect securely to the Roommate Finder development environment. Start with your access token.</p>
+    </section>
+    <div class="setup-grid">
+      <section class="setup-card" aria-labelledby="request-heading">
+        <div class="step-label"><span>01</span> Your access</div>
+        <h2 id="request-heading">Request an access token</h2>
+        <p class="card-description">Use the email address approved by your administrator.</p>
+        <form id="token-request">
+          <label for="developer-email">Email address</label>
+          <input id="developer-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required aria-describedby="request-help">
+          <button class="button primary" type="submit">Request token <span aria-hidden="true">→</span></button>
+          <p id="request-help" class="field-note">Your token arrives by email. If a new token needs approval, your administrator will review the request.</p>
+          <p id="request-status" role="status" aria-live="polite"></p>
+          <noscript><p class="field-note">Enable JavaScript to request a token here, or request one in the installer.</p></noscript>
+        </form>
+      </section>
+      <section class="setup-card install-card" aria-labelledby="install-heading">
+        <div class="step-label"><span>02</span> Your connection</div>
+        <h2 id="install-heading">Install for Windows</h2>
+        <p class="card-description">Have your token ready, then set up this computer.</p>
+        <a class="button download" href="/admin/downloads/RoommateVPN-Windows.zip" download>
+          <svg class="windows-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
+          Download for Windows
+          <svg class="download-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
+        </a>
+        <ol class="install-steps">
+          <li><span class="list-number" aria-hidden="true">1</span><div>Extract the ZIP and open <code>Install-Windows.cmd</code>.</div></li>
+          <li><span class="list-number" aria-hidden="true">2</span><div>Enter your email address and the token from your email.</div></li>
+          <li><span class="list-number" aria-hidden="true">3</span><div>Approve the setup prompts. The VPN connects automatically.</div></li>
+        </ol>
+      </section>
+    </div>
+    <section class="returning" aria-labelledby="returning-heading">
+      <div><h2 id="returning-heading">Already connected?</h2><p>Open the administration panel while connected to the VPN.</p></div>
+      <a class="panel-link" href="https://admin.roommatefinder.staging/">Open Testing/Staging panel <span aria-hidden="true">↗</span></a>
+    </section>
+    <details class="help">
+      <summary>Haven’t received your token?</summary>
+      <p>Check your spam folder. If the email has not arrived, ask your administrator to check that your email address is approved and a token is available.</p>
+    </details>
+    <footer><span>Roommate Finder <span aria-hidden="true">/</span> Developer access</span><a href="/admin/downloads/SHA256SUMS.json">Download checksum</a></footer>
+  </main>
+</body>
+</html>

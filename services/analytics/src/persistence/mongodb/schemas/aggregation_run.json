@@ -1,0 +1,68 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "AGGREGATION_RUN",
+        "required": [
+          "_id",
+          "metric_version",
+          "window_start",
+          "window_end",
+          "started_at",
+          "status",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "metric_version": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "window_start": {
+            "bsonType": "date"
+          },
+          "window_end": {
+            "bsonType": "date"
+          },
+          "started_at": {
+            "bsonType": "date"
+          },
+          "completed_at": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "status": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$lt": [
+              "$window_start",
+              "$window_end"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

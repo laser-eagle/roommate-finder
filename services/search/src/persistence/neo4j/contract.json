@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "label": "SearchMatchProfile",
+      "key": "personal_profile_id",
+      "properties": {
+        "personal_profile_id": "UUID string",
+        "account_id_ref": "UUID string",
+        "compatibility_profile_id_ref": "UUID string",
+        "profile_version": "positive integer",
+        "preferences_version": "positive integer",
+        "compatibility_version": "positive integer"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "SEARCH_COMPATIBLE_WITH",
+      "from": "SearchMatchProfile",
+      "to": "SearchMatchProfile",
+      "key": "evaluation_id"
+    }
+  ],
+  "relationshipProperties": {
+    "evaluation_id": "UUID string",
+    "evaluation_key": "SHA-256 of canonical JSON [seeker ID, candidate ID, evaluation version, source versions]",
+    "seeker_profile_id_ref": "UUID string; equals start node ID",
+    "candidate_profile_id_ref": "UUID string; equals end node ID",
+    "evaluation_version": "string",
+    "source_versions_json": "canonical JSON object encoded as string",
+    "required_criteria_met": "boolean",
+    "score": "optional finite number",
+    "explanation_json": "JSON object encoded as string",
+    "computed_at": "Neo4j datetime",
+    "expires_at": "Neo4j datetime"
+  },
+  "rules": [
+    "Only Search writes Search labels and SEARCH_ relationships.",
+    "A seeker and candidate must differ.",
+    "Evaluation keys include all source versions and use sorted JSON object keys.",
+    "Expires_at must be later than computed_at.",
+    "Neo4j Community uniqueness constraints do not enforce required properties, endpoint labels, or property types; projection writers must validate this contract.",
+    "Native Neo4j properties cannot contain JSON maps. JSON suffix fields use encoded strings."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "service": "listings",
+  "stores": {
+    "postgresql": {
+      "namespace": "listings",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts",
+      "bootstrap": "postgresql/bootstrap.ts"
+    },
+    "mongodb": {
+      "database": "roommate_listings",
+      "collections": "mongodb/collections.json"
+    }
+  },
+  "format": "source"
+}

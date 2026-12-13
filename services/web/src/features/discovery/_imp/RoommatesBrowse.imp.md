@@ -4,7 +4,7 @@
 
 - Status: `in-progress`
 - Scope: roommate discovery and profile interaction
-- Updated: 2026-10-28
+- Updated: 2026-12-12
 - Files: `RoommatesBrowse.tsx`, `RoommateProfileDialog.tsx`, `references.data.ts`
 
 ## Purpose and requirements
@@ -19,12 +19,13 @@
 - [x] Offer Write a reference, which replaces the dialog content with a form for relationship and reference text.
 - [x] Show a Reference sent confirmation without adding the reference to the list.
 - [x] Provide a clear-filter action when no profiles match.
-- [x] Link to the account page for profile editing.
+- [x] Show a Your profile link to `/account/personal` only when a session is signed in.
 - [ ] Connect profile visibility, relationship status, and messaging services.
 
 ## Usage and design
 
 `<RoommatesBrowse />` owns filter, selected-profile, and connection-request state.
+It reads `q` and `plans` with `useSearchParams` and the signed-in account with `useSession`.
 Three fictional records supply descriptive preferences. The UI shows no inferred compatibility score.
 RoommateProfileDialog renders the profile dialog. It owns the dialog view (`profile`, `write`, `sent`); the connection state stays in RoommatesBrowse.
 The dialog title changes to Write a reference and Reference sent for the form and confirmation views. Back to profile returns to the profile view.
@@ -44,6 +45,7 @@ No network request or external contact occurs.
 - [x] Morgan Lee and Avery Chen show two references each; Riley Brooks shows No references yet.
 - [x] Write a reference shows the form; Send reference shows the confirmation; Back to profile returns to the profile.
 - [x] An unmatched search shows a clear-filter action that restores all profiles.
+- [ ] Your profile appears when signed in and is absent when signed out.
 
 ## Limitations
 

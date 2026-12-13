@@ -1,0 +1,88 @@
+{
+  "collections": [
+    {
+      "collection": "post",
+      "validator": "schemas/post.json",
+      "indexes": [
+        {
+          "key": {
+            "created_at": -1
+          },
+          "name": "post_01",
+          "unique": false
+        },
+        {
+          "key": {
+            "group_id_ref": 1,
+            "created_at": -1
+          },
+          "name": "post_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "author_account_id_ref": 1
+          },
+          "name": "post_03",
+          "unique": false
+        },
+        {
+          "key": {
+            "shared_post_id_ref": 1
+          },
+          "name": "post_04",
+          "unique": false
+        },
+        {
+          "key": {
+            "listing_id_ref": 1
+          },
+          "name": "post_05",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "post_comment",
+      "validator": "schemas/post_comment.json",
+      "indexes": [
+        {
+          "key": {
+            "post_id_ref": 1
+          },
+          "name": "post_comment_01",
+          "unique": false
+        },
+        {
+          "key": {
+            "author_account_id_ref": 1
+          },
+          "name": "post_comment_02",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "post_reaction",
+      "validator": "schemas/post_reaction.json",
+      "indexes": [
+        {
+          "key": {
+            "post_id_ref": 1,
+            "account_id_ref": 1,
+            "reaction_type": 1
+          },
+          "name": "post_reaction_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "account_id_ref": 1
+          },
+          "name": "post_reaction_02",
+          "unique": false
+        }
+      ]
+    }
+  ]
+}

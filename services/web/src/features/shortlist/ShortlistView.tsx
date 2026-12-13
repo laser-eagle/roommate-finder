@@ -1,7 +1,6 @@
+import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
-import { SiteHeader } from '../../components/SiteHeader/SiteHeader'
 import { Icon } from '../../components/Icon'
-import { useSavedHomes } from '../discovery/useSavedHomes'
 import { homes } from '../discovery/housing.data'
 import { estimatedMonthlyTotal, formatMoney } from '../listing-detail/costs'
 import { initialShortlist, members } from './shortlist.data'
@@ -13,7 +12,6 @@ const memberName = (id: string) => members.find((member) => member.id === id)?.n
 const displayName = (id: string) => id === you.id ? `${you.name} (you)` : memberName(id)
 
 export function ShortlistView() {
-  const { savedIds } = useSavedHomes()
   const [items, setItems] = useState(() => structuredClone(initialShortlist))
   useEffect(() => {
     const previous = document.title
@@ -25,14 +23,14 @@ export function ShortlistView() {
     setItems((current) => current.map((item) => item.homeId === homeId ? { ...item, votes: { ...item.votes, [you.id]: value } } : item))
   }
 
-  return <><SiteHeader savedCount={savedIds.length} /><main id="main-content" tabIndex={-1} className="container shortlist-main">
+  return <main id="main-content" tabIndex={-1} className="container shortlist-main">
     <div className="shortlist-heading">
       <div>
         <span className="eyebrow muted">Collaborative search</span>
         <h1>Shared shortlist</h1>
         <p className="muted">Members: {members.map((member) => displayName(member.id)).join(', ')}</p>
       </div>
-      <a href="/saved" className="button">Saved homes<Icon name="arrow" /></a>
+      <Link to="/saved" className="button">Saved homes<Icon name="arrow" /></Link>
     </div>
     <ul className="shortlist-items">{items.map((item) => {
       const home = homes.find((entry) => entry.id === item.homeId)
@@ -41,7 +39,7 @@ export function ShortlistView() {
       return <li key={item.homeId} className="shortlist-item">
         <div className="shortlist-home">
           <span className="eyebrow muted">{home.location.neighborhood}, {home.location.city} · {home.type}</span>
-          <h2><a href={`/listings/${home.id}`}>{home.title}</a></h2>
+          <h2><Link to={`/listings/${home.id}`}>{home.title}</Link></h2>
           <p className="small muted">Estimated {formatMoney(estimatedMonthlyTotal(home.costs))} total with utilities · Added by {displayName(item.addedBy)}</p>
         </div>
         <section className="shortlist-votes" aria-labelledby={`votes-${item.homeId}`}>
@@ -61,5 +59,5 @@ export function ShortlistView() {
         </section>
       </li>
     })}</ul>
-  </main></>
+  </main>
 }

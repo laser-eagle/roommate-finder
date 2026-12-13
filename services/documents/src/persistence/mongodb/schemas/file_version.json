@@ -1,0 +1,69 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "FILE_VERSION",
+    "required": [
+      "_id",
+      "file_id_ref",
+      "version_number",
+      "storage_key",
+      "content_hash",
+      "mime_type",
+      "size_bytes",
+      "upload_status",
+      "created_at",
+      "schema_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "file_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "version_number": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "storage_key": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "content_hash": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "mime_type": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "size_bytes": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 0
+      },
+      "upload_status": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "created_at": {
+        "bsonType": "date"
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

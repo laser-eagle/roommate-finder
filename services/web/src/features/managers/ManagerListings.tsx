@@ -1,11 +1,13 @@
+import { Link } from 'react-router'
 import { useRef } from 'react'
 import { Icon } from '../../components/Icon'
+import { managerCreateListingPath } from '../listing-create/route'
 import { formatLocalDate, formatMoney } from '../listing-detail/costs'
 import type { ListingStatus, ManagedListing } from './managers.mock'
 
 export type ListingFilter = 'All' | ListingStatus
 
-export function ManagerListings({ listings, filter, query, onFilter, onQuery, onEdit, onToggle, onCreate }: {
+export function ManagerListings({ listings, filter, query, onFilter, onQuery, onEdit, onToggle }: {
   listings: ManagedListing[]
   filter: ListingFilter
   query: string
@@ -13,7 +15,6 @@ export function ManagerListings({ listings, filter, query, onFilter, onQuery, on
   onQuery: (query: string) => void
   onEdit: (listing: ManagedListing) => void
   onToggle: (listing: ManagedListing) => void
-  onCreate: () => void
 }) {
   const filters = useRef<HTMLDivElement>(null)
   const visible = listings.filter((listing) => (filter === 'All' || listing.status === filter)
@@ -62,7 +63,7 @@ export function ManagerListings({ listings, filter, query, onFilter, onQuery, on
         ))}
       </ul>
       {visible.length === 0 && <div className="manager-empty"><Icon name="home" /><h3>No matching listings</h3><p className="small muted">Change your search or status filter.</p><button className="button" onClick={() => { onFilter('All'); onQuery('') }}>Clear filters</button></div>}
-      <button className="manager-add-row" onClick={onCreate}><span aria-hidden="true">＋</span>Create listing draft<span className="small muted">Not published</span></button>
+      <Link className="manager-add-row" to={managerCreateListingPath}><span aria-hidden="true">＋</span>Create listing draft<span className="small muted">Not published</span></Link>
     </section>
   )
 }

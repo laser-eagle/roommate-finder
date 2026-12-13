@@ -1,0 +1,12 @@
+{
+  "service": "authentication",
+  "stores": {
+    "postgresql": {
+      "namespace": "auth",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    }
+  },
+  "format": "source"
+}

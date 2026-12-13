@@ -1,0 +1,35 @@
+name: roommate-finder-dev-neo4j
+
+services:
+  neo4j:
+    image: neo4j:2026.10.2
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: none
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+      NEO4J_server_bolt_advertised__address: "neo4j.db.local:${NEO4J_BOLT_PORT:-7687}"
+    ports:
+      - "127.0.0.1:${NEO4J_HTTP_PORT:-7474}:7474"
+      - "127.0.0.1:${NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          cypher-shell -a bolt://127.0.0.1:7687 'RETURN 1;' >/dev/null
+      interval: 15s
+      timeout: 15s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  neo4j-data:
+    name: ${NEO4J_DATA_VOLUME:-${COMPOSE_PROJECT_NAME}_neo4j-data}
+    external: ${NEO4J_EXTERNAL_VOLUMES:-false}
+  neo4j-logs:
+    name: ${NEO4J_LOGS_VOLUME:-${COMPOSE_PROJECT_NAME}_neo4j-logs}
+    external: ${NEO4J_EXTERNAL_VOLUMES:-false}

@@ -3,7 +3,7 @@
 ## Metadata
 
 - Status: `in-progress`
-- Updated: 2026-09-27
+- Updated: 2026-12-12
 - File: `ListingHeading.tsx`
 
 ## Purpose
@@ -24,7 +24,7 @@ All favorite state belongs to the parent. `onSave` requests a toggle.
 ## Requirements and behavior
 
 - [x] Render one `h1` with a separate subtitle and natural text height.
-- [x] Link the city and neighborhood to query-specific listing destinations.
+- [x] Link the city to `/listings?city={city}` and the neighborhood to `/listings?city={city}&neighborhood={neighborhood}` with router `Link`s; HomesBrowse prefills its location filter from them.
 - [x] Keep the current room type as plain text.
 - [x] Expose the favorite state through `aria-pressed` and its visible label.
 - [x] Disable duplicate save actions while pending.
@@ -35,18 +35,18 @@ All favorite state belongs to the parent. `onSave` requests a toggle.
 
 Desktop places the save control beside the heading. Mobile places it below the subtitle.
 The presentation component has no storage or network dependency.
-The parent currently simulates a delay and stores success in browser session storage.
+The parent currently simulates a delay and stores success through App's saved-homes state in browser session storage.
 
 ## Testing and acceptance
 
 - [x] The title and subtitle do not collide at 320px, 390px, or 1440px.
-- [x] Save changes the label, pressed state, and navigation count.
+- [x] Save changes the label, pressed state, and navigation count (count shown when signed in).
 - [x] Save failure preserves the prior favorite value.
 - [x] Keyboard input can activate the control.
 
 ## Limitations
 
-The fixture always represents a private room. Localization and other offer types remain pending.
+The breadcrumb's final segment shows the listing's housing type. Localization remains pending.
 
 ## Completion checklist
 

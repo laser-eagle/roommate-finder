@@ -3,9 +3,9 @@
 ## Metadata
 
 - Status: `in-progress`
-- Updated: 2026-09-27
-- Files: `ManagerDialog.tsx`, form styles in `ManagersView.css`
-- Dependency: shared PreviewDialog
+- Updated: 2026-12-12
+- Files: `ManagerDialog.tsx`
+- Dependencies: shared PreviewDialog; `ListingForm` (with `ListingForm.css`) from `features/listing-create`
 
 ## Purpose
 
@@ -20,7 +20,8 @@ Demonstrate listing edits, renter replies, and tour review with local state.
 
 `dialog` is a discriminated union for a listing, inquiry, or tour.
 The parent applies emitted changes and closes the dialog.
-Titles identify the task: Edit listing, Create listing draft, Inquiry from a named renter, or Tour request/details.
+Titles identify the task: Edit listing, Inquiry from a named renter, or Tour request/details.
+A listing dialog with `listing: null` is titled Create listing draft, but current callers only open it for existing listings; new drafts use the create-listing page.
 Button labels name the intended action: Save changes, Send reply, or Confirm tour.
 The customer interface contains no demo qualifiers. All changes and delivery states remain simulated.
 
@@ -38,15 +39,14 @@ The customer interface contains no demo qualifiers. All changes and delivery sta
 
 ## Design
 
-ListingEditor uses native form constraints and a local text-validation error.
+The listing dialog wraps the shared ListingForm, which uses native form constraints and a local text-validation error. The create-listing page uses the same form.
 InquiryPreview keeps reply text local until submission.
 TourPreview shows a supplied appointment and emits its ID for local confirmation.
 Forms do not upload assets, publish records, send messages, or book appointments.
 
 ## Testing and acceptance
 
-- [x] Empty required fields prevent draft creation.
-- [x] A valid draft appears with the entered title, rent, and date.
+- [x] Empty required fields prevent saving.
 - [x] Editing a draft preserves its ID and changes its displayed values.
 - [x] Saving a reply and confirming a tour update only the sample workspace.
 - [x] Dialog controls fit at 320px and support keyboard navigation.

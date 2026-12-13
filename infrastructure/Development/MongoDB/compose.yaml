@@ -1,0 +1,75 @@
+name: roommate-finder-dev-mongodb
+
+services:
+  mongodb:
+    image: mongo:8.0
+    entrypoint: ["bash", "/opt/roommate/start-replica.sh"]
+    networks:
+      default:
+        aliases: [mongo.db.local]
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USERNAME:-roommate}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:?Set MONGODB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${MONGODB_PORT:-27017}:27017"
+    volumes:
+      - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
+      - ./start-replica.sh:/opt/roommate/start-replica.sh:ro
+      - ./replica-health.js:/opt/roommate/replica-health.js:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mongosh --quiet --host 127.0.0.1
+          --username "$${MONGO_INITDB_ROOT_USERNAME}"
+          --password "$${MONGO_INITDB_ROOT_PASSWORD}"
+          --authenticationDatabase admin
+          --file /opt/roommate/replica-health.js
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  mongo-express:
+    build: ./admin
+    restart: unless-stopped
+    init: true
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      MONGODB_USERNAME: ${MONGODB_USERNAME:-roommate}
+      MONGODB_PASSWORD: ${MONGODB_PASSWORD:?Set MONGODB_PASSWORD in .env}
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "true"
+      ME_CONFIG_BASICAUTH_ENABLED: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGODB_ADMIN_USERNAME:-admin}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGODB_ADMIN_PASSWORD:?Set MONGODB_ADMIN_PASSWORD in .env}
+      ME_CONFIG_SITE_COOKIESECRET: ${MONGODB_ADMIN_COOKIE_SECRET:?Set MONGODB_ADMIN_COOKIE_SECRET in .env}
+      ME_CONFIG_SITE_SESSIONSECRET: ${MONGODB_ADMIN_SESSION_SECRET:?Set MONGODB_ADMIN_SESSION_SECRET in .env}
+      VCAP_APP_HOST: "0.0.0.0"
+      PORT: "8081"
+    ports:
+      - "127.0.0.1:${MONGODB_ADMIN_PORT:-8081}:8081"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          const http = require('node:http');
+          const auth = process.env.ME_CONFIG_BASICAUTH_USERNAME + ':' + process.env.ME_CONFIG_BASICAUTH_PASSWORD;
+          http.get('http://127.0.0.1:8081/', {auth}, res => {res.resume(); process.exit(res.statusCode === 200 ? 0 : 1);}).on('error', () => process.exit(1));
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  mongodb-data:
+    name: ${MONGODB_DATA_VOLUME:-${COMPOSE_PROJECT_NAME}_mongodb-data}
+    external: ${MONGODB_EXTERNAL_VOLUMES:-false}
+  mongodb-config:
+    name: ${MONGODB_CONFIG_VOLUME:-${COMPOSE_PROJECT_NAME}_mongodb-config}
+    external: ${MONGODB_EXTERNAL_VOLUMES:-false}

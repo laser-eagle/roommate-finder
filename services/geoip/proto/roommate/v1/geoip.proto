@@ -1,0 +1,20 @@
+syntax = "proto3";
+package roommate.v1;
+
+service GeoIpService {
+  rpc Lookup(LookupRequest) returns (LookupResponse);
+}
+
+message LookupRequest {
+  string address = 1;
+}
+
+message LookupResponse {
+  GeoIpLocation location = 1;
+}
+
+message GeoIpLocation {
+  string country_code = 1;
+  optional string region = 2;
+  optional string city = 3;
+}

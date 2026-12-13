@@ -1,0 +1,12 @@
+flowchart TD
+    accTitle: Session lookup
+    start(["GET /api/auth/session"]) --> cookie{"Does the browser have a well-formed roommate_session cookie?"}
+    cookie -->|No| reject(["401 Unauthorized"])
+    cookie -->|Yes| lookup["Authentication looks up the session by its token digest"]
+    lookup --> valid{"Is the session active with an eligible principal and the current credential version?"}
+    valid -->|No| reject
+    valid -->|Yes| account["Gateway looks up the account UUID in Accounts"]
+    account --> found{"Does Accounts return the matching account?"}
+    found -->|No| reject
+    found -->|Yes| details["Gateway fetches the profile name and permissions from Profiles and Accounts"]
+    details --> result(["200 OK with account details, profile name and permissions"])

@@ -1,0 +1,74 @@
+{
+  "collections": [
+    {
+      "collection": "analytics_event",
+      "validator": "schemas/analytics_event.json",
+      "indexes": [
+        {
+          "key": {
+            "source_service": 1,
+            "source_event_id": 1
+          },
+          "name": "analytics_event_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "event_type": 1,
+            "occurred_at": 1
+          },
+          "name": "analytics_event_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "resource_id_ref": 1
+          },
+          "name": "analytics_event_03",
+          "unique": false
+        },
+        {
+          "key": {
+            "actor_account_id_ref": 1
+          },
+          "name": "analytics_event_04",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "source_checkpoint",
+      "validator": "schemas/source_checkpoint.json",
+      "indexes": []
+    },
+    {
+      "collection": "aggregation_run",
+      "validator": "schemas/aggregation_run.json",
+      "indexes": []
+    },
+    {
+      "collection": "metric_bucket",
+      "validator": "schemas/metric_bucket.json",
+      "indexes": [
+        {
+          "key": {
+            "metric_name": 1,
+            "metric_version": 1,
+            "dimensions_key": 1,
+            "window_start": 1,
+            "window_end": 1
+          },
+          "name": "metric_bucket_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "aggregation_run_id_ref": 1
+          },
+          "name": "metric_bucket_02",
+          "unique": false
+        }
+      ]
+    }
+  ]
+}

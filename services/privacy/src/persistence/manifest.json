@@ -1,0 +1,12 @@
+{
+  "service": "privacy",
+  "format": "source",
+  "stores": {
+    "postgresql": {
+      "namespace": "privacy",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    }
+  }
+}

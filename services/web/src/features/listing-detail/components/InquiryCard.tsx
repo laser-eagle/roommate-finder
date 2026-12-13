@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Icon } from '../../../components/Icon'
 import { estimatedMonthlyTotal, formatLocalDate, formatMoney } from '../costs'
 import type { ContactAction, Listing } from '../listing.types'
@@ -28,13 +29,13 @@ export function InquiryCard({ listing, onContact, reported, onReport }: {
           onClick={() => onContact('tour')}>Request a tour<Icon name="arrow" /></button>
         <button className="button" disabled={blocked} aria-describedby={blocked ? 'contact-reason' : undefined}
           onClick={() => onContact('message')}>Message the {recipient}</button>
-        {blocked ? <button className="button" disabled aria-describedby="contact-reason">Apply</button> : <a className="button" href={`/listings/${listing.id}/apply`}>Apply</a>}
+        {blocked ? <button className="button" disabled aria-describedby="contact-reason">Apply</button> : <Link className="button" to={`/listings/${listing.id}/apply`}>Apply</Link>}
       </div>
       <p className="verification small muted">
         {listing.verification.status === 'current' && <Icon name="check" />}
         {listing.verification.status === 'current' ? 'Verified listing · Authorization checked' : 'Listing authorization not current'}
       </p>
-      {business && <p className="managed-by small muted">Managed by <a href={`/business/${business.id}`}>{business.name}</a></p>}
+      {business && <p className="managed-by small muted">Managed by <Link to={`/business/${business.id}`}>{business.name}</Link></p>}
       <button type="button" className="report-listing" aria-disabled={Boolean(reported)} onClick={() => { if (!reported) onReport() }}>{reported ? `Reported · ${reported}` : 'Report listing'}</button>
     </section>
   )

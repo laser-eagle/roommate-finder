@@ -1,0 +1,53 @@
+name: roommate-storage-dev
+services:
+  hub:
+    build: .
+    restart: unless-stopped
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.ip_forward: 1
+    environment:
+      COORDINATOR_PORT: ${COORDINATOR_PORT:-3024}
+      COORDINATOR_SOCKET: ${COORDINATOR_SOCKET:-}
+    volumes:
+      - identity:/identity
+      - trust:/trust
+      - ../../state/development/relay:/relay
+    networks:
+      default:
+        aliases: [storage-hub]
+    ports:
+      - "127.0.0.1:13903:3903"
+      - "127.0.0.1:13900:3900"
+    healthcheck:
+      test: ["CMD", "node", "-e", "const s=require('node:net').connect(8443,'127.0.0.1',()=>s.end());s.on('error',()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  seed:
+    image: dxflrs/garage:v2.6.0
+    restart: unless-stopped
+    network_mode: service:hub
+    depends_on:
+      hub:
+        condition: service_healthy
+        restart: true
+    environment:
+      GARAGE_RPC_SECRET: ${STORAGE_GARAGE_RPC_SECRET}
+      GARAGE_ADMIN_TOKEN: ${STORAGE_GARAGE_ADMIN_TOKEN}
+    volumes:
+      - seed:/var/lib/garage
+      - ./garage.toml:/etc/garage.toml:ro
+    healthcheck:
+      test: ["CMD", "/garage", "node", "id", "-q"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+networks:
+  default:
+    name: roommate-storage-dev
+volumes:
+  identity:
+  trust:
+    name: roommate-storage-dev-trust
+  seed:

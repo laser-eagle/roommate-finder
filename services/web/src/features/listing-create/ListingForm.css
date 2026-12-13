@@ -1,0 +1,12 @@
+.listing-form { display: grid; gap: 20px; }
+.listing-form label { display: grid; gap: 8px; min-width: 0; font-size: 14px; }
+.listing-form input, .listing-form select {
+  width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px;
+  border: 1px solid var(--muted); border-radius: 4px; background: var(--surface);
+}
+.listing-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.listing-form-actions { display: grid; }
+@media (max-width: 599px) {
+  .listing-form-row { grid-template-columns: 1fr; }
+  .listing-form input, .listing-form select { font-size: 16px; }
+}

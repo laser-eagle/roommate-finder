@@ -1,0 +1,88 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "MESSAGE_RECEIPT",
+        "required": [
+          "_id",
+          "message_id_ref",
+          "member_id_ref",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "message_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "member_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "delivered_at": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "read_at": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$eq": [
+                  {
+                    "$ifNull": [
+                      "$delivered_at",
+                      null
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "$eq": [
+                  {
+                    "$ifNull": [
+                      "$read_at",
+                      null
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "$lte": [
+                  "$delivered_at",
+                  "$read_at"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

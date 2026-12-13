@@ -1,0 +1,17 @@
+{
+  "collections": [
+    {
+      "collection": "business_profile",
+      "validator": "schemas/business_profile.json",
+      "indexes": [
+        {
+          "key": {
+            "organization_id_ref": 1
+          },
+          "name": "business_profile_01",
+          "unique": true
+        }
+      ]
+    }
+  ]
+}

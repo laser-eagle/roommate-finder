@@ -5,7 +5,7 @@
 - Status: `in-progress`
 - Scope: renter's list of submitted rental applications and shared application documents
 - Route: `/applications`
-- Updated: 2026-10-29
+- Updated: 2026-12-12
 - Files: `ApplicationsView.tsx`, `Applications.css`, `applications.data.ts`, `SharedDocuments.tsx`, `documents.data.ts`
 - Requirements source: SRS Feature 17 Reusable Rental Applications, UC-2.4 Track Application Status; prototype checklist item 2.13; SRS Feature 22 Secure Document Sharing; prototype checklist item 2.20
 
@@ -13,7 +13,7 @@
 
 Let a renter see every application they have sent and its current status.
 
-- [x] Render at `/applications`, including a trailing slash.
+- [x] Render at `/applications`, including a trailing slash, for signed-in users (App's RequireSession shows sign-in otherwise).
 - [x] List each application with the listing (linked), location, date submitted, and status.
 - [x] Open Application details in a dialog with the status history and messages from the landlord, or No messages yet.
 - [x] Link to the page from the Account sidebar (My applications) and from the application confirmation.
@@ -31,7 +31,7 @@ Let a renter see every application they have sent and its current status.
 <ApplicationsView />
 ```
 
-App selects the component for `/applications`. The page title is `My applications | Roommate Finder`.
+App renders the component for `/applications` inside RequireSession and renders the shared SiteHeader above it. Listing links are React Router Links. The page title is `My applications | Roommate Finder`.
 
 ## Design and data
 

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1b2b3b">
+  <title>Engineering documentation · Roommate Finder</title>
+  <link rel="preload" href="/assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/reader.css">
+  <script type="module" src="/assets/portal.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="mast-inner">
+    <div class="brand-tools"><button id="open-nav" class="menu-button" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="nav-drawer"><i class="icon i-menu" aria-hidden="true"></i></button>
+    <a class="brand" href="/" aria-label="Roommate Finder documentation home"><span class="brand-mark" aria-hidden="true"></span>Roommate Finder<span class="brand-docs">Docs</span></a></div>
+    <div class="tools"><button id="open-search" class="search-trigger" type="button" aria-label="Search docs"><i class="icon i-search"></i><span>Search docs</span><kbd>/</kbd></button>
+    <a class="panel-link" href="https://admin.roommatefinder.local/">Developer panel</a></div>
+  </div></header>
+  <div class="shell">
+    <aside class="sidebar" id="desktop-nav"><nav id="library-nav" aria-label="Documentation sections">
+      <h2>Documentation</h2><div id="tabs"></div>
+      <div class="service-nav"><a id="services-link" href="/?group=services">Services</a><ul id="service-tree"></ul></div>
+      <a class="mobile-panel-link" href="https://admin.roommatefinder.local/">Developer panel</a>
+    </nav></aside>
+    <main id="main" class="page" tabindex="-1"><p>Loading documentation…</p></main>
+  </div>
+  <dialog id="nav-drawer" aria-label="Navigation">
+    <div class="drawer-head"><span>Navigation</span><button id="close-nav" type="button" aria-label="Close navigation">Close</button></div>
+  </dialog>
+  <dialog id="search-dialog" aria-label="Search documentation">
+    <div class="search-line"><i class="icon i-search"></i><input type="search" id="query" aria-label="Search all documentation" placeholder="Search guides, endpoints and commands…" autocomplete="off"><button id="close-search" type="button" aria-label="Close search">Esc</button></div>
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
+  <noscript>Enable JavaScript to browse the documentation.</noscript>
+</body>
+</html>

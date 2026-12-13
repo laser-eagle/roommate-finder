@@ -1,0 +1,19 @@
+[Unit]
+Description=Collect limited authentication and web request evidence for the private dashboard
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/roommate-vpn/server/collect_security_evidence.py
+TimeoutStartSec=15
+User=root
+Group=root
+StateDirectory=roommate-security
+StateDirectoryMode=0700
+UMask=0077
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX

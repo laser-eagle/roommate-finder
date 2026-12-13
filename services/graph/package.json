@@ -1,0 +1,47 @@
+{
+  "name": "graph",
+  "version": "0.0.1",
+  "description": "Maintains and serves resource relationships.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "node ../../tools/build-contracts.mjs && nest build && persistence-assets && node mappings.mjs",
+    "start": "nest start --entryFile development",
+    "start:dev": "node --watch-path=proto --import ../../tools/build-contracts.mjs node_modules/@nestjs/cli/bin/nest.js start --entryFile development --watch",
+    "start:prod": "node dist/main.js",
+    "db:plan": "node --env-file-if-exists=.env dist/persistence/initialize.js plan",
+    "db:init": "node --env-file-if-exists=.env dist/persistence/initialize.js init",
+    "test": "node --test test/mappings.test.mjs",
+    "test:integration": "node --test test/integration.test.mjs",
+    "reconcile": "node --env-file-if-exists=../../.secrets/graph-database.env --env-file-if-exists=.env dist/reconcile.js",
+    "query": "node --env-file=../../.secrets/request-context/graph.env dist/query-local.js"
+  },
+  "dependencies": {
+    "@roommate-contracts/graph": "workspace:*",
+    "@bufbuild/protobuf": "2.17.0",
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/core": "^12.0.1",
+    "@nestjs/platform-express": "^12.0.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "@roommate/service-runtime": "workspace:*",
+    "@roommate/persistence": "workspace:*",
+    "@nestjs/typeorm": "12.0.3",
+    "typeorm": "1.1.3",
+    "mongodb": "7.9.1",
+    "neo4j-driver": "6.3.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.2"
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "files": [
+    "dist",
+    ".env.example"
+  ]
+}

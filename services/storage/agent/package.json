@@ -1,0 +1,9 @@
+{
+  "name": "@roommate/storage-agent",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "files": ["src", "installers", ".env.example"],
+  "scripts": { "start": "node src/main.mjs" },
+  "dependencies": { "@roommate/storage": "workspace:*" }
+}

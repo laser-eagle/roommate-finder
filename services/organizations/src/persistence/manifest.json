@@ -1,0 +1,16 @@
+{
+  "format": "source",
+  "service": "organizations",
+  "stores": {
+    "postgresql": {
+      "namespace": "organizations",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    },
+    "mongodb": {
+      "database": "roommate_organizations",
+      "collections": "mongodb/collections.json"
+    }
+  }
+}

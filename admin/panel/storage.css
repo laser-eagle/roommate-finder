@@ -1,0 +1,21 @@
+main.layout { max-width:1280px; }
+#sections { display:flex; gap:4px; flex-wrap:wrap; margin:0 0 22px; border-bottom:1px solid var(--line); }
+#sections a { padding:9px 14px; text-decoration:none; color:var(--muted); }
+#sections a[aria-current] { color:var(--brand); font-weight:650; border-bottom:3px solid var(--brand); }
+.storage-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:20px; }
+.storage-metrics div, main .panel { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:20px; }
+.storage-metrics strong { display:block; margin-top:7px; font-size:18px; overflow-wrap:anywhere; }
+main .panel { margin:0 0 16px; }
+.panel h2 { margin-bottom:16px; }
+.panel summary { cursor:pointer; font-weight:600; }
+.panel form, .paging { display:flex; gap:10px 14px; align-items:end; flex-wrap:wrap; margin:14px 0; }
+.panel label { display:grid; gap:4px; font-size:13px; color:var(--muted); }
+.panel input,.panel select { font:inherit; color:var(--ink); background:white; min-height:39px; padding:6px 9px; border:1px solid var(--line); border-radius:4px; max-width:100%; }
+.panel td { max-width:30rem; overflow-wrap:anywhere; }
+.panel td .button { margin:2px; }
+.panel ol { padding-left:22px; }
+.panel li { margin:5px 0; }
+.panel code { overflow-wrap:anywhere; }
+#invitation-result { width:min(100%,440px); }
+.paging:empty { display:none; }
+@media(max-width:600px) { main.layout { padding:16px; } #sections a { padding:8px; } .panel label { width:100%; } }

@@ -1,0 +1,7 @@
+name: roommate_finder
+
+include:
+  - PostGreSQL/compose.yaml
+  - MongoDB/compose.yaml
+  - Neo4J/compose.yaml
+  - registration-e2e/compose.yaml

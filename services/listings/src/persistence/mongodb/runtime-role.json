@@ -1,0 +1,30 @@
+{
+  "role": "roommate_listings_runtime",
+  "privileges": [
+    {
+      "resource": {
+        "db": "roommate_listings",
+        "collection": "listing"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_listings",
+        "collection": "listing_revision"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    }
+  ],
+  "roles": []
+}

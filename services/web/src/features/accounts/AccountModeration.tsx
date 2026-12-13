@@ -12,8 +12,7 @@ export function AccountModeration({ appealed, onAppeal }: { appealed: boolean; o
     onAppeal()
   }
 
-  return <section className="account-panel" aria-labelledby="account-panel-heading">
-    <div className="account-panel-heading"><span className="eyebrow muted">Account standing</span><h2 id="account-panel-heading">Moderation</h2><p className="small muted">Decisions about content you posted, and appeals you can make.</p></div>
+  return <section className="account-panel" aria-labelledby="account-section-heading">
     <div className="account-form-content">
       <div className="account-security-block account-moderation-decision">
         <h3>{jordanDecision.content}</h3>

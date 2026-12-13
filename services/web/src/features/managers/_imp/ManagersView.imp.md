@@ -4,7 +4,7 @@
 
 - Status: `in-progress`
 - Milestone: interactive manager mockup
-- Updated: 2026-10-29
+- Updated: 2026-12-12
 - Routes: `/managers` (overview), `/managers/listings` and manager subpaths (workspace); `/managers?view=workspace` remains an alias
 - Source: [Product Features, items 32–35, 25–26, 40, and 43](<../../../../../../docs/Project Features.pdf>)
 
@@ -18,11 +18,12 @@ The first mockup uses fictional records and local state. It follows the existing
 - [x] Replace the managers placeholder with a responsive workspace.
 - [x] Derive portfolio, live-listing, unanswered-inquiry, and tour counts from current sample state.
 - [x] Search and filter listings by status.
-- [x] Add and edit drafts without publishing them.
+- [x] Add drafts through the create-listing page and edit them in a dialog without publishing them.
 - [x] Pause and resume existing sample listings.
 - [x] Save reply previews and confirm sample tours locally.
 - [x] Use intended product labels without demo badges or reset controls.
 - [x] Reset all manager changes on refresh.
+- [x] Require a signed-in session (App's RequireSession).
 - [ ] Load inventory and contact records for the authorized management account.
 - [ ] Apply team permissions, listing authorization, audit records, and concurrency rules.
 - [ ] Support production publishing, vacancy tracking, imports, renewals, and archival.
@@ -30,14 +31,21 @@ The first mockup uses fictional records and local state. It follows the existing
 ## Usage
 
 ```tsx
-<ManagersView />
+<ManagersView workspace={workspace} initialDraft={draft} />
 ```
 
-`App` selects the component for the managers route.
-The component provides its own SiteHeader and main landmark.
-Section links point to overview, listings, inquiries, and tours within the page.
-The Workspace / Overview switch opens the alternative layout through a native link.
-The `view=workspace` query or a manager subpath selects ManagerWorkspace with an expanded operational fixture collection.
+| Prop | Meaning |
+| --- | --- |
+| `workspace` | `true` renders ManagerWorkspace with the expanded operational fixtures; `false` renders the overview |
+| `initialDraft` | Optional draft from the create-listing page, appended to the initial listings with the notice Draft created. Not published. |
+
+App's `ManagerPage` renders the component for `/managers/*` inside RequireSession.
+It sets `workspace` for any manager subpath or the `view=workspace` query, and keys the component by layout, so switching layouts remounts it.
+App renders the shared SiteHeader; ManagersView renders no header of its own.
+Section links are in-page hash anchors to overview, listings, inquiries, and tours.
+The Workspace / Overview switch and Add listing are React Router Links.
+Add listing opens the create-listing page (`managerCreateListingPath`, `/listings/create`).
+That page saves through the shared ListingForm, stores the draft in App's ListingManagement outlet context, and replaces the URL with `/managers`.
 Both layouts reuse the same mutation handlers, notices, and ManagerDialog.
 
 ## Design and state
@@ -47,12 +55,12 @@ Both layouts reuse the same mutation handlers, notices, and ManagerDialog.
 | ManagersView | Page structure, summaries, local state, notices |
 | ManagerListings | Search, filters, listing rows, edit and status actions |
 | ManagerActivity | Inquiry inbox, tour cards, publication guidance |
-| ManagerDialog | Listing editor, reply composer, tour detail preview |
+| ManagerDialog | Listing editor (shared ListingForm), reply composer, tour detail preview |
 | ManagerWorkspace | Alternative compact manager layout and work-view navigation |
 | ManagerInventory / ManagerWorkQueues | Inventory table, bulk controls, and dedicated activity queues |
-| ManagerUnitReport / useManagerRoute | Vacancy and notice detail pages, route selection, and browser history |
+| ManagerUnitReport / useManagerRoute | Vacancy and notice detail pages and route selection |
 | managers.mock.ts | Types and fictional initial records |
-| SiteHeader / PreviewDialog | Shared navigation and modal behavior |
+| PreviewDialog | Shared modal behavior |
 
 State starts as independent copies of the fixture arrays.
 Updates replace records by stable ID. Summaries derive from the same records.
@@ -62,9 +70,9 @@ It also owns the team records from `team.mock.ts` and passes add and remove hand
 It also owns the lease records from `leases.mock.ts` and passes a sign handler that records the landlord signature and shows a notice.
 New listings receive a unique ID and always start as Draft.
 Workspace bulk pause/resume handlers exclude drafts and only change the selected IDs supplied by inventory.
-Draft creation and editing clear filters so the saved record stays visible.
+Saving an edit clears filters so the saved record stays visible.
+In the workspace, closing a dialog focuses the current tool heading (`#ops-content h1`) when focus would otherwise fall to the body.
 Manager actions do not change the renter-facing listing fixture or session favorites.
-The header reads the aggregate saved-home count through useSavedHomes.
 
 ## Visual decisions
 
@@ -83,25 +91,33 @@ The second layout's visual and interaction decisions are specified in `ManagerWo
 ## Testing and acceptance
 
 - [x] Build and lint checks pass.
-- [x] Adding and editing a draft updates its row and portfolio count.
+- [x] Editing a draft updates its row.
+- [ ] Saving on the create-listing page returns to `/managers` with the new draft, its portfolio count, and the draft notice (browser review pending after the router migration).
 - [x] Status changes update the live count without publishing anything.
 - [x] Reply and tour actions update their local summary counts.
 - [x] Desktop and 320px layout review passes without horizontal overflow.
-- [x] Keyboard, dialog, refresh, and routing checks pass.
+- [x] Keyboard, dialog, and refresh checks pass.
+- [ ] Routing and focus checks pass with React Router navigation.
 - [ ] Production authorization and service integration are complete.
 
 ## Limitations and open questions
 
-- All manager state lasts only until refresh. No API, delivery service, or browser storage persists it.
+- All manager state lasts only until refresh or a layout switch. No API, delivery service, or browser storage persists it.
+- App keeps only the most recent created draft. It is re-added, with its notice, each time ManagersView mounts until refresh or an account change.
+- Saving a draft always returns to the overview, including when Add listing was used in the workspace. The create page's Cancel goes to `/listings`.
 - Listing editors cover basic inventory fields. Fee itemization, photos, and authorization remain future work.
 - Published records and tour confirmations require server validation in production.
 - Manager roles, account switching, portfolio structure, and final service contracts remain TBD.
 - Payments belong to later mockups. Applications, leases, and maintenance requests are in the workspace only.
 
+## Decisions
+
+- Listing creation uses the create-listing page rather than the listing dialog. ManagerDialog and the page share ListingForm, so validation stays identical. ManagerListings, ManagerWorkspace, and ManagersView take no `onCreate` callback.
+
 ## Completion checklist
 
 - [x] Current mockup and component specifications exist.
-- [x] Browser acceptance review passes.
+- [ ] Browser acceptance review passes with React Router navigation.
 - [ ] Production requirements are complete.
 
 ## Review record

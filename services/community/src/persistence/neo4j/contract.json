@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "label": "CommunityAccount",
+      "key": "account_id",
+      "properties": {
+        "account_id": "UUID string",
+        "source_version": "positive integer"
+      }
+    },
+    {
+      "label": "CommunityGroup",
+      "key": "group_id",
+      "properties": {
+        "group_id": "UUID string",
+        "source_version": "positive integer"
+      }
+    },
+    {
+      "label": "CommunityProperty",
+      "key": "property_id",
+      "properties": {
+        "property_id": "UUID string",
+        "source_version": "positive integer"
+      }
+    },
+    {
+      "label": "CommunitySharedSearch",
+      "key": "shared_search_id",
+      "properties": {
+        "shared_search_id": "UUID string",
+        "source_version": "positive integer"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "COMMUNITY_CONNECTED_TO",
+      "from": "CommunityAccount",
+      "to": "CommunityAccount",
+      "key": "source_key"
+    },
+    {
+      "type": "COMMUNITY_FOLLOWS_PROPERTY",
+      "from": "CommunityAccount",
+      "to": "CommunityProperty",
+      "key": "source_key"
+    },
+    {
+      "type": "COMMUNITY_MEMBER_OF",
+      "from": "CommunityAccount",
+      "to": "CommunityGroup",
+      "key": "source_key"
+    },
+    {
+      "type": "COMMUNITY_PARTICIPATES_IN",
+      "from": "CommunityAccount",
+      "to": "CommunitySharedSearch",
+      "key": "source_key"
+    }
+  ],
+  "relationshipProperties": {
+    "source_key": "canonical source primary key string",
+    "source_version": "positive integer",
+    "projected_at": "Neo4j datetime"
+  },
+  "rules": [
+    "Only Community writes Community labels and COMMUNITY_ relationships.",
+    "Connections use the canonical ordered account pair.",
+    "Source keys identify the SQL source record, including composite membership keys.",
+    "Current blocks and membership permissions are checked against authoritative services."
+  ]
+}

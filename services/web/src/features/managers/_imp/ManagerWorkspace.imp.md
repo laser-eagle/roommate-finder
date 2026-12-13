@@ -3,7 +3,7 @@
 ## Metadata
 
 - Status: `in-progress`
-- Updated: 2026-10-29
+- Updated: 2026-12-12
 - Routes: `/managers/listings` and manager detail paths; `/managers?view=workspace` remains an entry alias
 - Files: `ManagerWorkspace.tsx`, `ManagerWorkspace.css`, `operations.data.ts`
 
@@ -21,7 +21,8 @@ The workspace uses representative records and local interactions without custome
 - [x] Keep summary navigation separate from reversible inventory filter toggles.
 - [x] Retain inventory filters and local records when navigating between workspace pages.
 - [x] Separate listing publishing status from unit occupancy.
-- [x] Support local listing creation/editing, bulk pause/resume, replies, and tour confirmation.
+- [x] Support local listing editing, bulk pause/resume, replies, and tour confirmation.
+- [x] Link Add listing to the create-listing page (`/listings/create`).
 - [x] Include Applications in the tool navigation with the count of open applications (see ManagerApplications.imp.md).
 - [x] Include Leases in the tool navigation with the number of leases needing action (see ManagerLeases.imp.md).
 - [x] Include Maintenance in the tool navigation with the count of Open and In Progress requests (see ManagerMaintenance.imp.md).
@@ -34,15 +35,18 @@ The workspace uses representative records and local interactions without custome
 
 ## Usage and design
 
-ManagersView selects this component from the `view=workspace` query parameter or a manager subpath.
-It owns listings, inquiries, tours, dialog state, mutation handlers, and notices.
+App's ManagerPage passes `workspace` to ManagersView for a manager subpath or the `view=workspace` query, and ManagersView then renders this component.
+ManagersView owns listings, inquiries, tours, applications, maintenance requests, team, leases, dialog state, mutation handlers, and notices.
+ManagerWorkspace takes no creation callback; Add listing is a Link to `managerCreateListingPath`.
 ManagerWorkspace receives those collections and callbacks, then owns inventory filter context and useManagerRoute.
 ManagerInventory receives controlled search, status, occupancy, activity, and sort values. It owns only row selection.
 ManagerUnitReport provides richer vacancy and notice lists with preparation, dates, rent, and leasing actions.
 ManagerWorkQueues owns renter search. Its listing ID and pending scope are derived from the route.
 Opening a listing's activity includes its exact ID in the URL query.
-Summary anchors navigate to `/managers/vacant`, `/managers/notices`, `/managers/inquiries/pending`, and `/managers/tours/pending`.
-Each detail page has Back to listings. Internal navigation and browser history retain inventory filters until refresh.
+Tool navigation, sidebar links, summary links, Back to listings, and the layout switch are React Router Links.
+Summary links navigate to `/managers/vacant`, `/managers/notices`, `/managers/inquiries/pending`, and `/managers/tours/pending`.
+Navigation between `/managers/*` paths keeps the same mounted component, so internal navigation and browser history retain inventory filters until refresh.
+After a link navigation (not Back/Forward), App's `useRouteFocus` focuses the tool heading (`#ops-content h1`).
 Selecting a current filter again removes it; Clear filters resets all filter criteria and sorting.
 
 The workspace fixture extends the overview with six listings, five inquiries, and three tours.
@@ -50,7 +54,7 @@ Four inquiries and two tour requests initially need action; two listings are dra
 Unit metadata explicitly supplies three Vacant, two Notice given, and one Occupied record.
 Publishing status never determines occupancy. A paused listing can remain occupied.
 New drafts have no occupancy record and display Not set rather than inventing a vacancy.
-Workspace fixtures and all changes are local. Switching to the original overview or refreshing resets local state.
+Workspace fixtures and all changes are local. Switching to the original overview, opening Add listing, or refreshing resets local state.
 
 ## Visual and accessibility decisions
 
@@ -76,7 +80,8 @@ Bulk actions return focus to the active listing-status filter before removing th
 - [x] A listing's pending count opens only its inquiries.
 - [x] Replies and confirmations remove pending items and update summary counts.
 - [x] Inventory fits 320, 390, 768, 1024, and 1440px widths without horizontal overflow.
-- [x] Activity queues, 320px dialogs, and draft creation pass browser review.
+- [x] Activity queues and 320px dialogs pass browser review.
+- [ ] Add listing, React Router navigation, and heading focus pass browser review after the router migration.
 - [x] Vacancy and notice detail pages fit at 320, 768, 1024, and 1440px.
 - [x] Original-layout regression passes final browser review with its three existing listings.
 - [x] Final build, lint, and all ten existing unit tests pass.

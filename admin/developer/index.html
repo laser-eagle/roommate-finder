@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer · Roommate Finder</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/developer.js" defer></script>
+  <script src="/traces.js" defer></script>
+</head>
+<body data-environment="Developer">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="brandbar"><a href="/" class="brand">Roommate Finder<span class="brand-divider">Developer</span></a></header>
+  <div id="workspace" class="layout">
+    <main id="main">
+      <nav class="admin-nav" aria-label="Developer tools">
+        <a id="services-link" href="/">Local services</a>
+        <a id="traces-link" href="/admin/traces">Request traces</a>
+        <a href="/admin/graph">Live graph</a>
+        <a href="/admin/storage">Storage</a>
+        <a href="https://docs.roommatefinder.local/">Documentation</a>
+      </nav>
+      <section id="services-page" aria-labelledby="services-heading">
+        <div class="page-heading"><div><h1 id="services-heading">Local services</h1>
+          <p class="muted">Tools and request activity for this computer.</p></div>
+          <button id="service-refresh" class="button" type="button">Refresh</button></div>
+        <p id="service-status" class="trace-status muted" role="status"></p>
+        <section class="panel" aria-label="Local service status">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Local services"><table>
+            <thead><tr><th>Service</th><th>Local address</th><th>Status</th></tr></thead>
+            <tbody id="service-rows"></tbody></table></div>
+        </section>
+      </section>
+      <section id="traces-page" hidden aria-labelledby="traces-heading">
+        <div class="page-heading"><div><h1 id="traces-heading">Request traces</h1>
+          <p class="muted">Recent requests from your local service logs.</p></div>
+          <button id="trace-refresh" class="button" type="button">Refresh</button></div>
+        <form id="trace-search" class="trace-search">
+          <label for="trace-id">Find a request by trace ID</label>
+          <div><input id="trace-id" name="trace" placeholder="Paste X-Trace-Id" required pattern="[0-9a-fA-F]{32}" maxlength="32" title="32 hexadecimal characters" autocomplete="off" spellcheck="false">
+          <button class="button primary" type="submit">Find trace</button></div>
+        </form>
+        <p id="trace-status" class="trace-status muted" role="status"></p>
+        <section id="trace-recent" class="panel" aria-labelledby="recent-heading">
+          <div class="section-heading"><h2 id="recent-heading">Recent requests</h2></div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Recent request traces"><table>
+            <thead><tr><th>Request</th><th>Local time</th><th>HTTP result</th><th>Duration</th><th>Services</th></tr></thead>
+            <tbody id="trace-rows"></tbody></table></div>
+        </section>
+        <section id="trace-detail" class="panel" aria-labelledby="timeline-heading" hidden>
+          <div class="section-heading"><div><h2 id="timeline-heading">Request timeline</h2><code id="timeline-id"></code></div>
+            <a class="button" href="/admin/traces">Recent requests</a></div>
+          <ol id="trace-events" class="trace-events"></ol>
+        </section>
+      </section>
+      <noscript>Enable JavaScript to inspect local services and request traces.</noscript>
+    </main>
+  </div>
+</body>
+</html>

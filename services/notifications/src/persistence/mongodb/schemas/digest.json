@@ -1,0 +1,63 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "DIGEST",
+        "required": [
+          "_id",
+          "recipient_key",
+          "channel",
+          "window_start",
+          "window_end",
+          "status",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "recipient_key": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "channel": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "window_start": {
+            "bsonType": "date"
+          },
+          "window_end": {
+            "bsonType": "date"
+          },
+          "status": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$lt": [
+              "$window_start",
+              "$window_end"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

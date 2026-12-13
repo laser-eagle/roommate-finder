@@ -1,0 +1,30 @@
+{
+  "role": "roommate_applications_runtime",
+  "privileges": [
+    {
+      "resource": {
+        "db": "roommate_applications",
+        "collection": "application_profile"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_applications",
+        "collection": "submission_snapshot"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    }
+  ],
+  "roles": []
+}

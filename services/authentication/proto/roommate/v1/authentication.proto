@@ -1,0 +1,88 @@
+syntax = "proto3";
+package roommate.v1;
+
+service AuthenticationService {
+  // Creates once; retries verify the same password and never replace credentials.
+  rpc EnsurePasswordCredential(EnsurePasswordCredentialRequest) returns (EnsurePasswordCredentialResponse);
+  rpc EnsureOAuthIdentity(EnsureOAuthIdentityRequest) returns (EnsureOAuthIdentityResponse);
+  rpc ActivateRegistration(ActivateRegistrationRequest) returns (ActivateRegistrationResponse);
+  rpc CreatePasswordSession(CreatePasswordSessionRequest) returns (CreatePasswordSessionResponse);
+  rpc GetSession(GetSessionRequest) returns (GetSessionResponse);
+  rpc RevokeSession(RevokeSessionRequest) returns (RevokeSessionResponse);
+  rpc RevokeAllSessions(RevokeAllSessionsRequest) returns (RevokeAllSessionsResponse);
+  rpc IssuePasswordReset(IssuePasswordResetRequest) returns (IssuePasswordResetResponse);
+  rpc ResetPassword(ResetPasswordRequest) returns (ResetPasswordResponse);
+}
+message EnsurePasswordCredentialRequest {
+  string account_uuid = 1;
+  string registration_uuid = 2;
+  // Transient input; only Authentication may persist a salted password hash.
+  string password = 3;
+}
+message EnsurePasswordCredentialResponse {
+  string account_uuid = 1;
+  uint32 credential_version = 2;
+}
+
+message EnsureOAuthIdentityRequest {
+  string account_uuid = 1;
+  string registration_uuid = 2;
+  string provider = 3;
+  string subject = 4;
+}
+
+message EnsureOAuthIdentityResponse {
+  string account_uuid = 1;
+}
+
+message ActivateRegistrationRequest {
+  string account_uuid = 1;
+  string registration_uuid = 2;
+}
+
+message ActivateRegistrationResponse {
+  string account_uuid = 1;
+}
+
+message CreatePasswordSessionRequest {
+  string account_uuid = 1;
+  string password = 2;
+  optional string previous_token = 3;
+}
+
+message CreatePasswordSessionResponse {
+  string token = 1;
+  uint32 lifetime_seconds = 2;
+}
+
+message GetSessionRequest {
+  string token = 1;
+}
+
+message GetSessionResponse {
+  string account_uuid = 1;
+}
+
+message RevokeSessionRequest {
+  string token = 1;
+}
+
+message RevokeSessionResponse {}
+
+message RevokeAllSessionsRequest {
+  // An active session identifies the account whose sessions should end.
+  string token = 1;
+}
+message RevokeAllSessionsResponse {}
+
+message IssuePasswordResetRequest {
+  string account_uuid = 1;
+  string token_hash = 2;
+}
+message IssuePasswordResetResponse { bool issued = 1; }
+message ResetPasswordRequest {
+  string account_uuid = 1;
+  string token_hash = 2;
+  string password = 3;
+}
+message ResetPasswordResponse {}

@@ -1,6 +1,5 @@
+import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
-import { SiteHeader } from '../../components/SiteHeader/SiteHeader'
-import { useSavedHomes } from '../discovery/useSavedHomes'
 import { HouseholdAgreement } from './HouseholdAgreement'
 import { MoveChecklists } from './MoveChecklists'
 import { SharedExpenses } from './SharedExpenses'
@@ -11,7 +10,6 @@ import { householdHome, householdMembers, initialAgreement, initialChecklists } 
 import './Household.css'
 
 export function HouseholdView() {
-  const { savedIds } = useSavedHomes()
   const [tab, setTab] = useState<'agreement' | 'checklists' | 'expenses' | 'rent' | 'lease' | 'maintenance'>('agreement')
   const [agreement, setAgreement] = useState(() => structuredClone(initialAgreement))
   const [checklists, setChecklists] = useState(() => structuredClone(initialChecklists))
@@ -22,11 +20,11 @@ export function HouseholdView() {
     return () => { document.title = previous }
   }, [])
 
-  return <><SiteHeader savedCount={savedIds.length} /><main id="main-content" tabIndex={-1} className="container household-main">
+  return <main id="main-content" tabIndex={-1} className="container household-main">
     <div className="household-heading">
       <span className="eyebrow muted">Your household</span>
       <h1>Household planning</h1>
-      <p className="muted">{householdMembers.join(' and ')} · <a href={householdHome.href}>{householdHome.title}</a></p>
+      <p className="muted">{householdMembers.join(' and ')} · <Link to={householdHome.href}>{householdHome.title}</Link></p>
     </div>
     <div className="household-switch household-tabs" role="group" aria-label="Household planning sections">
       <button type="button" aria-pressed={tab === 'agreement'} onClick={() => setTab('agreement')}>Household agreement</button>
@@ -43,5 +41,5 @@ export function HouseholdView() {
     <div hidden={tab !== 'lease'}><Lease /></div>
     <div hidden={tab !== 'maintenance'}><Maintenance /></div>
     <div hidden={tab !== 'checklists'}><MoveChecklists checklists={checklists} onChecklist={(next) => setChecklists((current) => current.map((entry) => entry.id === next.id ? next : entry))} /></div>
-  </main></>
+  </main>
 }

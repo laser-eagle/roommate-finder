@@ -1,0 +1,29 @@
+:root { color-scheme: light; font-family: Inter, "Segoe UI", sans-serif; color: #182d31; background: #f4f7f6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #173331; color: white; border-bottom: 3px solid #59b8a3; }
+header div, main { width: min(100% - 40px, 720px); margin: auto; }
+header div { padding: 18px 0; font-weight: 650; }
+header span { margin-left: 14px; padding-left: 14px; border-left: 1px solid #738982; color: #c5d9d2; font-weight: 400; }
+main { padding: 44px 0; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.045em; margin: 0; }
+#state { border-radius: 20px; padding: 6px 12px; background: #e0e9e6; font-size: .875rem; }
+#state[data-state="connected"] { background: #ccecdf; color: #15563d; }
+#state:is([data-state="degraded"], [data-state="denied"], [data-state="disconnected"]) { background: #f7e4d6; color: #7a3516; }
+section { margin-top: 24px; padding: clamp(18px, 5vw, 32px); background: white; border: 1px solid #cdd9d5; border-radius: 12px; }
+h2 { margin: 0 0 12px; font-size: 1.3rem; }
+p { line-height: 1.5; color: #495f5b; }
+form { display: grid; gap: 16px; margin-top: 22px; }
+label { display: grid; gap: 6px; font-size: .94rem; font-weight: 600; }
+input, button { font: inherit; padding: 11px 12px; border-radius: 6px; }
+input { width: 100%; min-width: 0; border: 1px solid #99aea7; }
+button { justify-self: start; border: 0; background: #176554; color: white; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #348fbc; outline-offset: 2px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+dl { margin: 0; display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; }
+dt, dd { margin: 0; padding: 12px 0; border-bottom: 1px solid #e3ebe7; }
+dt { color: #475f58; } dd { overflow-wrap: anywhere; }
+#fault { color: #79391a; background: #fff0e4; padding: 12px; border-radius: 6px; overflow-wrap: anywhere; }
+@media (max-width: 460px) { .pair, dl { grid-template-columns: 1fr; } dt { border: 0; padding-bottom: 0; } dd { padding-top: 4px; } }

@@ -1,0 +1,12 @@
+[Unit]
+Description=Deploy the latest Roommate Finder main commit
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /opt/roommate-staging/deploy.sh
+Environment=GIT_TERMINAL_PROMPT=0
+TimeoutStartSec=45min
+Nice=10

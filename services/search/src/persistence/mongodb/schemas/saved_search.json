@@ -1,0 +1,188 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "SAVED_SEARCH",
+    "required": [
+      "_id",
+      "account_id_ref",
+      "name",
+      "target_type",
+      "created_at",
+      "updated_at",
+      "schema_version",
+      "version",
+      "criteria"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "account_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "shared_search_id_ref": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "name": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "target_type": {
+        "bsonType": "string",
+        "minLength": 1,
+        "enum": [
+          "listing",
+          "personal_profile"
+        ]
+      },
+      "created_at": {
+        "bsonType": "date"
+      },
+      "updated_at": {
+        "bsonType": "date"
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "criteria": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "title": "SEARCH_CRITERION",
+          "required": [
+            "criterion_id",
+            "field",
+            "operator",
+            "value",
+            "priority"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "criterion_id": {
+              "bsonType": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "field": {
+              "bsonType": "string",
+              "minLength": 1
+            },
+            "operator": {
+              "bsonType": "string",
+              "minLength": 1
+            },
+            "value": {
+              "bsonType": [
+                "object",
+                "array",
+                "string",
+                "bool",
+                "int",
+                "long",
+                "double",
+                "decimal",
+                "null"
+              ]
+            },
+            "priority": {
+              "bsonType": "string",
+              "minLength": 1,
+              "enum": [
+                "required",
+                "preferred"
+              ]
+            },
+            "weight": {
+              "bsonType": [
+                "int",
+                "long",
+                "double",
+                "decimal",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "anyOf": [
+            {
+              "properties": {
+                "priority": {
+                  "enum": [
+                    "required"
+                  ]
+                }
+              }
+            },
+            {
+              "required": [
+                "weight"
+              ],
+              "properties": {
+                "priority": {
+                  "enum": [
+                    "preferred"
+                  ]
+                },
+                "weight": {
+                  "bsonType": [
+                    "int",
+                    "long",
+                    "double",
+                    "decimal"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "schedule": {
+        "bsonType": "object",
+        "title": "SEARCH_SCHEDULE",
+        "required": [
+          "local_run_time",
+          "time_zone",
+          "paused"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "local_run_time": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "time_zone": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "paused": {
+            "bsonType": "bool"
+          },
+          "next_run_at": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

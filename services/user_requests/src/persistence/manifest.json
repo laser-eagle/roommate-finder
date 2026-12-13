@@ -1,0 +1,12 @@
+{
+  "service": "user_requests",
+  "format": "source",
+  "stores": {
+    "postgresql": {
+      "namespace": "user_requests",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    }
+  }
+}

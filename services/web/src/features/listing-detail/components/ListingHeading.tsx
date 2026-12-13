@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Icon } from '../../../components/Icon'
 import type { Listing } from '../listing.types'
 
@@ -8,8 +9,8 @@ export function ListingHeading({ listing, saved, pending, notice, onSave }: {
   return (
     <div className="listing-intro">
       <nav className="breadcrumb eyebrow" aria-label="Breadcrumb">
-        <a href={search}>{listing.location.city}</a><span aria-hidden="true">/</span>
-        <a href={`${search}&neighborhood=${encodeURIComponent(listing.location.neighborhood)}`}>{listing.location.neighborhood}</a>
+        <Link to={search}>{listing.location.city}</Link><span aria-hidden="true">/</span>
+        <Link to={`${search}&neighborhood=${encodeURIComponent(listing.location.neighborhood)}`}>{listing.location.neighborhood}</Link>
         <span aria-hidden="true">/</span><span>{listing.type}</span>
       </nav>
       <div className="listing-heading">

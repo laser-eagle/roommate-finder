@@ -4,7 +4,7 @@
 
 - Status: `in-progress`
 - Scope: student status verification by campus email code or a verification service
-- Updated: 2026-10-28
+- Updated: 2026-12-12
 - Files: `StudentVerificationDialog.tsx`, `studentVerification.mock.ts`
 - Requirements source: SRS Feature 24 Student Identity Verification, UC-3.3 Verify Student Status; prototype checklist item 2.14
 
@@ -41,7 +41,7 @@ Any number of wrong codes may be entered; there is no expiry or lockout. Verific
 - [x] `jordan@gmail.com` shows the campus email error; `jordan.ellis@csulb.edu` continues to the code step.
 - [x] Code `111111` shows the incorrect-code error; `731905` verifies.
 - [x] Verify with a verification service verifies immediately.
-- [x] After verifying, the Account sidebar, Security & privacy, and Your profile dialog show the badge.
+- [x] After verifying, Security & privacy and the Your profile dialog show the badge.
 
 ## Limitations and open questions
 

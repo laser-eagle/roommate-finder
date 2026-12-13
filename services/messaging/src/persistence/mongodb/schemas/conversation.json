@@ -1,0 +1,163 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "CONVERSATION",
+        "required": [
+          "_id",
+          "kind",
+          "created_by_account_id_ref",
+          "created_at",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "kind": {
+            "bsonType": "string",
+            "minLength": 1,
+            "enum": [
+              "direct",
+              "group"
+            ]
+          },
+          "created_by_account_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "listing_id_ref": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          },
+          "direct_pair_key": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f-]{36}:[0-9a-f-]{36}$"
+          },
+          "direct_account_ids": {
+            "bsonType": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "bsonType": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "direct_pair_key",
+              "direct_account_ids"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "direct"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "group"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "direct_pair_key"
+                  ]
+                },
+                {
+                  "required": [
+                    "direct_account_ids"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$cond": [
+              {
+                "$eq": [
+                  "$kind",
+                  "direct"
+                ]
+              },
+              {
+                "$and": [
+                  {
+                    "$lt": [
+                      {
+                        "$arrayElemAt": [
+                          "$direct_account_ids",
+                          0
+                        ]
+                      },
+                      {
+                        "$arrayElemAt": [
+                          "$direct_account_ids",
+                          1
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      "$direct_pair_key",
+                      {
+                        "$concat": [
+                          {
+                            "$arrayElemAt": [
+                              "$direct_account_ids",
+                              0
+                            ]
+                          },
+                          ":",
+                          {
+                            "$arrayElemAt": [
+                              "$direct_account_ids",
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              true
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

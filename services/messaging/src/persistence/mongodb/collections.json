@@ -1,0 +1,116 @@
+{
+  "collections": [
+    {
+      "collection": "conversation",
+      "validator": "schemas/conversation.json",
+      "indexes": [
+        {
+          "key": {
+            "direct_pair_key": 1
+          },
+          "name": "conversation_01",
+          "unique": true,
+          "partialFilterExpression": {
+            "kind": "direct"
+          }
+        },
+        {
+          "key": {
+            "created_by_account_id_ref": 1
+          },
+          "name": "conversation_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "listing_id_ref": 1
+          },
+          "name": "conversation_03",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "conversation_member",
+      "validator": "schemas/conversation_member.json",
+      "indexes": [
+        {
+          "key": {
+            "conversation_id_ref": 1,
+            "account_id_ref": 1
+          },
+          "name": "conversation_member_01",
+          "unique": true,
+          "partialFilterExpression": {
+            "left_at": null
+          }
+        },
+        {
+          "key": {
+            "account_id_ref": 1
+          },
+          "name": "conversation_member_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "last_read_message_id_ref": 1
+          },
+          "name": "conversation_member_03",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "message",
+      "validator": "schemas/message.json",
+      "indexes": [
+        {
+          "key": {
+            "conversation_id_ref": 1,
+            "sender_member_id_ref": 1,
+            "client_message_key": 1
+          },
+          "name": "message_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "conversation_id_ref": 1,
+            "sent_at": -1
+          },
+          "name": "message_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "sender_member_id_ref": 1
+          },
+          "name": "message_03",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "message_receipt",
+      "validator": "schemas/message_receipt.json",
+      "indexes": [
+        {
+          "key": {
+            "message_id_ref": 1,
+            "member_id_ref": 1
+          },
+          "name": "message_receipt_01",
+          "unique": true
+        },
+        {
+          "key": {
+            "member_id_ref": 1
+          },
+          "name": "message_receipt_02",
+          "unique": false
+        }
+      ]
+    }
+  ]
+}

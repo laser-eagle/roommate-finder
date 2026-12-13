@@ -1,0 +1,46 @@
+{
+  "collections": [
+    {
+      "collection": "application_profile",
+      "validator": "schemas/application_profile.json",
+      "indexes": [
+        {
+          "key": {
+            "account_id_ref": 1
+          },
+          "name": "application_profile_01",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "collection": "submission_snapshot",
+      "validator": "schemas/submission_snapshot.json",
+      "indexes": [
+        {
+          "key": {
+            "application_id_ref": 1,
+            "account_id_ref": 1,
+            "profile_version": 1
+          },
+          "name": "submission_snapshot_01",
+          "unique": false
+        },
+        {
+          "key": {
+            "profile_id_ref": 1
+          },
+          "name": "submission_snapshot_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "account_id_ref": 1
+          },
+          "name": "submission_snapshot_03",
+          "unique": false
+        }
+      ]
+    }
+  ]
+}

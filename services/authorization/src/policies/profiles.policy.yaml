@@ -1,0 +1,23 @@
+apiVersion: roommate/v1
+resource: PersonalProfile
+version: default
+rules:
+  - actions: [provision]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "accounts"
+
+  - actions: [readName, updateName]
+    roles: [user]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: >-
+          caller.service == "gateway" &&
+          origin.service == "gateway"
+      relationship:
+        from: { kind: Profile, id: target.uuid }
+        type: owned_by
+        to: { kind: Account, id: actor.uuid }

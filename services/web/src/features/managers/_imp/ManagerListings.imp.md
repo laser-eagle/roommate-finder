@@ -3,7 +3,7 @@
 ## Metadata
 
 - Status: `in-progress`
-- Updated: 2026-09-27
+- Updated: 2026-12-12
 - Files: `ManagerListings.tsx`, listing styles in `ManagersView.css`
 
 ## Purpose
@@ -15,10 +15,11 @@ Expose the sample portfolio with clear status, base rent, availability, and list
 ```tsx
 <ManagerListings listings={listings} filter={filter} query={query}
   onFilter={setFilter} onQuery={setQuery} onEdit={editListing}
-  onToggle={toggleListing} onCreate={createListing} />
+  onToggle={toggleListing} />
 ```
 
 The parent owns data, filters, and mutations. The component emits the selected record for each action.
+The Create listing draft row is a React Router Link to the create-listing page (`managerCreateListingPath`).
 The component owns only a reference for keyboard focus recovery.
 
 ## Requirements and behavior
@@ -29,6 +30,7 @@ The component owns only a reference for keyboard focus recovery.
 - [x] Display base rent separately from availability and status.
 - [x] Preserve cents and local calendar dates through shared formatting rules.
 - [x] Offer draft editing without a publish control.
+- [x] Link to the create-listing page from a Create listing draft row.
 - [x] Offer pause/resume controls on existing non-draft records.
 - [x] Return focus to the active filter when a status change removes its row.
 - [ ] Apply production status transitions and account permissions.

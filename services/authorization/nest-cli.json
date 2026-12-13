@@ -1,0 +1,10 @@
+{
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "assets": [
+      "**/*.policy.yaml"
+    ],
+    "watchAssets": true
+  }
+}

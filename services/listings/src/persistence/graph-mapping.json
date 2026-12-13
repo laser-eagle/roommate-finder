@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "Property",
+    "table": "listings.property",
+    "id": "property_id",
+    "edge": {
+      "type": "BELONGS_TO",
+      "from": [
+        "Property",
+        "property_id"
+      ],
+      "to": [
+        "Organization",
+        "organization_id_ref"
+      ]
+    }
+  },
+  {
+    "kind": "Listing",
+    "database": "roommate_listings",
+    "collection": "listing",
+    "id": "_id",
+    "edge": {
+      "type": "ADVERTISES",
+      "from": [
+        "Listing",
+        "_id"
+      ],
+      "to": [
+        "Property",
+        "property_id_ref"
+      ]
+    }
+  }
+]

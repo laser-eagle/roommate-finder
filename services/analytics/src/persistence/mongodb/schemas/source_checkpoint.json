@@ -1,0 +1,33 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "SOURCE_CHECKPOINT",
+    "required": [
+      "_id",
+      "consumed_position",
+      "updated_at",
+      "schema_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "consumed_position": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "updated_at": {
+        "bsonType": "date"
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

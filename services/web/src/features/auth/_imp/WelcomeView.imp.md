@@ -5,7 +5,7 @@
 - Status: `complete`
 - Scope: welcome page for visitors, with entry points to sign up and log in
 - Route: `/`
-- Updated: 2026-10-28
+- Updated: 2026-12-12
 - Files: `WelcomeView.tsx`, `WelcomeView.css`
 - Requirements source: SRS UC-1.1 Create Account and UC-1.2 Log In (triggers), Feature 11 Multi-role Accounts; prototype checklist item 2.1
 
@@ -15,12 +15,13 @@ Introduce Roommate Finder to visitors and lead them to account creation or login
 
 - [x] Render at `/`, including a trailing slash.
 - [x] Show a heading and the product description from SRS Section 1.1 Context.
-- [x] Provide a Sign up action that links to `/signup`.
-- [x] Provide a Log in action that links to `/login`.
-- [x] Use the shared SiteHeader, which shows Log in and Sign up links on this page.
+- [x] When signed out, provide a Sign up action that links to `/signup` and a Log in action that links to `/login`.
+- [x] When signed in, replace both actions with Browse homes, which links to `/listings`.
+- [x] Hide the actions while the session is loading.
+- [x] Appear below the SiteHeader that App renders for every page.
 - [x] Use the shared tokens and button classes from `index.css`.
-- [x] Sign-up screen exists at `/signup`.
-- [x] Login screen exists at `/login`.
+- [x] Sign-up screen exists at `/signup` (`accounts/SignupView`).
+- [x] Login screen exists at `/login` (`accounts/LoginView`).
 
 ## Usage
 
@@ -28,9 +29,10 @@ Introduce Roommate Finder to visitors and lead them to account creation or login
 <WelcomeView />
 ```
 
-App selects the component when the pathname is `/`.
-The component supplies the SiteHeader, the main landmark, and the page title `Welcome | Roommate Finder`.
-useSavedHomes supplies the header's saved-home count.
+App's `/` route renders the component.
+The component supplies the main landmark and the page title `Welcome | Roommate Finder`.
+App renders the SiteHeader. `useSession` decides which actions appear.
+Actions use React Router `Link`, so they navigate without reloading the page.
 
 ## Design
 
@@ -41,16 +43,20 @@ Spacing reduces below 960px. The action buttons wrap on narrow screens.
 
 ## Acceptance criteria
 
-- [x] `/` shows the welcome heading, description, and both actions.
-- [x] Sign up and Log in navigate to `/signup` and `/login`.
-- [x] Both destinations show their screens instead of the unavailable-listing state.
-  - [x] `/signup` shows SignUpView.
-  - [x] `/login` shows LogInView.
+- [x] `/` shows the welcome heading and description.
+- [x] When signed out, Sign up and Log in navigate to `/signup` and `/login`.
+- [x] When signed in, Browse homes navigates to `/listings`.
+- [x] Both sign-in destinations show their screens instead of the unavailable-listing state.
+  - [x] `/signup` shows SignupView.
+  - [x] `/login` shows LoginView.
 
 ## Limitations and open questions
 
-No account state exists. The header always shows the signed-in destinations alongside the Log in and Sign up links.
 The heading text is not specified in the SRS.
+
+## Decisions
+
+- The mock LogInView and SignUpView were removed when this branch was merged with main. Main's sign-in pages in `features/accounts` connect to Gateway, so the welcome actions link to them.
 
 ## Completion checklist
 

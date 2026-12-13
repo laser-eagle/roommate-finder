@@ -4,14 +4,15 @@
 
 - Status: `in-progress`
 - Scope: home search and saved-home interface
-- Updated: 2026-10-28
+- Updated: 2026-12-12
 - Files: `HomesBrowse.tsx`, `housing.data.ts`, related rules in `DiscoveryView.css`
 
 ## Purpose and usage
 
 Present searchable home cards with comparable monthly totals and working detail links.
 The component receives `savedOnly`, `savedIds`, and `onSave(id)`.
-DiscoveryView owns the saved collection through useSavedHomes.
+App owns the saved collection through a single useSavedHomes call; DiscoveryView passes it through.
+Internal links are React Router `Link`s. Query parameters are read with `useSearchParams`.
 
 ## Requirements and behavior
 
@@ -19,11 +20,11 @@ DiscoveryView owns the saved collection through useSavedHomes.
 - [x] Filter by city or neighborhood, housing type, and maximum total monthly cost.
 - [x] Include fees and estimated utilities in budget filtering.
 - [x] Sort by availability or lowest total monthly cost.
-- [x] Initialize location from city or neighborhood query parameters, housing type from `type`, and maximum total from `max`.
-- [x] On `/listings`, show a Saved searches button that opens SavedSearchesDialog (SRS Features 23 and 41).
+- [x] Initialize location from the `neighborhood` query parameter, falling back to `city`; housing type from `type`; and maximum total from `max`.
+- [x] On `/listings`, show a Saved searches button that opens SavedSearchesDialog (SRS Features 23 and 41) and a Create Listing link to `createListingPath` (`/listing/create`).
 - [x] Show base rent, estimated total, availability, and location on each card.
 - [x] Open a distinct listing detail for every home.
-- [x] Save or unsave individual homes and update the header count.
+- [x] Save or unsave individual homes and update the header count (shown to signed-in users).
 - [x] Provide useful empty states for an empty shortlist or unmatched filters.
 - [x] On `/listings`, offer a List | Map toggle in the results heading (SRS Feature 31).
 - [x] In Map view, show the result cards beside a blank map area with a neutral placeholder and a Search this area button.
@@ -31,7 +32,7 @@ DiscoveryView owns the saved collection through useSavedHomes.
 - [x] On `/listings`, show Commute time unavailable on each card.
 - [x] Reset the commute fields with Clear filters.
 - [x] Keep Saved homes (`/saved`) without the map toggle and commute fields.
-- [x] On Saved homes, link to the Shared shortlist (`/shortlist`) beside Browse homes.
+- [x] On Saved homes, show Shared shortlist (`/shortlist`) and Browse homes links in place of the `/listings` heading actions.
 - [x] On `/listings` and `/saved`, show a Compare checkbox on each card (up to four) and a Compare (n) button once two or more are checked. The button opens CompareDialog (SRS Feature 15).
 - [ ] Show results on a real map, search within the visible map area, and calculate commute times through a maps service.
 - [ ] Load publishable inventory and saved items from authorized services.
@@ -40,7 +41,7 @@ DiscoveryView owns the saved collection through useSavedHomes.
 
 housing.data.ts supplies three Listing fixtures. The Ballard record reuses the provided photo crop.
 Other fixtures use neutral image placeholders. Their prices, dates, descriptions, and types differ.
-ListingDetailView consumes the same catalog, so card and detail content agree.
+ListingDetailView and ShortlistView consume the same catalog, so card and detail content agree.
 Filtering operates on computed monthly totals in cents. Sorting uses ISO availability dates or computed costs.
 An unknown total cannot pass a maximum-cost filter.
 The results view (`list` or `map`), commute values, and comparison selection are local state. The comparison keeps only checked homes that are still visible.
@@ -62,5 +63,5 @@ The map region is a `section` labeled Map. Its placeholder icon is decorative. M
 
 ## Limitations
 
-Only three fixture homes exist. The map is a blank placeholder and commute times are not calculated. Advanced amenities and saved searches remain later work.
-Session favorites are not account-level persistence.
+Only three fixture homes exist. The map is a blank placeholder and commute times are not calculated. Advanced amenities remain later work. Saved searches use local fixture state and reset on refresh.
+Saved homes are scoped to the signed-in account in session storage, not a server-side favorites service.

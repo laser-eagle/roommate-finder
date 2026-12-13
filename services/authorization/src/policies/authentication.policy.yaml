@@ -1,0 +1,36 @@
+apiVersion: roommate/v1
+resource: Credential
+version: default
+rules:
+  - actions: [ensurePassword, ensureOAuthIdentity, issuePasswordReset, resetPassword]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: >-
+          caller.service == "accounts" &&
+          (origin.service == "gateway" || origin.service == "accounts")
+---
+apiVersion: roommate/v1
+resource: RegistrationPrincipal
+version: default
+rules:
+  - actions: [activate]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: >-
+          caller.service == "accounts" &&
+          (origin.service == "gateway" || origin.service == "accounts")
+---
+apiVersion: roommate/v1
+resource: BrowserSession
+version: default
+rules:
+  - actions: [create, resolve, revoke]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway"

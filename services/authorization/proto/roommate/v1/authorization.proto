@@ -1,0 +1,15 @@
+syntax = "proto3";
+package roommate.v1;
+
+import "google/protobuf/struct.proto";
+
+// JSON body for POST /internal/authorization/decisions. Identity comes from the signed delegation.
+message CheckAccessRequest {
+  string resource = 1;
+  string action = 2;
+  google.protobuf.Struct target = 3;
+}
+
+message CheckAccessResponse {
+  bool allowed = 1;
+}

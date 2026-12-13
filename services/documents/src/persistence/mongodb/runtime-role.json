@@ -1,0 +1,42 @@
+{
+  "role": "roommate_documents_runtime",
+  "privileges": [
+    {
+      "resource": {
+        "db": "roommate_documents",
+        "collection": "file_asset"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_documents",
+        "collection": "file_version"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    },
+    {
+      "resource": {
+        "db": "roommate_documents",
+        "collection": "file_scan"
+      },
+      "actions": [
+        "find",
+        "insert",
+        "update",
+        "remove"
+      ]
+    }
+  ],
+  "roles": []
+}

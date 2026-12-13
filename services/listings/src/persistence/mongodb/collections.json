@@ -1,0 +1,75 @@
+{
+  "collections": [
+    {
+      "collection": "listing",
+      "validator": "schemas/listing.json",
+      "indexes": [
+        {
+          "key": {
+            "location.point": "2dsphere"
+          },
+          "name": "listing_01",
+          "unique": false
+        },
+        {
+          "key": {
+            "status": 1,
+            "listing_type": 1,
+            "available_on": 1
+          },
+          "name": "listing_02",
+          "unique": false
+        },
+        {
+          "key": {
+            "property_id_ref": 1
+          },
+          "name": "listing_03",
+          "unique": false
+        },
+        {
+          "key": {
+            "unit_id_ref": 1
+          },
+          "name": "listing_04",
+          "unique": false
+        },
+        {
+          "key": {
+            "room_id_ref": 1
+          },
+          "name": "listing_05",
+          "unique": false
+        },
+        {
+          "key": {
+            "created_by_account_id_ref": 1
+          },
+          "name": "listing_06",
+          "unique": false
+        },
+        {
+          "key": {
+            "household_id_ref": 1
+          },
+          "name": "listing_07",
+          "unique": false
+        }
+      ]
+    },
+    {
+      "collection": "listing_revision",
+      "validator": "schemas/listing_revision.json",
+      "indexes": [
+        {
+          "key": {
+            "listing_id_ref": 1,
+            "listing_version": 1
+          },
+          "name": "listing_revision_01",
+          "unique": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "METRIC_BUCKET",
+        "required": [
+          "_id",
+          "aggregation_run_id_ref",
+          "metric_name",
+          "metric_version",
+          "dimensions_key",
+          "window_start",
+          "window_end",
+          "value",
+          "sample_count",
+          "revision",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "aggregation_run_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "metric_name": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "metric_version": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "dimensions_key": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "window_start": {
+            "bsonType": "date"
+          },
+          "window_end": {
+            "bsonType": "date"
+          },
+          "value": {
+            "bsonType": [
+              "int",
+              "long",
+              "double",
+              "decimal"
+            ]
+          },
+          "sample_count": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 0
+          },
+          "revision": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 0
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$lt": [
+              "$window_start",
+              "$window_end"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

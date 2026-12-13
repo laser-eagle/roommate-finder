@@ -1,0 +1,27 @@
+apiVersion: roommate/v1
+resource: DocumentBytes
+version: default
+rules:
+  - actions: [operatorList, operatorDownload]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "storage" && origin.service == "storage"
+  - actions: [upload]
+    roles: [user]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway" && origin.service == "gateway"
+  - actions: [download]
+    roles: [user]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: >-
+          origin.service == "gateway" &&
+          (caller.service == "applications" || caller.service == "messaging" ||
+           caller.service == "trust" || caller.service == "rentals" ||
+           caller.service == "households" || caller.service == "community" ||
+           caller.service == "listings")

@@ -4,7 +4,7 @@
 
 - Status: `in-progress`
 - Scope: community feed and group interactions
-- Updated: 2026-09-27
+- Updated: 2026-12-12
 - File: `CommunityFeed.tsx`
 
 ## Purpose and requirements
@@ -28,6 +28,7 @@ Whitespace-only submissions show an error in the active dialog.
 Comment submission updates the selected post and clears the composer.
 Likes and memberships use reversible local toggles. These actions produce no network traffic.
 The shared dialog supplies keyboard navigation and modal focus behavior.
+The listing and roommate links are React Router `Link`s, so they navigate without a document reload.
 
 ## Testing and acceptance
 

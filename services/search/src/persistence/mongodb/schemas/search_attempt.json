@@ -1,0 +1,102 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "SEARCH_ATTEMPT",
+        "required": [
+          "_id",
+          "run_id_ref",
+          "attempt_number",
+          "status",
+          "started_at",
+          "schema_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "run_id_ref": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "attempt_number": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1,
+            "maximum": 4
+          },
+          "status": {
+            "bsonType": "string",
+            "minLength": 1
+          },
+          "error_code": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "started_at": {
+            "bsonType": "date"
+          },
+          "finished_at": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "schema_version": {
+            "bsonType": [
+              "int",
+              "long"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$eq": [
+                  {
+                    "$ifNull": [
+                      "$started_at",
+                      null
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "$eq": [
+                  {
+                    "$ifNull": [
+                      "$finished_at",
+                      null
+                    ]
+                  },
+                  null
+                ]
+              },
+              {
+                "$lte": [
+                  "$started_at",
+                  "$finished_at"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

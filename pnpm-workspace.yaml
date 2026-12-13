@@ -1,0 +1,23 @@
+packages:
+  - packages/*
+  - services/*
+  - services/*/contracts
+  - services/storage/agent
+  - services/storage/lib
+
+strictPeerDependencies: true
+allowBuilds:
+  '@bufbuild/buf': false
+  mongodb-memory-server: false
+minimumReleaseAgeExclude:
+  - '@electric-sql/pglite-age@0.0.18'
+  - '@electric-sql/pglite-pg_hashids@0.0.18'
+  - '@electric-sql/pglite-pg_ivm@0.0.18'
+  - '@electric-sql/pglite-pg_textsearch@0.0.19'
+  - '@electric-sql/pglite-pg_uuidv7@0.0.18'
+  - '@electric-sql/pglite-pgtap@0.0.18'
+  - '@electric-sql/pglite-pgvector@0.0.18'
+  - '@electric-sql/pglite-socket@0.2.20'
+  - '@electric-sql/pglite@0.5.17'
+  - mongodb@7.9.1
+

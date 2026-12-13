@@ -1,0 +1,12 @@
+import CompatibilityAnswer from './compatibility_answer.entity.js';
+import CompatibilityOption from './compatibility_option.entity.js';
+import CompatibilityQuestion from './compatibility_question.entity.js';
+import CompatibilityQuestionnaire from './compatibility_questionnaire.entity.js';
+import ProfileEmployment from './profile_employment.entity.js';
+import ProfileEducation from './profile_education.entity.js';
+import CompatibilityProfile from './compatibility_profile.entity.js';
+import HousingPreference from './housing_preference.entity.js';
+import PersonalProfile from './personal_profile.entity.js';
+import ProfileReference from './profile_reference.entity.js';
+import SavedProfile from './saved_profile.entity.js';
+export default [CompatibilityAnswer, CompatibilityOption, CompatibilityQuestion, CompatibilityQuestionnaire, ProfileEmployment, ProfileEducation, CompatibilityProfile, HousingPreference, PersonalProfile, ProfileReference, SavedProfile];

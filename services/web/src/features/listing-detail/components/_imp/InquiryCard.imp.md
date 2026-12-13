@@ -3,7 +3,7 @@
 ## Metadata
 
 - Status: `in-progress`
-- Updated: 2026-10-29
+- Updated: 2026-12-12
 - File: `InquiryCard.tsx`
 
 ## Purpose
@@ -27,10 +27,10 @@ This unit includes the rent, monthly estimate, tour button, message button, Appl
 - [x] Format the fixture date as a local calendar date.
 - [x] Replace an unconfirmed availability date with an explicit status.
 - [x] Disable both contact actions for paused listings or denied contact permission.
-- [x] Link Apply to `/listings/{id}/apply`; disable it under the same conditions as the contact actions.
+- [x] Link Apply to `/listings/{id}/apply` with a router `Link`; disable it under the same conditions as the contact actions. The apply route requires a session, so signed-out renters see the sign-in page there.
 - [x] Show the reason next to disabled controls.
 - [x] Replace the verification claim when authorization is expired.
-- [x] Show Managed by with a link to `/business/{id}` when the listing has a `businessId` that matches a business.
+- [x] Show Managed by with a router `Link` to the public `/business/{id}` profile when the listing has a `businessId` that matches a business.
 - [x] Show Report listing at the bottom of the card. After a report, show `Reported · {number}` and ignore further clicks until refresh (SRS Feature 33, UC-3.5; prototype checklist item 2.23).
 - [ ] Future change: decide whether a managed sublet's message button says Message the property manager instead of Message the household. The Capitol Hill sublet currently says household.
 - [ ] Derive permissions and verification freshness from production services.
@@ -41,6 +41,7 @@ This unit includes the rent, monthly estimate, tour button, message button, Appl
 The panel aligns with the photo on desktop and follows it on mobile.
 The tour button uses the primary color. The message button uses an outline.
 The component emits actions only. It does not submit forms or infer permissions.
+Apply and Managed by navigate in-app through React Router without a document reload.
 The fixture marks its authorization record as current or expired.
 Report listing is a small underlined text button. After a report it uses `aria-disabled` instead of `disabled`, so focus can return to it when the dialog closes.
 

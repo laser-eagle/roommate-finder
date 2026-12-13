@@ -1,0 +1,10 @@
+{
+  "service": "messaging",
+  "stores": {
+    "mongodb": {
+      "database": "roommate_messaging",
+      "collections": "mongodb/collections.json"
+    }
+  },
+  "format": "source"
+}

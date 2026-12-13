@@ -1,0 +1,80 @@
+{
+  "guest": "DESKTOP-HIUF972",
+  "browser": "Firefox 155.0",
+  "recordedAt": "2026-12-06T11:20:20.839Z",
+  "origin": "https://roommatefinder.local",
+  "clips": [
+    {
+      "file": "01-registration.webm",
+      "title": "Create an account",
+      "description": "A renter signs up and receives the email verification prompt.",
+      "width": 1280,
+      "height": 800,
+      "seconds": 18.48,
+      "bytes": 677739,
+      "guest": "DESKTOP-HIUF972",
+      "browser": "Firefox 155.0",
+      "recordedAt": "2026-12-06T10:48:26.697Z"
+    },
+    {
+      "file": "02-email-activation.webm",
+      "title": "Activate the account",
+      "description": "An email delivered to Mailpit opens the verification page. The website confirms activation.",
+      "width": 1280,
+      "height": 800,
+      "seconds": 10.48,
+      "bytes": 404511,
+      "guest": "DESKTOP-HIUF972",
+      "browser": "Firefox 155.0",
+      "recordedAt": "2026-12-06T10:48:26.697Z"
+    },
+    {
+      "file": "03-password-session.webm",
+      "title": "Sign in and sign out",
+      "description": "A verified account opens personal details, survives a reload, and signs out. The private page then requires sign-in.",
+      "width": 1280,
+      "height": 800,
+      "seconds": 20.48,
+      "bytes": 915579,
+      "guest": "DESKTOP-HIUF972",
+      "browser": "Firefox 155.0",
+      "recordedAt": "2026-12-06T10:48:26.697Z"
+    },
+    {
+      "file": "04-home-search.webm",
+      "title": "Find a home within budget",
+      "description": "Filter the sample Seattle listings, adjust the monthly budget, and check the rent, utilities, and deposit on the listing.",
+      "width": 1280,
+      "height": 800,
+      "seconds": 14.2,
+      "bytes": 1202917,
+      "guest": "DESKTOP-HIUF972",
+      "browser": "Firefox 155.0",
+      "recordedAt": "2026-12-06T11:20:20.839Z"
+    },
+    {
+      "file": "05-saved-homes.webm",
+      "title": "Save and revisit a shortlist",
+      "description": "Save two sample homes, reload the shortlist in the same tab, and remove one home.",
+      "width": 1280,
+      "height": 800,
+      "seconds": 18.36,
+      "bytes": 1221623,
+      "guest": "DESKTOP-HIUF972",
+      "browser": "Firefox 155.0",
+      "recordedAt": "2026-12-06T11:20:20.839Z"
+    },
+    {
+      "file": "06-sign-in-email.webm",
+      "title": "Change the sign-in email",
+      "description": "Add an address, verify the delivered email, make the address primary, and sign in with it.",
+      "width": 1280,
+      "height": 800,
+      "seconds": 22.76,
+      "bytes": 1235297,
+      "guest": "DESKTOP-HIUF972",
+      "browser": "Firefox 155.0",
+      "recordedAt": "2026-12-06T11:20:20.839Z"
+    }
+  ]
+}

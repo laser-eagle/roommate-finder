@@ -4,8 +4,8 @@
 
 - Status: `in-progress`
 - Scope: renter's rental application form for one listing
-- Route: `/listings/{id}/apply`
-- Updated: 2026-10-28
+- Route: `/listings/:listingId/apply`
+- Updated: 2026-12-12
 - Files: `ApplicationFormView.tsx`, `Applications.css`
 - Requirements source: SRS Feature 17 Reusable Rental Applications, UC-2.3 Submit Rental Application; prototype checklist item 2.13
 
@@ -13,7 +13,7 @@
 
 Let a renter send an application to the listing they selected Apply on.
 
-- [x] Render at `/listings/{id}/apply`, including a trailing slash.
+- [x] Render at `/listings/{id}/apply`, including a trailing slash, for signed-in users (App's RequireSession shows sign-in otherwise).
 - [x] Show the listing's title, location, and type.
 - [x] Group fields by section: Personal information (Full name), Income (Monthly income), Rental history (Current address), References (Reference name), and Documents (one file upload).
 - [x] Offer Apply jointly with my roommate group (Avery Chen).
@@ -29,7 +29,8 @@ Let a renter send an application to the listing they selected Apply on.
 <ApplicationFormView />
 ```
 
-App selects the component for `/listings/{id}/apply`. It reads the listing ID from the second path segment.
+App renders the component for `/listings/:listingId/apply` inside RequireSession, keyed by pathname, and renders the shared SiteHeader above it. It reads `listingId` with `useParams`.
+The confirmation and unavailable-listing actions are React Router Links.
 InquiryCard links to this route with its Apply button. Apply is disabled when contact is blocked (paused listing or contact not allowed).
 
 ## Design and state

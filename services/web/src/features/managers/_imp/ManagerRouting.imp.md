@@ -3,12 +3,14 @@
 ## Metadata
 
 - Status: `complete`
-- Updated: 2026-10-29
+- Updated: 2026-12-12
 - File: `useManagerRoute.ts`
 
 ## Purpose and routes
 
-`useManagerRoute()` provides the current page, selected listing ID, programmatic navigation, and native-link click handling.
+`useManagerRoute()` returns `{ page, listingId, goTo }`.
+`page` and `listingId` derive from React Router's `useLocation`; `goTo(page, id?)` navigates with `useNavigate`.
+`managerPaths` maps each page key to its path and is also used for workspace Links.
 
 | Path | Page |
 | --- | --- |
@@ -31,16 +33,16 @@ Unknown manager subpaths show a manager-specific missing-page state.
 
 ## Requirements and design
 
-- [x] Give summary destinations real anchor URLs.
-- [x] Navigate within the mounted workspace with pushState so local records and inventory filters remain intact.
-- [x] Read the route on Back/Forward through popstate.
-- [x] Preserve modified-click behavior for opening an anchor in another tab.
+- [x] Give summary destinations real URLs rendered as React Router Links.
+- [x] Navigate within the mounted workspace through the router so local records and inventory filters remain intact.
+- [x] Follow Back/Forward through the router location.
+- [x] Preserve modified-click behavior for opening a link in another tab.
 - [x] Accept trailing slashes when resolving pages.
-- [x] Focus the destination heading after an internal navigation.
-- [x] Avoid duplicate history entries when navigating to the current exact URL.
+- [x] Focus the destination heading after an internal navigation (App's `useRouteFocus`, not this hook).
+- [x] Avoid duplicate history entries when `goTo` targets the current exact URL.
 
-App selects ManagersView for the full manager path prefix.
-ManagersView selects the workspace for subpaths and retains the original overview at its root.
+App's ManagerPage renders ManagersView for `/managers/*` inside RequireSession and passes `workspace` for subpaths or the `view=workspace` query.
+Inside the hook, `/managers` (the alias case) resolves to `listings`.
 Route state lives in ManagerWorkspace. Record state remains in ManagersView.
 Inventory filter state is preserved in ManagerWorkspace and is not stored in browser history or storage.
 Refresh resets records and filters while retaining the URL-selected page and activity listing.
@@ -54,5 +56,5 @@ Refresh resets records and filters while retaining the URL-selected page and act
 
 ## Limitations
 
-These routes do not enforce production authentication or property permissions.
+These routes require a signed-in session but do not enforce manager roles or property permissions.
 Hosting must provide SPA fallback for direct URLs. Network loading/error handling and persistent filter URLs remain future work.

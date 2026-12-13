@@ -1,0 +1,84 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "MATCH_RESULT",
+    "required": [
+      "_id",
+      "run_id_ref",
+      "target_type",
+      "target_id_ref",
+      "source_versions",
+      "change_kind",
+      "change_key",
+      "evaluation_version",
+      "required_criteria_met",
+      "explanation",
+      "evaluated_at",
+      "schema_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "run_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "target_type": {
+        "bsonType": "string",
+        "minLength": 1,
+        "enum": [
+          "listing",
+          "personal_profile"
+        ]
+      },
+      "target_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "source_versions": {
+        "bsonType": "object"
+      },
+      "change_kind": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "change_key": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "evaluation_version": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "required_criteria_met": {
+        "bsonType": "bool"
+      },
+      "score": {
+        "bsonType": [
+          "int",
+          "long",
+          "double",
+          "decimal",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "explanation": {
+        "bsonType": "object"
+      },
+      "evaluated_at": {
+        "bsonType": "date"
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

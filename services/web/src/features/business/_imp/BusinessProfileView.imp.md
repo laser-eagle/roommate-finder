@@ -5,7 +5,7 @@
 - Status: `in-progress`
 - Scope: public business profile that renters see
 - Route: `/business/{id}` (sample: `/business/pine-street-homes`)
-- Updated: 2026-10-28
+- Updated: 2026-12-12
 - Files: `BusinessProfileView.tsx`, `BusinessProfileView.css`, `business.data.ts`
 - Requirements source: SRS Feature 3 Professional Business Profiles, UC-1.5 Manage Business Profile; prototype checklist item 2.5
 
@@ -13,13 +13,13 @@
 
 Show renters who manages a property: the management company, its contact details, its properties, and its staff.
 
-- [x] Render at `/business/{id}`, including a trailing slash.
+- [x] Render at the public `/business/:businessId` route, including a trailing slash, without requiring a session.
 - [x] Show the management company name with an initials badge.
 - [x] Show one Verified business badge when the business is verified.
 - [x] Show contact details: phone, email, and office address.
 - [x] Show the property portfolio as property names with neighborhoods.
 - [x] Show linked staff members by name.
-- [x] Show a Business unavailable state for an unknown or missing ID, with a link back to Homes.
+- [x] Show a Business unavailable state for an unknown ID, with a link back to Homes.
 - [x] Link to the profile from listing pages that a business manages (InquiryCard: Managed by).
 - [x] Link to the profile from the manager workspace sidebar (Business profile).
 - [x] Use the shared tokens and button classes from `index.css`.
@@ -33,7 +33,8 @@ Show renters who manages a property: the management company, its contact details
 <BusinessProfileView />
 ```
 
-App selects the component for the `/business` prefix. The component reads the ID from the second path segment and looks it up with `findBusiness`.
+App declares the `/business/:businessId` route and keys the element by pathname. The component reads `businessId` with `useParams` and looks it up with `findBusiness`.
+App renders SiteHeader; this component renders only the main landmark. Back to Homes is a router `Link`.
 The page title is `{business name} | Roommate Finder`, or `Business unavailable | Roommate Finder`.
 
 ## Design and data
@@ -47,7 +48,8 @@ The page uses a heading row and three surface panels (Contact, Properties, Staff
 ## Acceptance criteria
 
 - [x] `/business/pine-street-homes` shows the name, Verified business, contact details, four properties, and three staff names.
-- [x] `/business/unknown` and `/business` show the Business unavailable state.
+- [x] `/business/unknown` shows the Business unavailable state.
+- [x] `/business` with no ID shows the Business unavailable state; the route's `:businessId` segment is optional.
 - [x] The Capitol Hill sublet listing shows Managed by Pine Street Homes, which opens the profile.
 - [x] The manager workspace sidebar's Business profile link opens the profile.
 

@@ -1,0 +1,68 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "NOTIFICATION",
+    "required": [
+      "_id",
+      "event_id",
+      "recipient_key",
+      "notification_kind",
+      "title",
+      "body",
+      "resource_reference",
+      "created_at",
+      "schema_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "event_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "recipient_key": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "recipient_account_id_ref": {
+        "bsonType": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "notification_kind": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "title": {
+        "bsonType": "string"
+      },
+      "body": {
+        "bsonType": "string"
+      },
+      "resource_reference": {
+        "bsonType": "object"
+      },
+      "created_at": {
+        "bsonType": "date"
+      },
+      "read_at": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

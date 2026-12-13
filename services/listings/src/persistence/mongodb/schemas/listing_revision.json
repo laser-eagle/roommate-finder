@@ -1,0 +1,62 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "LISTING_REVISION",
+    "required": [
+      "_id",
+      "listing_id_ref",
+      "listing_version",
+      "changed_fields",
+      "snapshot",
+      "changed_at",
+      "schema_version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "listing_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "listing_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "changed_fields": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": [
+            "object",
+            "array",
+            "string",
+            "bool",
+            "int",
+            "long",
+            "double",
+            "decimal",
+            "null"
+          ]
+        }
+      },
+      "snapshot": {
+        "bsonType": "object"
+      },
+      "changed_at": {
+        "bsonType": "date"
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

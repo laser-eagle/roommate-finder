@@ -1,0 +1,77 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "SEARCH_DESTINATION",
+    "required": [
+      "_id",
+      "search_id_ref",
+      "label",
+      "latitude",
+      "longitude",
+      "travel_mode",
+      "schema_version",
+      "version"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "search_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "label": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "latitude": {
+        "bsonType": [
+          "int",
+          "long",
+          "double",
+          "decimal"
+        ],
+        "minimum": -90,
+        "maximum": 90
+      },
+      "longitude": {
+        "bsonType": [
+          "int",
+          "long",
+          "double",
+          "decimal"
+        ],
+        "minimum": -180,
+        "maximum": 180
+      },
+      "travel_mode": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "maximum_seconds": {
+        "bsonType": [
+          "int",
+          "long",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      }
+    }
+  }
+}

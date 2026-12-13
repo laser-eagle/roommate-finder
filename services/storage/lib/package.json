@@ -1,0 +1,11 @@
+{
+  "name": "@roommate/storage",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": "./dist/index.js",
+  "files": ["dist"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": { "@aws-sdk/client-s3": "^3.990.0" },
+  "devDependencies": { "typescript": "^6.0.2", "@types/node": "^24.0.0" }
+}

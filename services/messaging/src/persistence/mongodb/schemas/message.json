@@ -1,0 +1,85 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "MESSAGE",
+    "required": [
+      "_id",
+      "conversation_id_ref",
+      "sender_member_id_ref",
+      "client_message_key",
+      "body",
+      "status",
+      "sent_at",
+      "schema_version",
+      "attachments"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "conversation_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "sender_member_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "client_message_key": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "body": {
+        "bsonType": "string"
+      },
+      "status": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "sent_at": {
+        "bsonType": "date"
+      },
+      "edited_at": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "attachments": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "title": "MESSAGE_ATTACHMENT",
+          "required": [
+            "attachment_id",
+            "file_version_id_ref",
+            "display_name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "attachment_id": {
+              "bsonType": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "file_version_id_ref": {
+              "bsonType": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "display_name": {
+              "bsonType": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -33,6 +33,7 @@ h1 { font-size: 62px; line-height: 68px; letter-spacing: -1.8px; }
 h2 { font-size: 32px; line-height: 38px; letter-spacing: -.5px; }
 svg { flex-shrink: 0; }
 .container { width: min(1248px, calc(100% - 96px)); margin-inline: auto; }
+.session-placeholder { padding-block: 32px; }
 .eyebrow { font-size: 12px; line-height: 16px; letter-spacing: .07em; text-transform: uppercase; }
 .muted { color: var(--muted); }
 .small { font-size: 14px; line-height: 20px; }

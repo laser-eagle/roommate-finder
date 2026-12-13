@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52" role="img" aria-label="Roommate Finder">
+  <rect width="52" height="52" rx="14" fill="#146b60"/>
+  <path d="M12 23 26 11l14 12v17H12Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m12 23 14 10 14-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

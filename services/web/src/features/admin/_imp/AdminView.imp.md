@@ -5,7 +5,7 @@
 - Status: `in-progress`
 - Scope: admin tools for reviewing reported content, appeals of moderation decisions, and platform analytics
 - Routes: `/admin/reports`, `/admin/appeals`, `/admin/analytics`; `/admin` shows Reports
-- Updated: 2026-10-29
+- Updated: 2026-12-12
 - Files: `AdminView.tsx`, `AdminReports.tsx`, `AdminAppeals.tsx`, `AdminAnalytics.tsx`, `moderation.data.ts`, `analytics.data.ts`, `AdminView.css`
 - Requirements source: SRS Feature 27 Analytics and Administrative Tools; SRS Feature 33 Reporting and Moderation, UC-3.5 Report Content; SRS 8.1 conceptual data (Moderation Report, Moderation Action, Moderation Appeal, Analytics Event); prototype checklist items 2.23 and 2.24
 
@@ -14,7 +14,7 @@
 Give admins a review queue for reported content, a place to decide appeals, and platform analytics.
 
 - [x] Render the admin area with a sidebar (Reports, Appeals, Analytics) and the count of open items on the Reports and Appeals links.
-- [x] Reach it from the Account sidebar (Open admin tools) or by URL; unknown `/admin` paths show an admin-specific missing-page state.
+- [x] Reach it from the Account sidebar (Admin tools) or by URL; unknown `/admin` paths show an admin-specific missing-page state.
 - [x] Reports: list each report with number, date, content, content type, owner, reason, number of reports, and status.
 - [x] Reports: show Hidden pending review for content with several reports (UC-3.5 extension 5a).
 - [x] Reports: open a report in a dialog with reason, reporter, number of reports, and date.
@@ -28,6 +28,7 @@ Give admins a review queue for reported content, a place to decide appeals, and 
 - [ ] Reports: Warn the content owner.
 - [ ] Reports: Add admin notes to a report's history.
 - [ ] Receive new reports from ReportDialog and appeals from the Account Moderation section, and notify the people involved.
+- [x] Require a signed-in session (App's RequireSession).
 - [ ] Restrict the admin area to admin accounts.
 - [x] Analytics: show a fixed range (Last 30 days · Sep 30 – Oct 29, 2026) and five summary tiles: listing views, median first reply, successful matches, search failure rate, and notification delivery rate.
 - [x] Analytics: listing performance table (views, saves, inquiries, applications) for the top five listings by views.
@@ -44,7 +45,9 @@ Give admins a review queue for reported content, a place to decide appeals, and 
 <AdminView />
 ```
 
-App selects the component for the `/admin` prefix. Sidebar links use pushState and Back/Forward is supported. Page titles are `{Tool} | Admin tools`.
+App renders the component for `/admin/*` inside RequireSession and renders the shared SiteHeader above it.
+AdminView reads the page from `useLocation().pathname` (`readPage(pathname)`). Sidebar links and Go to reports are React Router Links, and Back/Forward follows the router location.
+After a link navigation, App's `useRouteFocus` focuses the tool heading (`#ops-content h1`). Page titles are `{Tool} | Admin tools`.
 AdminView owns the report and appeal records and the notice. AdminReports receives `reports` and `onDismiss(id)`. AdminAppeals receives `appeals` and `onDecide(id, status)`. AdminAnalytics takes no props and reads `analytics.data.ts`.
 
 ## Design and data
@@ -77,7 +80,7 @@ Records persist while switching between Reports and Appeals and reset on refresh
 
 ## Acceptance criteria
 
-- [x] Open admin tools on the Account page opens `/admin/reports`, showing Reports 3 and Appeals 2.
+- [x] Admin tools on the Account page opens `/admin/reports`, showing Reports 3 and Appeals 2.
 - [x] Dismissing RPT-2039 shows Resolved: dismissed and The content is visible again; the Reports count becomes 2.
 - [x] Reversing Jordan Ellis's appeal shows The content was restored; upholding Quick Cash Rentals' appeal shows The decision stands; the Appeals count becomes 0.
 - [x] Changes remain after switching tools; Back returns to the previous tool.

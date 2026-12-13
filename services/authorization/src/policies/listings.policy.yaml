@@ -1,0 +1,21 @@
+apiVersion: roommate/v1
+resource: ServiceInfo
+version: default
+rules:
+  - actions: [read]
+    roles: [service]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway"
+---
+apiVersion: roommate/v1
+resource: SavedListing
+version: default
+rules:
+  - actions: [read]
+    roles: [user]
+    effect: EFFECT_ALLOW
+    condition:
+      match:
+        expr: caller.service == "gateway" && actor.uuid == target.account_uuid

@@ -1,0 +1,18 @@
+{
+  "service": "graph",
+  "format": "source",
+  "stores": {
+    "postgresql": {
+      "namespace": "graph",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts",
+      "afterInitialize": "postgresql/install-capture.ts"
+    },
+    "neo4j": {
+      "prefix": "graph",
+      "definition": "neo4j/schema.ts",
+      "contract": "neo4j/contract.json"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format": "source",
+  "service": "staff",
+  "stores": {
+    "postgresql": {
+      "namespace": "staff",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts",
+      "bootstrap": "postgresql/bootstrap.ts"
+    }
+  }
+}

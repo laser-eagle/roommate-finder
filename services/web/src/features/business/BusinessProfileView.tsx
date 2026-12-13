@@ -1,13 +1,11 @@
+import { Link, useParams } from 'react-router'
 import { useEffect } from 'react'
-import { SiteHeader } from '../../components/SiteHeader/SiteHeader'
 import { Icon } from '../../components/Icon'
-import { useSavedHomes } from '../discovery/useSavedHomes'
 import { findBusiness } from './business.data'
 import './BusinessProfileView.css'
 
 export function BusinessProfileView() {
-  const { savedIds } = useSavedHomes()
-  const id = window.location.pathname.replace(/\/+$/, '').split('/')[2]
+  const { businessId: id = '' } = useParams()
   const business = findBusiness(id)
   useEffect(() => {
     const previous = document.title
@@ -15,11 +13,11 @@ export function BusinessProfileView() {
     return () => { document.title = previous }
   }, [business])
 
-  return <><SiteHeader savedCount={savedIds.length} /><main id="main-content" tabIndex={-1} className="container business-main">
+  return <main id="main-content" tabIndex={-1} className="container business-main">
     {!business ? <section className="business-empty">
       <span className="eyebrow muted">Business unavailable</span>
       <h1>This business could not be found.</h1>
-      <a className="button button-primary" href="/listings">Back to Homes</a>
+      <Link className="button button-primary" to="/listings">Back to Homes</Link>
     </section> : <>
       <header className="business-heading">
         <span className="business-logo" aria-hidden="true">{business.initials}</span>
@@ -50,5 +48,5 @@ export function BusinessProfileView() {
         </section>
       </div>
     </>}
-  </main></>
+  </main>
 }

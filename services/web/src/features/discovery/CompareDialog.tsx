@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useState } from 'react'
 import { PreviewDialog } from '../../components/PreviewDialog/PreviewDialog'
 import { Icon } from '../../components/Icon'
@@ -35,7 +36,7 @@ export function CompareDialog({ homes, savedIds, onSave, onRemove, onClose }: {
         <table className="compare-table">
           <caption className="sr-only">Selected homes compared by cost, features, availability, commute, and preference fit</caption>
           <thead><tr><td />{columns.map((home) => <th scope="col" key={home.id}>
-            <a href={`/listings/${home.id}`}>{home.title}</a>
+            <Link to={`/listings/${home.id}`}>{home.title}</Link>
             <span className="small muted">{home.location.neighborhood}, {home.location.city} · {home.type}</span>
             <span className="compare-actions">
               <button type="button" className="compare-action" aria-pressed={savedIds.includes(home.id)} onClick={() => onSave(home.id)}>

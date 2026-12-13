@@ -1,14 +1,12 @@
+import { Link, useParams } from 'react-router'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { SiteHeader } from '../../components/SiteHeader/SiteHeader'
-import { useSavedHomes } from '../discovery/useSavedHomes'
 import { homes } from '../discovery/housing.data'
 import './Applications.css'
 
 export function ApplicationFormView() {
-  const { savedIds } = useSavedHomes()
   const [submitted, setSubmitted] = useState(false)
-  const id = window.location.pathname.replace(/\/+$/, '').split('/')[2]
+  const { listingId: id = '' } = useParams()
   const home = homes.find((entry) => entry.id === id)
   useEffect(() => {
     const previous = document.title
@@ -21,19 +19,19 @@ export function ApplicationFormView() {
     setSubmitted(true)
   }
 
-  return <><SiteHeader savedCount={savedIds.length} /><main id="main-content" tabIndex={-1} className="container applications-main">
+  return <main id="main-content" tabIndex={-1} className="container applications-main">
     {!home ? <section className="applications-empty">
       <span className="eyebrow muted">Listing unavailable</span>
       <h1>This home could not be found.</h1>
-      <a className="button button-primary" href="/listings">Back to Homes</a>
+      <Link className="button button-primary" to="/listings">Back to Homes</Link>
     </section> : submitted ? <section className="applications-panel application-confirmation" role="status" aria-labelledby="application-sent-heading">
       <span className="eyebrow muted">Rental application</span>
       <h1 id="application-sent-heading">Application submitted</h1>
       <p className="application-context small">{home.title}<br /><span className="muted">{home.location.neighborhood}, {home.location.city} · {home.type}</span></p>
       <p>Your application was sent. Its status is Submitted.</p>
       <div className="applications-actions">
-        <a className="button button-primary" href="/applications">View my applications</a>
-        <a className="button" href={`/listings/${home.id}`}>Back to the home</a>
+        <Link className="button button-primary" to="/applications">View my applications</Link>
+        <Link className="button" to={`/listings/${home.id}`}>Back to the home</Link>
       </div>
     </section> : <section className="application-form-panel" aria-labelledby="application-heading">
       <span className="eyebrow muted">Rental application</span>
@@ -49,5 +47,5 @@ export function ApplicationFormView() {
         <button className="button button-primary" type="submit">Submit application</button>
       </form>
     </section>}
-  </main></>
+  </main>
 }

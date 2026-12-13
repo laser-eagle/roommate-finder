@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer access Â· Testing/Staging Â· Roommate Finder</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+  <script src="/security.js" defer></script>
+  <script src="/traces.js" defer></script>
+  <script src="/session.js" defer></script>
+</head>
+<body data-environment="Testing/Staging">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="brandbar"><a href="/" class="brand">Roommate Finder<span class="brand-divider">Testing/Staging</span></a></header>
+  <main id="access-status" class="access-status">
+    <h1>Testing/Staging</h1>
+    <p id="access-message" role="status">Checking VPN access…</p>
+    <button id="access-retry" class="button" type="button" hidden>Try again</button>
+    <noscript>Enable JavaScript to open the administration panel.</noscript>
+  </main>
+  <div id="workspace" class="layout" hidden>
+    <main id="main">
+      <nav class="admin-nav" aria-label="Administration">
+        <a id="developer-link" href="/admin/vpn">Developer access</a>
+        <a id="security-link" href="/admin/security">Security activity</a>
+        <a id="traces-link" href="/admin/traces">Request traces</a>
+        <a href="/admin/storage">Storage</a>
+      </nav>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="traces-page" hidden aria-labelledby="traces-heading">
+        <div class="page-heading"><h1 id="traces-heading">Request traces</h1>
+          <button id="trace-refresh" class="button" type="button">Refresh</button></div>
+        <form id="trace-search" class="trace-search">
+          <label for="trace-id">Find a request by trace ID</label>
+          <div><input id="trace-id" name="trace" placeholder="Paste X-Trace-Id" required pattern="[0-9a-fA-F]{32}" maxlength="32" title="32 hexadecimal characters" autocomplete="off" spellcheck="false">
+          <button class="button primary" type="submit">Find trace</button></div>
+        </form>
+        <p id="trace-status" class="trace-status muted" role="status"></p>
+        <section id="trace-recent" class="panel" aria-labelledby="recent-heading">
+          <div class="section-heading"><h2 id="recent-heading">Recent requests</h2></div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Recent request traces"><table>
+            <thead><tr><th>Request</th><th>Local time</th><th>HTTP result</th><th>Duration</th><th>Services</th></tr></thead>
+            <tbody id="trace-rows"></tbody></table></div>
+        </section>
+        <section id="trace-detail" class="panel" aria-labelledby="timeline-heading" hidden>
+          <div class="section-heading"><div><h2 id="timeline-heading">Request timeline</h2><code id="timeline-id"></code></div>
+            <a class="button" href="/admin/traces">Recent requests</a></div>
+          <ol id="trace-events" class="trace-events"></ol>
+        </section>
+      </section>
+      <div id="security-page" hidden>
+        <div class="page-heading">
+          <div><h1>Security activity</h1><p class="muted">Review Fail2ban events and web requests on the staging server.</p></div>
+          <button id="security-refresh" class="button" type="button">Refresh</button>
+        </div>
+        <nav class="admin-nav security-nav" aria-label="Security activity views">
+          <a id="security-events-link" href="#fail2ban-events">Fail2ban events</a>
+          <a id="security-web-link" href="#web-requests">Web requests</a>
+        </nav>
+        <div id="security-event-view">
+        <section class="metrics security-metrics" aria-label="Loaded log activity">
+          <article><span>New bans</span><strong id="security-ban-count">â€”</strong></article>
+          <article><span>Failed attempts</span><strong id="security-failure-count">â€”</strong></article>
+          <article><span>Sources with repeated failures</span><strong id="security-source-count">â€”</strong></article>
+          <article><span>Service warnings and errors</span><strong id="security-warning-count">â€”</strong></article>
+        </section>
+        <section class="panel security-log" aria-labelledby="security-heading">
+          <div class="section-heading">
+            <div><h2 id="security-heading">Fail2ban log</h2><p class="muted">Five failures from one source in the same jail within ten minutes are highlighted for review.</p></div>
+          </div>
+          <div class="security-filters">
+            <div><label for="security-search">Search the log</label><input id="security-search" type="search" placeholder="IP address or message" maxlength="160"></div>
+            <div><label for="security-jail">Jail</label><select id="security-jail"><option value="">All jails</option></select></div>
+            <div><label for="security-kind">Event</label><select id="security-kind">
+              <option value="">All events</option><option value="review">Bans and repeated failures</option>
+              <option value="ban">New bans</option><option value="failure">Failed attempts</option>
+              <option value="restore">Restored bans</option><option value="unban">Unbans</option>
+              <option value="warning">Service warnings and errors</option><option value="service">Service activity</option>
+            </select></div>
+          </div>
+          <p id="security-status" class="security-status muted" role="status"></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Fail2ban log entries">
+            <table><thead><tr><th scope="col">Local time</th><th scope="col">Event</th><th scope="col">Jail</th><th scope="col">Source</th><th scope="col">Log message</th></tr></thead>
+              <tbody id="security-events"></tbody></table>
+          </div>
+          <div class="security-pages" aria-label="Log pagination">
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a>
+            <button id="security-newer" class="button" type="button" disabled>Newer</button>
+            <button id="security-older" class="button" type="button" disabled>Older</button>
+          </div>
+        </section>
+        </div>
+        <section id="security-web-view" class="panel security-log" aria-labelledby="web-requests-heading" hidden>
+          <div class="section-heading">
+            <div><h2 id="web-requests-heading">Web requests</h2><p class="muted">Recent requests from the web server and webmail logs.</p></div>
+          </div>
+          <div class="security-filters">
+            <div><label for="web-search">Search requests</label><input id="web-search" type="search" placeholder="Path, IP address, location, or client" maxlength="160"></div>
+            <div><label for="web-status-filter">Status</label><select id="web-status-filter">
+              <option value="">All statuses</option><option value="4">4xx Â· Client errors</option><option value="5">5xx Â· Server errors</option>
+              <option value="2">2xx Â· Successful</option><option value="3">3xx Â· Redirects</option>
+            </select></div>
+            <div><label for="web-service">Service</label><select id="web-service">
+              <option value="">All services</option><option>Web server</option><option>Webmail</option>
+            </select></div>
+          </div>
+          <p id="web-status" class="security-status muted" role="status"></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Recent web requests">
+            <table><thead><tr><th scope="col">Local time</th><th scope="col">Source</th><th scope="col">Service</th><th scope="col">Request</th><th scope="col">Status</th><th scope="col">Response body</th><th scope="col">User agent</th></tr></thead>
+              <tbody id="web-requests-rows"></tbody></table>
+          </div>
+          <div class="security-pages">
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a>
+            <button id="web-newer" class="button" type="button" disabled>Newer</button>
+            <button id="web-older" class="button" type="button" disabled>Older</button>
+          </div>
+        </section>
+        <dialog id="source-review" class="source-review" aria-labelledby="source-heading">
+          <div class="section-heading">
+            <div><h2 id="source-heading">Source activity</h2><p id="source-context" class="muted"></p></div>
+            <button id="source-close" class="button" type="button">Close</button>
+          </div>
+          <div class="source-content">
+            <p id="source-status" role="status"></p>
+            <div id="source-results" hidden>
+              <p class="muted">Entries match this IP within 15 minutes before or after the selected event. Related logs refresh about once a minute. Shared IP addresses can represent several users.</p>
+              <section aria-labelledby="source-auth-heading">
+                <h3 id="source-auth-heading">SSH and authentication activity</h3>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Authentication records">
+                  <table><thead><tr><th>Local time</th><th>Service</th><th>Event</th><th>Username</th><th>Method</th><th>Source port</th></tr></thead>
+                    <tbody id="source-auth"></tbody></table>
+                </div>
+              </section>
+              <section aria-labelledby="source-web-heading">
+                <h3 id="source-web-heading">Web requests</h3>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Web request records">
+                  <table><thead><tr><th>Local time</th><th>Service</th><th>Request</th><th>Status</th><th>Response body</th><th>User agent</th></tr></thead>
+                    <tbody id="source-web"></tbody></table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </dialog>
+        <dialog id="request-uri" class="source-review request-uri" aria-labelledby="request-uri-heading">
+          <div class="section-heading">
+            <div><h2 id="request-uri-heading">Full request URI</h2><p id="request-uri-context" class="muted"></p></div>
+            <button id="request-uri-close" class="button" type="button">Close</button>
+          </div>
+          <div class="source-content">
+            <p id="request-uri-status" role="status"></p>
+            <div id="request-uri-content" hidden>
+              <label class="sr-only" for="request-uri-value">Request URI</label>
+              <textarea id="request-uri-value" rows="7" readonly spellcheck="false"></textarea>
+              <button id="request-uri-select" class="button" type="button">Select URI</button>
+            </div>
+          </div>
+        </dialog>
+      </div>
+      <div id="developer-page">
+      <div class="page-heading"><div><h1>Developer access</h1><p class="muted">Manage VPN enrollment and device access.</p></div><button id="refresh" class="button secondary" type="button">Refresh</button></div>
+      <div id="delivery" class="delivery" role="status">Checking email deliveryâ€¦</div>
+      <section class="metrics" aria-label="Access overview">
+        <article><span>Allowed developers</span><strong id="count-emails">â€”</strong></article>
+        <article><span>Available tokens</span><strong id="count-tokens">â€”</strong></article>
+        <article><span>Awaiting approval</span><strong id="count-requests">â€”</strong></article>
+        <article><span>Enrolled devices</span><strong id="count-devices">â€”</strong></article>
+      </section>
+      <section class="panel" aria-labelledby="requests-heading"><div class="section-heading"><div><h2 id="requests-heading">New token requests</h2><p class="muted small">Approve requests for new enrollment tokens.</p></div><span id="requests-badge" class="badge">0 pending</span></div><div id="requests" class="rows"></div></section>
+      <section class="panel" aria-labelledby="developers-heading"><div class="section-heading"><div><h2 id="developers-heading">Email allowlist</h2><p class="muted small">Allowed developers can request available tokens by email.</p></div></div>
+        <form id="add-form" class="add-form"><div class="email-field"><label for="email">Developer email address</label><input id="email" name="email" type="email" autocomplete="off" placeholder="developer@example.com" maxlength="254" required></div><button class="button primary" type="submit">Add developer</button><label class="checkbox"><input id="pregenerate" type="checkbox" checked> Pre-generate one token, valid for 7 days</label></form>
+        <div class="table-scroll"><table><thead><tr><th>Email</th><th>Available tokens</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="emails"></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="tokens-heading"><div class="section-heading"><div><h2 id="tokens-heading">Available tokens</h2><p class="muted small">Each token enrolls one computer.</p></div></div><div class="table-scroll"><table><thead><tr><th>Developer</th><th>Token reference</th><th>Expires</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="tokens"></tbody></table></div></section>
+      <section class="panel" aria-labelledby="devices-heading"><div class="section-heading"><div><h2 id="devices-heading">Devices</h2><p class="muted small">Access is listed per device.</p></div></div><div class="table-scroll"><table><thead><tr><th>Developer / label</th><th>VPN address</th><th>Access</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="devices"></tbody></table></div></section>
+      <div class="history-grid"><section class="panel"><div class="section-heading"><div><h2>Delivery activity</h2></div></div><div id="mail" class="history"></div></section><section class="panel"><div class="section-heading"><div><h2>Recent changes</h2></div></div><div id="audit" class="history"></div></section></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

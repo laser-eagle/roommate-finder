@@ -1,0 +1,12 @@
+{
+  "service": "trust",
+  "stores": {
+    "postgresql": {
+      "namespace": "trust",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    }
+  },
+  "format": "source"
+}

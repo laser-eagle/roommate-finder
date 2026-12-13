@@ -3,7 +3,7 @@
 ## Metadata
 
 - Status: `complete`
-- Updated: 2026-09-27
+- Updated: 2026-12-12
 - File: `ManagerWorkQueues.tsx`
 - Scope: inquiry and tour table interfaces
 
@@ -24,7 +24,8 @@
 The `section` prop selects inquiries or tours.
 The parent supplies collections, listing ID, pending flag, and mutation/open callbacks.
 Search by renter name is local state. The route controls listing and pending scope.
-All and pending views are real links to `/managers/inquiries`, `/managers/inquiries/pending`, `/managers/tours`, or `/managers/tours/pending`.
+The parent supplies `onListing(id)` for the listing selector and `onClear()`; there is no pending-toggle callback.
+All and pending views are React Router Links to `/managers/inquiries`, `/managers/inquiries/pending`, `/managers/tours`, or `/managers/tours/pending`.
 Each link retains a selected listing query. `onClear` resets all activity filters in one parent navigation.
 Changing the page remounts the queue and resets its renter search.
 Property/unit labels resolve from current listing IDs; deleted or unavailable references use Listing unavailable.

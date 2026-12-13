@@ -1,0 +1,390 @@
+{
+  "application": [
+    {
+      "title": "Project overview",
+      "href": "../README.md"
+    },
+    {
+      "title": "Environment panels",
+      "href": "../admin/README.md"
+    },
+    {
+      "title": "Project Features.pdf",
+      "href": "Project%20Features.pdf"
+    },
+    {
+      "title": "conceptual-data-table.docx",
+      "href": "conceptual-data-table.docx"
+    },
+    {
+      "title": "Roommate Finder: Conceptual Data Relationships",
+      "href": "conceptual-data-table.md"
+    },
+    {
+      "title": "Run Roommate Finder locally",
+      "href": "local-development.md"
+    },
+    {
+      "title": "Service entity relationship diagrams",
+      "href": "service-design/README.md"
+    },
+    {
+      "title": "Authorization policies",
+      "href": "service-design/authorization.md"
+    },
+    {
+      "title": "Record identifiers",
+      "href": "service-design/identifiers.md"
+    },
+    {
+      "title": "Service data ownership",
+      "href": "service-design/ownership.md"
+    },
+    {
+      "title": "Account registration",
+      "href": "service-design/registration.md"
+    },
+    {
+      "title": "SRS feature ownership and design coverage",
+      "href": "service-design/requirements-coverage.md"
+    },
+    {
+      "title": "Source review and design decisions",
+      "href": "service-design/source-review.md"
+    },
+    {
+      "title": "implementation template",
+      "href": "templates/implementation.template.md"
+    },
+    {
+      "title": "implementation log template",
+      "href": "wip/implementation-log.template.md"
+    },
+    {
+      "title": "Local databases",
+      "href": "../infrastructure/Development/README.md"
+    },
+    {
+      "title": "Shared testing and staging server",
+      "href": "../infrastructure/Development/SERVER.md"
+    },
+    {
+      "title": "Server landing page",
+      "href": "../infrastructure/LandingPage/README.md"
+    },
+    {
+      "title": "Roommate Finder mail",
+      "href": "../infrastructure/Mail/README.md"
+    },
+    {
+      "title": "VPN token mail",
+      "href": "../infrastructure/VPN/MAIL-SETUP.md"
+    },
+    {
+      "title": "Development VPN",
+      "href": "../infrastructure/VPN/README.md"
+    },
+    {
+      "title": "Roommate Finder Mail panel",
+      "href": "../infrastructure/Webmail/README.md"
+    },
+    {
+      "title": "Database tools gateway",
+      "href": "../packages/mongo-express-gateway/README.md"
+    },
+    {
+      "title": "Shared persistence package",
+      "href": "../packages/persistence/README.md"
+    },
+    {
+      "title": "NestJS persistence",
+      "href": "../packages/persistence/runtime.md"
+    },
+    {
+      "title": "Housing location catalog",
+      "href": "../tools/locations/README.md"
+    },
+    {
+      "title": "Secret checks",
+      "href": "../tools/security/README.md"
+    },
+    {
+      "title": "Record Roommate Finder workflows in Win11VM",
+      "href": "../tools/workflow-videos/README.md"
+    }
+  ],
+  "services": {
+    "accounts": [
+      {
+        "title": "Overview",
+        "href": "../services/accounts/README.md"
+      },
+      {
+        "title": "OpenAPI contract",
+        "href": "../services/accounts/account.openapi.json"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/accounts/src/persistence/README.md"
+      }
+    ],
+    "analytics": [
+      {
+        "title": "Overview",
+        "href": "../services/analytics/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/analytics/src/persistence/README.md"
+      }
+    ],
+    "applications": [
+      {
+        "title": "Overview",
+        "href": "../services/applications/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/applications/src/persistence/README.md"
+      }
+    ],
+    "authentication": [
+      {
+        "title": "Overview",
+        "href": "../services/authentication/README.md"
+      },
+      {
+        "title": "How browser authentication works",
+        "href": "../services/authentication/docs/flowcharts/authentication-process.md"
+      },
+      {
+        "title": "Password sign-in",
+        "href": "../services/authentication/docs/flowcharts/password-sign-in.mmd"
+      },
+      {
+        "title": "Session lookup",
+        "href": "../services/authentication/docs/flowcharts/session-lookup.mmd"
+      },
+      {
+        "title": "Sign-out",
+        "href": "../services/authentication/docs/flowcharts/sign-out.mmd"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/authentication/src/persistence/README.md"
+      }
+    ],
+    "authorization": [
+      {
+        "title": "Authorization API reference",
+        "href": "../services/authorization/docs/api.md"
+      },
+      {
+        "title": "OpenAPI contract",
+        "href": "../services/authorization/docs/authorization.openapi.json"
+      },
+      {
+        "title": "How Authorization decides whether an operation can run",
+        "href": "../services/authorization/docs/flowcharts/authorization-process.md"
+      },
+      {
+        "title": "Authorization flow",
+        "href": "../services/authorization/docs/flowcharts/authorization-process.mmd"
+      }
+    ],
+    "community": [
+      {
+        "title": "Overview",
+        "href": "../services/community/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/community/src/persistence/README.md"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Overview",
+        "href": "../services/documents/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/documents/src/persistence/README.md"
+      }
+    ],
+    "gateway": [
+      {
+        "title": "Overview",
+        "href": "../services/gateway/README.md"
+      },
+      {
+        "title": "OpenAPI contract",
+        "href": "../services/gateway/account.openapi.json"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/gateway/src/persistence/README.md"
+      }
+    ],
+    "geoip": [
+      {
+        "title": "Overview",
+        "href": "../services/geoip/README.md"
+      }
+    ],
+    "graph": [
+      {
+        "title": "Overview",
+        "href": "../services/graph/README.md"
+      }
+    ],
+    "households": [
+      {
+        "title": "Overview",
+        "href": "../services/households/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/households/src/persistence/README.md"
+      }
+    ],
+    "listings": [
+      {
+        "title": "Overview",
+        "href": "../services/listings/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/listings/src/persistence/README.md"
+      }
+    ],
+    "messaging": [
+      {
+        "title": "Overview",
+        "href": "../services/messaging/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/messaging/src/persistence/README.md"
+      }
+    ],
+    "notifications": [
+      {
+        "title": "Overview",
+        "href": "../services/notifications/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/notifications/src/persistence/README.md"
+      }
+    ],
+    "organizations": [
+      {
+        "title": "Overview",
+        "href": "../services/organizations/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/organizations/src/persistence/README.md"
+      }
+    ],
+    "privacy": [
+      {
+        "title": "Overview",
+        "href": "../services/privacy/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/privacy/src/persistence/README.md"
+      }
+    ],
+    "profiles": [
+      {
+        "title": "Overview",
+        "href": "../services/profiles/README.md"
+      },
+      {
+        "title": "OpenAPI contract",
+        "href": "../services/profiles/profile.openapi.json"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/profiles/src/persistence/README.md"
+      }
+    ],
+    "rentals": [
+      {
+        "title": "Overview",
+        "href": "../services/rentals/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/rentals/src/persistence/README.md"
+      }
+    ],
+    "search": [
+      {
+        "title": "Overview",
+        "href": "../services/search/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/search/src/persistence/README.md"
+      }
+    ],
+    "staff": [
+      {
+        "title": "Overview",
+        "href": "../services/staff/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/staff/src/persistence/README.md"
+      }
+    ],
+    "teams": [
+      {
+        "title": "Overview",
+        "href": "../services/teams/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/teams/src/persistence/README.md"
+      }
+    ],
+    "trust": [
+      {
+        "title": "Overview",
+        "href": "../services/trust/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/trust/src/persistence/README.md"
+      }
+    ],
+    "user_requests": [
+      {
+        "title": "Overview",
+        "href": "../services/user_requests/README.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/user_requests/src/persistence/README.md"
+      }
+    ],
+    "web": [
+      {
+        "title": "Overview",
+        "href": "../services/web/README.md"
+      },
+      {
+        "title": "Roommate Finder - Listing Detail UI Specification",
+        "href": "../services/web/docs/web.ui.md"
+      },
+      {
+        "title": "Storage",
+        "href": "../services/web/src/persistence/README.md"
+      }
+    ]
+  }
+}

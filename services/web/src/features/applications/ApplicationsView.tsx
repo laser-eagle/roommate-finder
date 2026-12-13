@@ -1,8 +1,7 @@
+import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
-import { SiteHeader } from '../../components/SiteHeader/SiteHeader'
 import { PreviewDialog } from '../../components/PreviewDialog/PreviewDialog'
 import { Icon } from '../../components/Icon'
-import { useSavedHomes } from '../discovery/useSavedHomes'
 import { homes } from '../discovery/housing.data'
 import { applications } from './applications.data'
 import type { RentalApplication } from './applications.data'
@@ -12,7 +11,6 @@ import './Applications.css'
 const homeFor = (application: RentalApplication) => homes.find((home) => home.id === application.homeId)
 
 export function ApplicationsView() {
-  const { savedIds } = useSavedHomes()
   const [selected, setSelected] = useState<RentalApplication | null>(null)
   useEffect(() => {
     const previous = document.title
@@ -21,7 +19,7 @@ export function ApplicationsView() {
   }, [])
   const selectedHome = selected ? homeFor(selected) : undefined
 
-  return <><SiteHeader savedCount={savedIds.length} /><main id="main-content" tabIndex={-1} className="container applications-main">
+  return <main id="main-content" tabIndex={-1} className="container applications-main">
     <div className="applications-heading">
       <span className="eyebrow muted">Rental applications</span>
       <h1>My applications</h1>
@@ -30,7 +28,7 @@ export function ApplicationsView() {
       const home = homeFor(application)
       return <li key={application.id} className="applications-item">
         <div>
-          <h2><a href={`/listings/${application.homeId}`}>{home?.title ?? 'Listing unavailable'}</a></h2>
+          <h2><Link to={`/listings/${application.homeId}`}>{home?.title ?? 'Listing unavailable'}</Link></h2>
           <p className="small muted">{home ? `${home.location.neighborhood}, ${home.location.city} · ` : ''}Submitted {application.submitted}</p>
         </div>
         <span className="application-status">{application.status}</span>
@@ -51,5 +49,5 @@ export function ApplicationsView() {
         </li>)}</ul> : <p className="small muted">No messages yet.</p>}
       </section>
     </PreviewDialog>}
-  </main></>
+  </main>
 }

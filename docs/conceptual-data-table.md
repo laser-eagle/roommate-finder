@@ -14,9 +14,9 @@ Feature coverage: 1-8.
 
 | Entity | Relationship | Related Entities |
 | --- | --- | --- |
-| User Account | Represents a person who holds one or more roles and maintains profiles. | Account Role, Renter Profile, Housing Preference Profile, Compatibility Profile |
+| User Account | Represents a person who maintains profiles and may hold roles. | Account Role, Personal Profile, Housing Preference Profile, Compatibility Profile |
 | Account Role | Identifies a user as a renter, roommate seeker, landlord, or property manager. A user can hold multiple roles. | User Account |
-| Renter Profile | Describes a user through biography, interests, move-in date, and optional employment or education details. | User Account |
+| Personal Profile | Describes a user through biography, interests, move-in date, and optional employment or education details. | User Account |
 | Housing Preference Profile | Records a user's budget, preferred locations, lease length, room type, and essential amenities. | User Account, Location, Amenity |
 | Compatibility Profile | Records a user's cleanliness, sleep, noise, guest, smoking, pet, and shared-space preferences for roommate matching. | User Account, Match Result |
 | Connection | Links two users and records their connection status. Mutual connections derive from these links. | User Account |
@@ -48,7 +48,7 @@ Feature coverage: 9-16. Property inventory also supports features 32-34.
 | Availability Period | Records when a housing unit or room is available and whether that availability is confirmed. | Housing Unit, Room, Listing |
 | Commute Destination | Records a user's selected destination for travel-time searches and comparisons. | User Account, Location, Search Criterion |
 | Commute Estimate | Relates an origin property to a destination through estimated travel time and travel mode. | Property, Commute Destination, Listing Comparison, Match Result |
-| Favorite | Links a user to a saved property, listing, or roommate profile. Can have private notes and labels. | User Account, Property, Listing, Renter Profile, Private Note, Organizational Label |
+| Favorite | Links a user to a saved property, listing, or roommate profile. Can have private notes and labels. | User Account, Property, Listing, Personal Profile, Private Note, Organizational Label |
 | Private Note | Records a user's personal comments about a favorite. | User Account, Favorite |
 | Organizational Label | Organizes a user's favorites under a reusable label. | User Account, Favorite |
 | Listing Comparison | Groups listings for a user's side-by-side comparison of cost, features, availability, commute, and preference fit. | User Account, Listing, Listing Cost, Commute Estimate, Match Result |
@@ -67,7 +67,7 @@ Feature coverage: 17-24.
 | Search Criterion | Expresses a required condition or preferred condition for a saved search, such as budget, amenities, location, or compatibility. | Saved Search, Location, Amenity, Commute Destination, Compatibility Profile |
 | Search Schedule | Sets the daily run time, timezone, and pause state for a saved search. | Saved Search, Search Run |
 | Search Run | Records an execution of a saved search, its time, outcome, failure details, and resulting matches. | Saved Search, Search Schedule, Match Result |
-| Match Result | Links a search run to a listing or roommate profile with a score and evaluation time. | Search Run, Listing, Renter Profile, Match Explanation, Listing Change |
+| Match Result | Links a search run to a listing or roommate profile with a score and evaluation time. | Search Run, Listing, Personal Profile, Match Explanation, Listing Change |
 | Match Explanation | Describes a result's satisfied requirements, unmet preferences, and missing information against individual search criteria. | Match Result, Search Criterion |
 | Listing Change | Records a new listing or changes to price, availability, and active status for search comparison and duplicate suppression. | Listing, Search Run, Match Result |
 | Notification Preference | Records a user's channels, digest frequency, minimum match score, and quiet hours, with optional settings for individual saved searches. | User Account, Saved Search, Notification Endpoint |
@@ -141,7 +141,7 @@ Feature coverage: 40-45.
 | Moderation Report | Records a user's report about suspected scams, misleading listings, harassment, spam, or abusive content. | User Account, Listing, Message, Feed Post, Comment, Reference, Community Group, Moderation Action |
 | Moderation Action | Records a moderator's review, decision, and any restriction or content removal for a report. | Moderation Report, User Account, Moderation Appeal |
 | Moderation Appeal | Records a user's challenge to a moderation decision and the subsequent review outcome. | User Account, Moderation Action |
-| Privacy Setting | Controls a user's profile visibility and disclosure of contact details and other personal information. | User Account, Renter Profile, Housing Preference Profile, Compatibility Profile |
+| Privacy Setting | Controls a user's profile visibility and disclosure of contact details and other personal information. | User Account, Personal Profile, Housing Preference Profile, Compatibility Profile |
 | Authentication Identity | Links a user to a sign-in method and protected authentication information. | User Account, Account Recovery Request, Security Event |
 | Account Session | Records an authenticated user's session, device information, expiry, and revocation status. | User Account, Authentication Identity, Security Event |
 | Account Recovery Request | Tracks an expiring account recovery or password-reset request and its completion status. | User Account, Authentication Identity, Security Event |

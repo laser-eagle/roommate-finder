@@ -54,7 +54,7 @@
 .manager-text-action { color: var(--brand); font-weight: 600; }
 .manager-text-action:hover, .manager-quiet-action:hover { text-decoration: underline; text-underline-offset: 4px; }
 .manager-quiet-action { color: var(--muted); }
-.manager-add-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px; padding: 16px 24px; color: var(--brand); background: transparent; border: 0; font-size: 13px; text-align: left; }
+.manager-add-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px; padding: 16px 24px; color: var(--brand); font-size: 13px; text-decoration: none; }
 .manager-add-row > span:first-child { font-size: 24px; }
 .manager-add-row > span:last-child { margin-left: auto; font-size: 11px; }
 .manager-add-row:hover { background: var(--brand-soft); }
@@ -90,8 +90,6 @@
 .manager-notice.has-notice { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 16px; width: max-content; height: auto; overflow: visible; clip-path: none; max-width: calc(100% - 32px); padding: 12px 16px 12px 20px; border-radius: 6px; background: var(--ink); color: white; box-shadow: 0 8px 24px #24352e20; font-size: 13px; }
 .manager-notice button { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; color: white; }
 .manager-notice button:focus-visible { outline-color: white; }
-.manager-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.manager-form-row label { min-width: 0; }
 .manager-message { margin: 24px 0 0; padding: 20px; border-left: 3px solid var(--brand); background: var(--brand-soft); font-size: 14px; }
 .manager-tour-details { display: grid; gap: 16px; margin-block: 24px; }
 .manager-tour-details > div { display: grid; gap: 4px; }
@@ -141,5 +139,4 @@
   .manager-inquiry-copy { gap: 4px; }
   .manager-message-snippet { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .manager-tours li { padding: 20px; }
-  .manager-form-row { grid-template-columns: 1fr; }
 }

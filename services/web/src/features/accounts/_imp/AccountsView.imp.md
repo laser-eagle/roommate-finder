@@ -3,128 +3,95 @@
 ## Metadata
 
 - Status: `in-progress`
-- Milestone: interactive account mockup
-- Updated: 2026-10-29
+- Milestone: signed-in account page
+- Updated: 2026-12-12
 - Routes: `/account/personal`, `/account/preferences`, `/account/notifications`, `/account/security`, `/account/moderation`
 - Files: `AccountsView.tsx`, `AccountsView.css`, `AccountProfileDialog.tsx`, `AccountModeration.tsx`, `accounts.mock.ts`, `useAccountRoute.ts`
 
 ## Purpose and scope
 
-Provide a personal account page for profile details, housing preferences, email notifications, and privacy settings.
-The page extends the visual system in `services/web/docs/web.ui.md`. That source specifies the listing screen, not an account design.
-All account details are fictional. React state and a fixture authentication adapter model the flow without backend requests or account storage.
+Provide the signed-in member's account page: personal details, housing preferences, email notifications, security and privacy, and moderation decisions.
+Personal details (name and email addresses) come from the real session `Account` and are saved through the Gateway. Housing, notification, privacy, student verification, references, and moderation remain local prototype state seeded from `accounts.mock.ts`.
 
 ## Requirements
 
-- [x] Provide five account sections through keyboard-accessible links with distinct URLs.
-- [x] Support direct navigation, refresh, Back/Forward, and native modified-click behavior.
-- [x] Resolve `/account`, `/accounts`, plural section aliases, and trailing slashes to canonical paths.
-- [x] Show an account-specific missing-page state for an unknown section.
-- [x] Keep unsaved edits when the user switches sections.
-- [x] Save or discard edits for the selected section only.
-- [x] Use saved details for the account identity, profile preview, and housing summary.
-- [x] Keep full names, email addresses, and housing preferences outside the public profile preview.
-- [x] Announce saves and discards through a status region.
-- [x] Reset local account details on refresh.
-- [x] Use intended product copy without demo badges, reset tools, or implementation notices.
-- [x] Read the aggregate saved-home count through the shared useSavedHomes hook.
-- [x] Show locked personal details, an edit icon, and a verified email indicator.
-- [x] Require successful fixture verification before changing or saving personal details.
-- [x] Relock on save, discard, manual lock, section navigation, refresh, or five-minute expiry.
-- [x] Link to My applications (`/applications`) and Household planning (`/household`) from the sidebar, above the manager workspace link. Link to the admin tools (`/admin/reports`) below it.
-- [x] Hold the student verification result and show the verified-student badge in the sidebar identity, Security & privacy, and the Your profile dialog (SRS Feature 24).
-- [x] Show the user's references in the profile dialog and offer Request a reference with an email field and a confirmation.
-- [x] Moderation: show a decision on the user's content (community post Room swap for November?, report RPT-2027, removed for spam on October 26, 2026) with an appeal form; a reason is required, and submitting shows Appeal submitted · Under review and a notice (SRS Feature 33; prototype checklist item 2.23).
+- [x] Render only for a signed-in session; App guards `/account/*` with `RequireSession` and keys the view by account UUID.
+- [x] Show a left `account-nav` list of the five sections, each with an icon and a distinct URL, marking the current one with `aria-current`.
+- [x] Show a second "More" nav group linking to My applications (`/applications`), Household planning (`/household`), Manager workspace (`/managers`), and Admin tools (`/admin/reports`).
+- [x] Show the section label as the page `<h1>` and its `description` from `accountSections` below it (Personal details has none).
+- [x] Resolve `/account` and trailing slashes to canonical section paths with a replace navigation that keeps search and hash.
+- [x] Show "Account page not found" with a link to Personal details for an unknown section.
+- [x] Set the document title to `{section} | Roommate Finder` and restore it on unmount.
+- [x] Personal details: render AccountProfile with the session account, then a "Member profile" panel whose View profile button opens AccountProfileDialog.
+- [x] Keep unsaved housing, notification, and privacy drafts when switching sections; save or discard only the current section.
+- [x] Announce saves, discards, student verification, and appeals in a dismissible status region; clear it and close dialogs on section navigation.
+- [x] Security & privacy: pass the sign-in email, profile visibility, `student`, and `onVerifyStudent` to AccountSecurity; open StudentVerificationDialog and store its result.
+- [x] Moderation: show a decision on the user's content with an appeal form; a reason is required, and submitting shows "Appeal submitted · Under review" and a notice (SRS Feature 33).
+- [x] Keep full name, email addresses, and housing preferences outside the public profile preview.
+- [ ] Persist housing, notification, and privacy settings on the server.
 - [ ] Send appeals to the admin Appeals queue and show the admin's outcome.
 - [ ] Show the admin tools link only to admin accounts.
-- [ ] Connect an authenticated account and persistent settings.
 
 ## Usage
 
 ```tsx
-<AccountsView />
+<AccountsView key={account.accountUuid} identity={account} />
 ```
 
-`App` selects this component for singular and plural account path prefixes.
-The header uses `/account/personal`. Root aliases resolve to that page with replaceState.
-useAccountRoute maps section links to pushState and handles popstate. Modified clicks remain native links.
-Section transitions preserve saved values and drafts while revoking personal-details editing access.
+`identity` is the session `Account` from `useSession()`. The header Account link targets `/account/personal`.
+`useAccountRoute(onNavigate)` returns the current section id (or `undefined`), canonicalizes the path with `useNavigate`, and calls `onNavigate` on every pathname change.
 
 ## Design and state
 
 | Unit | Responsibility |
 | --- | --- |
-| AccountsView | Section selection, draft and saved settings, summaries, dialogs, notices |
-| AccountProfile | Locked personal details, verified email status, and authenticated editing form |
-| PersonalDetailsAuthDialog | Email-code challenge, errors, and successful verification callback |
-| useAccountRoute | Canonical section paths, navigation, and browser history |
+| AccountsView | Section selection, saved and draft settings, notices, dialogs, student and appeal state |
+| useAccountRoute | Canonical section paths through React Router |
+| AccountProfile | Real name editing and AccountEmails for the session account |
 | AccountPreferences | Housing preferences and notification forms |
-| AccountSecurity | Sign-in overview and profile visibility |
-| AccountModeration | Moderation decisions on the user's content and the appeal form |
-| PasswordResetDialog | Reset-link request and email confirmation states |
-| StudentVerificationDialog | Campus email code or verification-service flow for the verified-student badge |
-| AccountProfileDialog | Public profile preview, the user's references, and the Request a reference form and confirmation |
-| AccountControls | Shared save bar and accessible switch control |
-| accounts.mock.ts | Types, section labels, fictional initial settings, and the user's sample reference |
-| SiteHeader / PreviewDialog | Shared navigation and dialog behavior |
+| AccountSecurity | Sign-in email, student verification, profile visibility, session, sign out of all devices |
+| AccountModeration | Moderation decision and appeal form |
+| AccountProfileDialog | Public profile preview, references, Request a reference |
+| StudentVerificationDialog | Campus email code or verification-service flow |
+| AccountControls | Shared save bar and accessible switch |
+| accounts.mock.ts | Section list and descriptions, settings types, initial settings, sample reference |
 
-Moderation is not a settings section: it has no save bar, and save, discard, and unsaved-change checks skip it. `SettingsSection` names the four settings sections; `AccountSection` adds `moderation`. AccountsView keeps whether the appeal was submitted until refresh. The decision sample comes from `admin/moderation.data.ts`.
-The page owns separate draft and saved objects. Each object groups values by section.
-Save replaces one saved section. Discard restores one draft section from saved values.
-Profile saves trim text. Native form validation checks required names, locations, dates, and budget limits.
-No save changes search results, sends email, updates credentials, or publishes a profile.
-Personal-details changes and saves additionally check a short-lived edit authorization.
-A timer locks the UI when authorization expires. The write handlers also check expiry at action time.
-When locked with pending changes, the form keeps the read-only draft and explains how to resume editing.
-Verification uses a fixture adapter; it is not a production security boundary.
-The email verification badge describes email ownership, not identity or background verification.
+`AccountSettings` holds `housing`, `notifications`, and `privacy` only. AccountsView owns separate saved and draft copies; Save replaces one saved section and Discard restores one draft section. Personal details and moderation are not editable sections and have no save bar.
+`SettingsSection` names the four settings sections; `AccountSection` adds `moderation`.
+All local state (settings, student verification, appeal) resets when the view unmounts or the page reloads.
 
-The desktop layout has a navigation column, form column, and summary column.
-At intermediate widths, summaries move below the form. Narrow screens stack all content.
-The layout uses shared color and typography tokens. Controls retain visible keyboard focus and touch targets.
+### AccountProfileDialog
 
-The profile dialog uses saved public fields and reflects the saved visibility setting.
-AccountProfileDialog owns its view (`profile`, `request`, `sent`). The profile view lists the user's references with the shared ReferenceList (SRS Feature 12), without Report actions, and offers Request a reference.
-Request a reference replaces the dialog content with an Email field, Send request, and Back to profile. The form uses `noValidate`, so empty submissions continue. Send request shows a Request sent confirmation; nothing is sent.
-PasswordResetDialog shows a reset-link request and a Check your email confirmation. It collects no credentials.
-The interface uses product language. Submission and delivery remain simulated in local state.
-Implementation limitations belong in these specifications, not in the customer interface.
-The shared dialog provides focus containment, Escape dismissal, and opener focus restoration.
+Props: `name`, `visible`, `student`, `onClose`. AccountsView passes the session full name, the saved (not draft) visibility, and the student result.
+The preview shows only the first word of the name (or "Member"), its initial as an avatar, and the student badge with school and expiry when verified. Copy explains whether signed-in members can see the profile.
+The dialog owns its view (`profile`, `request`, `sent`). The profile view lists references with the shared ReferenceList without Report actions. Request a reference shows an Email field, Send request, and Back to profile; the form uses `noValidate`, so empty submissions continue to Request sent. Nothing is sent.
+
+### AccountModeration
+
+Props: `appealed`, `onAppeal`. Shows the sample decision from `admin/moderation.data.ts` (content, type, report number, reason, date). The appeal textarea (max 1000) requires a nonblank reason, else shows an alert. After appeal, AccountsView holds `appealed` until unmount and the form is replaced by a status.
+
+The shared PreviewDialog provides focus containment, Escape dismissal, and opener focus restoration.
+
+## Decisions
+
+- **Real personal details.** The account page uses the session `Account` for name and emails. The prototype's mock display name, city, and bio, and the verify-to-edit flow (PersonalDetailsAuthDialog), were removed from the page. The in-page password reset dialog was removed; password recovery lives at `/forgot-password`.
+- **Prototype features kept.** Moderation, student verification, the Member profile preview with references, and the More links were merged onto the redesigned page.
 
 ## Testing and acceptance
 
-- [x] Build and lint checks pass.
-- [x] Saving housing preferences updates the summary without saving pending profile edits.
-- [x] Section changes preserve drafts. Discard restores the current saved value.
-- [x] Whitespace-only names fail native validation and receive focus.
-- [x] Notification and privacy controls pass browser review.
-- [x] Dialog keyboard behavior and responsive layouts pass browser review.
-- [x] Password reset supports cancellation, confirmation, reopening, and a 320px layout.
-- [x] Main and alias account routes pass browser review.
-- [x] Invalid codes leave fields read-only; successful verification enables changes and saves relock them.
-- [x] Account navigation and Back/Forward retain drafts while requiring verification again.
-- [x] Cancellation restores focus to the edit icon without unlocking fields.
-- [x] New personal-details lock and authentication dialog pass 320px layout review.
-- [x] The profile dialog lists Jordan's sample reference with its author, relationship, and date.
-- [x] Request a reference shows the email form; Send request shows the confirmation; Back to profile returns to the profile.
+- [x] Account sections share the signed-in session and navigate in one document (`tests/navigation.spec.ts`).
+- [x] Section changes preserve drafts; Discard restores the saved value.
+- [x] The profile dialog lists the sample reference; Request a reference shows the form, Send request the confirmation, and Back to profile returns.
+- [ ] The profile dialog shows only the first name of the session account.
+- [x] An empty appeal shows the reason error; a valid appeal shows the under-review status and notice.
 
 ## Limitations and open questions
 
-- All account edits reset on refresh or navigation outside account sections.
-- Production identity, session management, email changes, and password resets remain outside this mockup.
-- Profile visibility is a local preview setting. Server access rules remain future work.
-- Final account roles, API contracts, and settings persistence remain TBD.
+- Housing, notification, privacy, student, and appeal state reset on reload or when leaving the account pages.
+- Profile visibility is a local setting; server access rules remain future work.
+- The More links appear for every signed-in user regardless of permissions.
 
 ## Completion checklist
 
-- [x] Mockup components and implementation files exist.
-- [x] Browser acceptance review passes.
-- [ ] Production account integration is complete.
-
-## Review coverage
-
-Browser checks cover 320, 390, 768, 1024, and 1440px widths without horizontal overflow.
-All four settings forms fit at 320px. Dialogs fit the same width.
-Keyboard checks cover switch activation, native validation, dialog focus containment, Escape, and opener focus.
-Route checks cover canonical section paths, aliases, refresh, and browser history.
-Existing listing and manager routes still render. The browser reports no warnings or errors during these checks.
+- [x] Components and implementation files exist.
+- [ ] Settings persistence, appeal delivery, and permission-aware links are complete.

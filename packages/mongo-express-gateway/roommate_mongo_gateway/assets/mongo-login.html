@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in · mongo-express · {{ENVIRONMENT}}</title>
+  <link rel="stylesheet" href="/_auth/style.css">
+</head>
+<body class="rf-login">
+  <header class="rf-login-brand"><strong>Roommate Finder</strong><span>{{ENVIRONMENT}}</span></header>
+  <main class="rf-login-card">
+    <p class="rf-login-label">Database tools</p>
+    <h1>Sign in to mongo-express</h1>
+    <p class="rf-login-description">Use your mongo-express username and password.</p>
+    <form method="post" action="/_auth/login">
+      <input type="hidden" name="csrf" value="{{CSRF}}">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required maxlength="256" value="{{USERNAME}}" autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="4096">
+      <p class="rf-login-error" role="alert">{{ERROR}}</p>
+      <button type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.rf-login { margin:0; background:#f7f8fa; color:#202124; font:15px/1.5 system-ui,sans-serif; }
+.rf-login * { box-sizing:border-box; }
+.rf-login-brand { display:flex; align-items:center; gap:24px; padding:18px 24px; background:#fff; border-bottom:1px solid #dce0e5; }
+.rf-login-brand strong { font-size:18px; }
+.rf-login-brand span { border-left:1px solid #dce0e5; padding-left:24px; color:#60646b; font-size:13px; }
+.rf-login-card { max-width:430px; margin:64px auto; padding:32px; background:#fff; border:1px solid #dce0e5; border-radius:8px; }
+.rf-login-label { margin:0 0 8px; color:#60646b; font-size:13px; }
+.rf-login h1 { margin:0 0 12px; font-size:25px; line-height:1.3; letter-spacing:-.5px; }
+.rf-login-description { margin:0 0 24px; color:#60646b; }
+.rf-login label { display:block; margin:16px 0 6px; font-size:14px; font-weight:600; }
+.rf-login input:not([type=hidden]) { width:100%; min-height:44px; padding:9px 12px; border:1px solid #b9c2cc; border-radius:4px; font:inherit; }
+.rf-login button { width:100%; min-height:44px; padding:10px 16px; border:0; border-radius:4px; background:#165bb4; color:#fff; font:600 14px system-ui,sans-serif; cursor:pointer; }
+.rf-login button:hover { background:#104b97; }
+.rf-login-error { color:#a12622; font-size:14px; margin:16px 0; }
+.rf-login-error:empty { display:none; }
+.rf-login form button { margin-top:20px; }
+.rf-login-back { display:block; margin-top:24px; color:#165bb4; font-size:14px; }
+.rf-login :focus-visible,.rf-mongo-session :focus-visible { outline:3px solid #8ab399; outline-offset:3px; }
+.rf-mongo-session { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:10px 24px; background:#edf3fb; color:#202124; border-bottom:1px solid #dce0e5; font:600 14px/1.5 system-ui,sans-serif; }
+.rf-mongo-session small { margin-left:12px; color:#60646b; font-weight:400; }
+.rf-mongo-session form { margin:0; }
+.rf-adminer-environment { display:block; margin-top:4px; color:inherit; font-size:12px; font-weight:400; line-height:1.4; }
+.rf-mongo-environment { display:inline-block; margin-inline-start:12px; color:inherit; font-size:12px; font-weight:400; vertical-align:middle; }
+@media(max-width:575px) { .rf-mongo-environment { display:block; margin-inline-start:38px; line-height:1.4; } }
+.rf-mongo-session button { border:1px solid #b9c2cc; border-radius:4px; padding:6px 14px; background:white; color:#165bb4; font:inherit; cursor:pointer; }
+@media(max-width:520px) { .rf-login-card { margin:32px 16px; padding:24px; } .rf-login-brand { gap:16px; padding:16px; } .rf-login-brand span { padding-left:16px; } .rf-mongo-session { padding:10px 16px; } }

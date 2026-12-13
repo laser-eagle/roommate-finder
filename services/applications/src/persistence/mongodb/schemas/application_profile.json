@@ -1,0 +1,107 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "APPLICATION_PROFILE",
+    "required": [
+      "_id",
+      "account_id_ref",
+      "personal_information",
+      "income",
+      "rental_history",
+      "references",
+      "schema_version",
+      "version",
+      "documents"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "account_id_ref": {
+        "bsonType": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "personal_information": {
+        "bsonType": "object"
+      },
+      "income": {
+        "bsonType": "object"
+      },
+      "rental_history": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": [
+            "object",
+            "array",
+            "string",
+            "bool",
+            "int",
+            "long",
+            "double",
+            "decimal",
+            "null"
+          ]
+        }
+      },
+      "references": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": [
+            "object",
+            "array",
+            "string",
+            "bool",
+            "int",
+            "long",
+            "double",
+            "decimal",
+            "null"
+          ]
+        }
+      },
+      "schema_version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "version": {
+        "bsonType": [
+          "int",
+          "long"
+        ],
+        "minimum": 1
+      },
+      "documents": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "title": "PROFILE_DOCUMENT",
+          "required": [
+            "item_id",
+            "file_version_id_ref",
+            "document_kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "item_id": {
+              "bsonType": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "file_version_id_ref": {
+              "bsonType": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "document_kind": {
+              "bsonType": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

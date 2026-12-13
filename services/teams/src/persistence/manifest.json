@@ -1,0 +1,12 @@
+{
+  "format": "source",
+  "service": "teams",
+  "stores": {
+    "postgresql": {
+      "namespace": "teams",
+      "engine": "typeorm",
+      "dataSource": "postgresql/data-source.ts",
+      "entities": "postgresql/entities/index.ts"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+name: roommate_finder
+
+services:
+  mailpit:
+    profiles: [e2e]
+    container_name: roommatefinder-mailpit
+    image: axllent/mailpit:v1.34.0
+    command: ["--disable-version-check"]
+    environment:
+      MP_DATABASE: "/data/mailpit.db"
+      MP_SMTP_BIND_ADDR: "0.0.0.0:31025"
+      MP_UI_BIND_ADDR: "0.0.0.0:38025"
+    volumes:
+      - mailpit-data:/data
+    ports:
+      - "127.0.0.1:31025:31025"
+      - "127.0.0.1:38025:38025"
+
+  playwright:
+    profiles: [e2e]
+    build:
+      context: ../../..
+      dockerfile: infrastructure/Development/registration-e2e/Dockerfile
+    depends_on:
+      mailpit:
+        condition: service_healthy
+    # Accounts can use plain SMTP for a loopback address.
+    network_mode: service:mailpit
+    init: true
+    shm_size: 256mb
+    volumes:
+      - type: bind
+        source: ../../../.secrets/registration-database.env
+        target: /workspace/.secrets/registration-database.env
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../.secrets/graph-database.env
+        target: /workspace/.secrets/graph-database.env
+        read_only: true
+        bind:
+          create_host_path: false
+      - ../../../.temp/registration-traces:/workspace/.temp/registration-traces
+
+volumes:
+  mailpit-data:

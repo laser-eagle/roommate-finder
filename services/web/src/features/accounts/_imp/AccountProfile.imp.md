@@ -2,48 +2,40 @@
 
 ## Metadata
 
-- Status: `complete`
-- Scope: locked personal details and authenticated editing interface
-- Updated: 2026-09-27
-- File: `AccountProfile.tsx`
+- Status: `in-progress`
+- Scope: Personal details for the signed-in account
+- Updated: 2026-12-12
+- File: `AccountProfile.tsx` (uses `AccountEmails.tsx`)
 
 ## Purpose and requirements
 
-- [x] Display a full name, display name, city, and introduction as read-only by default.
-- [x] Show a lock icon and Locked status, with an accessible pencil button to request editing.
-- [x] Enable editing only after the parent grants a current verification session.
-- [x] Show Unlocked for editing, a manual lock button, and save/discard controls while authorized.
-- [x] Show a Verified badge beside the verified email address.
-- [x] Distinguish private information from public profile fields.
-- [x] Show the fictional email address and a sign-in settings action.
-- [x] Require nonblank names and city values.
-- [x] Limit full name and city to 80 characters, display name to 40, and introduction to 300.
-- [x] Show introduction length and a save/discard bar.
+- [x] Show the session account's full name, or "Unavailable" when it has none.
+- [x] Offer Edit name, which opens an inline name form prefilled with the current name.
+- [x] Require a nonblank name of at most 200 characters; disable Save name while blank or saving.
+- [x] Save the name through the Gateway (`account.profile.setFullName`), refresh the session, close the form, and announce "Name saved."
+- [x] Show a save failure as an alert and keep the form open; Cancel closes it without saving.
+- [x] Show the account's email addresses through AccountEmails (add, edit primary, make primary, resend verification).
 
 ## Usage and design
 
-`AccountProfile` receives controlled `value`, `dirty`, `editing`, `onChange`, `onSave`, `onDiscard`, `onSecurity`, `onEdit`, and `onLock`.
-`value` implements the AccountProfile data interface in `accounts.mock.ts`.
-The parent owns saved and draft values. The form submits through `onSave` after native validation.
-`onSecurity` handles the `/account/security` link without updating the email address.
-`onEdit` requests the parent verification dialog. `onLock` revokes editing access.
-Inputs use readOnly while locked and remain available for reading and copying.
-The first name field receives focus when editing becomes available.
-The parent guards updates and saves independently of the visible field state.
+```tsx
+<AccountProfile account={identity} />
+```
 
-Full names remain private. Display names, city, and introduction appear in the saved profile preview.
-Empty introductions use a placeholder in the preview. The email address is read-only in this mockup.
+`account` is the session `Account`. The component owns only edit state (editing flag, draft name, saving, message, error); the server owns the saved name.
+The name input receives focus when editing starts.
+AccountsView renders the Member profile panel (View profile) below this component; see AccountsView.imp.md.
+
+## Decisions
+
+- The prototype's mock display name, city, and introduction fields and the locked/verify-to-edit flow were removed in favor of real account data. Full name stays private; the public preview shows only the first name.
 
 ## Testing and acceptance
 
-- [x] Saving a display name updates the profile summary.
-- [x] Discard restores the saved city.
-- [x] Unsaved changes survive section navigation.
-- [x] A whitespace-only name prevents submission and receives focus.
-- [x] Locked fields have readOnly and no save action.
-- [x] Saving after verification updates the summary and restores the lock.
+- [x] The saved name uses the Gateway-confirmed value, and gateway denials map to errors (`Account.test.mjs`).
+- [x] Email list loads, mutations, retries, and read-only denials behave as specified (`Account.test.mjs`).
+- [ ] Browser check: saving a name updates the displayed name; a rejected save shows the error and keeps the draft.
 
 ## Limitations
 
-Email verification status comes from fixture data. It does not represent legal identity verification.
-Production contact verification, email changes, avatar uploads, and server authorization remain outside this form.
+Avatar uploads and public profile fields beyond the name are not implemented.
