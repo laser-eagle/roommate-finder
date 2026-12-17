@@ -1,5 +1,4 @@
-# Local implementation documentation (at any directory depth)
-_imp/
+# Local design files (at any directory depth)
 _design/
 
 # Local credentials and secrets (at any directory depth)

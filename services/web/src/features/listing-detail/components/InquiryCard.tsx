@@ -1,9 +1,14 @@
+import { Link } from 'react-router'
 import { Icon } from '../../../components/Icon'
 import { estimatedMonthlyTotal, formatLocalDate, formatMoney } from '../costs'
 import type { ContactAction, Listing } from '../listing.types'
+import { findBusiness } from '../../business/business.data'
 
-export function InquiryCard({ listing, onContact }: { listing: Listing; onContact: (action: ContactAction) => void }) {
+export function InquiryCard({ listing, onContact, reported, onReport }: {
+  listing: Listing; onContact: (action: ContactAction) => void; reported: string; onReport: () => void
+}) {
   const total = estimatedMonthlyTotal(listing.costs)
+  const business = findBusiness(listing.businessId)
   const blocked = listing.status !== 'active' || !listing.contactAllowed
   const recipient = listing.type === 'Apartment' ? 'property manager' : 'household'
   const reason = listing.status !== 'active'
@@ -24,11 +29,14 @@ export function InquiryCard({ listing, onContact }: { listing: Listing; onContac
           onClick={() => onContact('tour')}>Request a tour<Icon name="arrow" /></button>
         <button className="button" disabled={blocked} aria-describedby={blocked ? 'contact-reason' : undefined}
           onClick={() => onContact('message')}>Message the {recipient}</button>
+        {blocked ? <button className="button" disabled aria-describedby="contact-reason">Apply</button> : <Link className="button" to={`/listings/${listing.id}/apply`}>Apply</Link>}
       </div>
       <p className="verification small muted">
         {listing.verification.status === 'current' && <Icon name="check" />}
         {listing.verification.status === 'current' ? 'Verified listing · Authorization checked' : 'Listing authorization not current'}
       </p>
+      {business && <p className="managed-by small muted">Managed by <Link to={`/business/${business.id}`}>{business.name}</Link></p>}
+      <button type="button" className="report-listing" aria-disabled={Boolean(reported)} onClick={() => { if (!reported) onReport() }}>{reported ? `Reported · ${reported}` : 'Report listing'}</button>
     </section>
   )
 }

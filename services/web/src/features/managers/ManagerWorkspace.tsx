@@ -6,15 +6,30 @@ import { ManagerInventory } from './ManagerInventory'
 import { initialInventoryFilters } from './inventoryFilters'
 import { ManagerWorkQueues } from './ManagerWorkQueues'
 import { ManagerUnitReport } from './ManagerUnitReport'
+import { ManagerApplications } from './ManagerApplications'
+import { ManagerMaintenance } from './ManagerMaintenance'
+import type { ManagerRequest } from './maintenance.mock'
+import { ManagerTeam } from './ManagerTeam'
+import { ManagerLeases } from './ManagerLeases'
+import { needsAction } from './leases.mock'
+import type { ManagerLease } from './leases.mock'
+import type { TeamMember } from './team.mock'
+import { openStatuses } from './applications.mock'
+import type { ManagerApplication } from './applications.mock'
+import type { ApplicationStatus } from '../applications/applications.data'
 import { managerPaths, useManagerRoute } from './useManagerRoute'
 import { unitDetails, unitLabel } from './operations.data'
 import type { Inquiry, ListingStatus, ManagedListing, Tour } from './managers.mock'
 import './ManagerWorkspace.css'
 
-const labels = { listings: 'Listings', inquiries: 'Inquiries', tours: 'Tours', vacant: 'Vacant units', notices: 'Notice given', 'pending-inquiries': 'Inquiries to reply', 'pending-tours': 'Tours to confirm', 'not-found': 'Manager page not found' }
+const labels = { listings: 'Listings', inquiries: 'Inquiries', tours: 'Tours', applications: 'Applications', leases: 'Leases', maintenance: 'Maintenance', team: 'Team', vacant: 'Vacant units', notices: 'Notice given', 'pending-inquiries': 'Inquiries to reply', 'pending-tours': 'Tours to confirm', 'not-found': 'Manager page not found' }
 
-export function ManagerWorkspace({ listings, inquiries, tours, notice, onDismiss, onEdit, onInquiry, onTour, onBulkStatus }: {
-  listings: ManagedListing[]; inquiries: Inquiry[]; tours: Tour[]; notice: string
+export function ManagerWorkspace({ listings, inquiries, tours, applications, leases, requests, team, notice, onDismiss, onEdit, onInquiry, onTour, onBulkStatus, onApplicationStatus, onApplicationNote, onRequestUpdate, onTeamAdd, onTeamRemove, onLeaseSign }: {
+  listings: ManagedListing[]; inquiries: Inquiry[]; tours: Tour[]; applications: ManagerApplication[]; requests: ManagerRequest[]; team: TeamMember[]; leases: ManagerLease[]; notice: string
+  onLeaseSign: (id: string) => void
+  onTeamAdd: (member: TeamMember) => void; onTeamRemove: (id: string) => void
+  onRequestUpdate: (id: string, change: Partial<ManagerRequest>, update: string) => void
+  onApplicationStatus: (id: string, status: ApplicationStatus) => void; onApplicationNote: (id: string, text: string) => void
   onDismiss: () => void; onEdit: (listing: ManagedListing) => void
   onInquiry: (inquiry: Inquiry) => void; onTour: (tour: Tour) => void; onBulkStatus: (ids: string[], status: ListingStatus) => void
 }) {
@@ -28,15 +43,15 @@ export function ManagerWorkspace({ listings, inquiries, tours, notice, onDismiss
   const totalTasks = pendingInquiries.length + pendingTours.length + drafts.length
 
   function openActivity(next: 'inquiries' | 'tours', id: string) { goTo(next === 'inquiries' ? 'pending-inquiries' : 'tours', id) }
-  const descriptions = { vacant: 'Vacancy dates, unit preparation, and leasing activity.', notices: 'Move-out dates, turnover plans, and upcoming availability.', 'pending-inquiries': 'Renter inquiries awaiting a response.', 'pending-tours': 'Tour requests awaiting confirmation.' }
-  const section = page.includes('inquiries') ? 'inquiries' : page.includes('tours') ? 'tours' : 'listings'
+  const descriptions = { vacant: 'Vacancy dates, unit preparation, and leasing activity.', notices: 'Move-out dates, turnover plans, and upcoming availability.', 'pending-inquiries': 'Renter inquiries awaiting a response.', 'pending-tours': 'Tour requests awaiting confirmation.', applications: 'Rental applications for your listings.', maintenance: 'Repair requests from residents and building announcements.', team: 'Staff roles, permissions, and property access.', leases: 'Lease terms, signatures, and renewal offers.' }
+  const section = page.includes('inquiries') ? 'inquiries' : page.includes('tours') ? 'tours' : page === 'applications' ? 'applications' : page === 'maintenance' ? 'maintenance' : page === 'team' ? 'team' : page === 'leases' ? 'leases' : 'listings'
   const pendingOnly = page.startsWith('pending-')
   useEffect(() => { document.title = `${labels[page]} | Property management` }, [page])
 
   return <main id="main-content" tabIndex={-1} className="ops-main">
     <aside className="ops-sidebar" aria-label="Manager workspace navigation"><div className="ops-organization"><span className="ops-organization-icon"><Icon name="home" /></span><div><strong>Property management</strong><span>Seattle portfolio</span></div></div>
-      <nav aria-label="Manager tools">{(['listings', 'inquiries', 'tours'] as const).map((item) => <Link key={item} to={managerPaths[item]} aria-current={section === item && page !== 'not-found' ? 'page' : undefined}><Icon name={item === 'listings' ? 'list' : item === 'inquiries' ? 'inbox' : 'calendar'} /><span>{labels[item]}</span><b>{item === 'listings' ? listings.length : item === 'inquiries' ? pendingInquiries.length : pendingTours.length}</b></Link>)}</nav>
-      <div className="ops-sidebar-links"><Link to="/account/personal">Account settings<Icon name="arrow" /></Link><Link to="/listings">Renter site<Icon name="arrow" /></Link></div>
+      <nav aria-label="Manager tools">{(['listings', 'inquiries', 'tours', 'applications', 'leases', 'maintenance', 'team'] as const).map((item) => <Link key={item} to={managerPaths[item]} aria-current={section === item && page !== 'not-found' ? 'page' : undefined}><Icon name={item === 'listings' ? 'list' : item === 'inquiries' ? 'inbox' : item === 'tours' ? 'calendar' : item === 'applications' ? 'edit' : item === 'leases' ? 'verified' : item === 'maintenance' ? 'home' : 'lock'} /><span>{labels[item]}</span><b>{item === 'listings' ? listings.length : item === 'inquiries' ? pendingInquiries.length : item === 'tours' ? pendingTours.length : item === 'applications' ? applications.filter((application) => openStatuses.includes(application.status)).length : item === 'team' ? team.length : item === 'leases' ? leases.filter(needsAction).length : requests.filter((request) => request.status === 'Open' || request.status === 'In Progress').length}</b></Link>)}</nav>
+      <div className="ops-sidebar-links"><Link to="/business/pine-street-homes">Business profile<Icon name="arrow" /></Link><Link to="/account/personal">Account settings<Icon name="arrow" /></Link><Link to="/listings">Renter site<Icon name="arrow" /></Link></div>
     </aside>
     <div id="ops-content" className="ops-content"><header className="ops-heading"><div><span className="ops-breadcrumb">Management / {labels[page]}</span><h1 tabIndex={-1}>{labels[page]}</h1>{page in descriptions && <p className="ops-page-description">{descriptions[page as keyof typeof descriptions]}</p>}</div>
       <div className="ops-heading-actions">
@@ -59,6 +74,10 @@ export function ManagerWorkspace({ listings, inquiries, tours, notice, onDismiss
         <section className="ops-panel ops-schedule-panel" aria-labelledby="ops-schedule-title"><div className="ops-panel-title"><h2 id="ops-schedule-title">Upcoming tours</h2><button onClick={() => goTo('tours')}>View all<Icon name="arrow" /></button></div><ul>{tours.slice(0, 3).map((tour) => { const listing = listings.find((item) => item.id === tour.listingId); return <li key={tour.id}><span className="ops-date"><strong>{tour.day}</strong>{tour.month}</span><div><strong>{tour.name}</strong><span>{listing ? unitLabel(listing) : 'Listing unavailable'}</span><small>{tour.time}</small></div><button className={`ops-tag ${tour.confirmed ? '' : 'needs-action'}`} onClick={() => onTour(tour)} aria-label={`Review tour with ${tour.name}`}>{tour.confirmed ? 'Confirmed' : 'Confirm'}</button></li> })}</ul></section>
         </div>
       </> : page === 'vacant' || page === 'notices' ? <ManagerUnitReport key={page} kind={page} listings={listings} inquiries={inquiries} tours={tours} onEdit={onEdit} onActivity={openActivity} />
+        : page === 'leases' ? <ManagerLeases leases={leases} onSign={onLeaseSign} />
+        : page === 'team' ? <ManagerTeam team={team} onAdd={onTeamAdd} onRemove={onTeamRemove} />
+        : page === 'maintenance' ? <ManagerMaintenance requests={requests} onUpdate={onRequestUpdate} />
+        : page === 'applications' ? <ManagerApplications applications={applications} listings={listings} onStatus={onApplicationStatus} onNote={onApplicationNote} />
         : section === 'inquiries' || section === 'tours' ? <ManagerWorkQueues key={page} section={section} listings={listings} inquiries={inquiries} tours={tours} listingId={listingId} onListing={(id) => goTo(page as 'inquiries' | 'tours' | 'pending-inquiries' | 'pending-tours', id)} pendingOnly={pendingOnly} onClear={() => goTo(section)} onInquiry={onInquiry} onTour={onTour} />
           : <section className="ops-panel ops-empty"><h2>Page not found</h2><p>Use the manager navigation or return to your listings.</p><Link className="button" to={managerPaths.listings}>Go to listings</Link></section>}
       <div className={`manager-notice ${notice ? 'has-notice' : ''}`} role="status">{notice}{notice && <button aria-label="Dismiss notification" onClick={onDismiss}><Icon name="close" /></button>}</div>

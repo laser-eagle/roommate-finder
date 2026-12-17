@@ -19,7 +19,7 @@ export function SiteHeader({ savedCount }: { savedCount: number }) {
   const { account, status, logout } = useSession()
   const menuButton = useRef<HTMLButtonElement>(null)
   const pathname = location.pathname.replace(/\/+$/, '') || '/'
-  const isHome = pathname === '/' || pathname.startsWith('/listings/') || isCreateListingPath(pathname)
+  const isHome = pathname.startsWith('/listings/') || isCreateListingPath(pathname)
 
   async function signOut() {
     setSigningOut(true)
@@ -41,7 +41,7 @@ export function SiteHeader({ savedCount }: { savedCount: number }) {
       <div className="container header-inner" onKeyDown={(event) => {
         if (event.key === 'Escape') { setOpenAt(null); menuButton.current?.focus() }
       }}>
-        <Link className="wordmark" to="/listings">roommate finder<span aria-hidden="true">.</span></Link>
+        <Link className="wordmark" to="/">roommate finder<span aria-hidden="true">.</span></Link>
         <button ref={menuButton} className="menu-button" aria-controls="site-navigation" aria-expanded={open}
           onClick={() => setOpenAt(open ? null : location.key)}>
           {open ? 'Close' : 'Menu'}<Icon name={open ? 'close' : 'menu'} />
@@ -56,7 +56,7 @@ export function SiteHeader({ savedCount }: { savedCount: number }) {
           ))}
           {account ? <>
             <Link to="/managers" aria-current={/^\/managers(\/|$)/.test(pathname) ? 'page' : undefined}>For managers</Link>
-            <Link to="/saved" className="account-start" aria-current={pathname === '/saved' ? 'page' : undefined}>
+            <Link to="/saved" className="account-start" aria-current={pathname === '/saved' || pathname === '/shortlist' ? 'page' : undefined}>
               <Icon name="heart" filled={savedCount > 0} />Saved{savedCount > 0 && <span className="saved-count">{savedCount}</span>}
             </Link>
             <button type="button" className="header-signout" onClick={signOut} disabled={signingOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>

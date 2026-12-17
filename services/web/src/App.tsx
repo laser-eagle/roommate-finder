@@ -15,6 +15,13 @@ import { ListingDetailView } from './features/listing-detail/ListingDetailView'
 import { ManagersView } from './features/managers/ManagersView'
 import type { ManagedListing } from './features/managers/managers.mock'
 import { useRouteFocus } from './navigation'
+import { WelcomeView } from './features/auth/WelcomeView'
+import { BusinessProfileView } from './features/business/BusinessProfileView'
+import { ShortlistView } from './features/shortlist/ShortlistView'
+import { ApplicationFormView } from './features/applications/ApplicationFormView'
+import { ApplicationsView } from './features/applications/ApplicationsView'
+import { HouseholdView } from './features/household/HouseholdView'
+import { AdminView } from './features/admin/AdminView'
 
 export default function App() {
   const { pathname, search } = useLocation()
@@ -29,11 +36,12 @@ export default function App() {
   return <>
     <SiteHeader savedCount={savedHomes.savedIds.length} />
     <Routes>
-      <Route path="/" element={detail} />
+      <Route path="/" element={<WelcomeView />} />
       <Route path="/listings" element={discover('listings')} />
       <Route path="/listings/:listingId" element={detail} />
       <Route path="/roommates" element={discover('roommates')} />
       <Route path="/community" element={discover('community')} />
+      <Route path="/business/:businessId?" element={<BusinessProfileView key={pathname} />} />
       <Route path="/login" element={<LoginView destination={loginDestination()} />} />
       <Route path="/signup" element={<SignupView key={search} />} />
       <Route path="/verify-email" element={<VerifyEmailView key={search} />} />
@@ -43,6 +51,11 @@ export default function App() {
         <Route path="/account/*" element={account && <AccountsView key={account.accountUuid} identity={account} />} />
         <Route path="/saved" element={discover('saved')} />
         <Route path="/saved/*" element={detail} />
+        <Route path="/shortlist" element={<ShortlistView />} />
+        <Route path="/listings/:listingId/apply" element={<ApplicationFormView key={pathname} />} />
+        <Route path="/applications" element={<ApplicationsView />} />
+        <Route path="/household" element={<HouseholdView />} />
+        <Route path="/admin/*" element={<AdminView />} />
         <Route element={<ListingManagement key={account?.accountUuid} />}>
           <Route path="/managers/*" element={<ManagerPage />} />
           <Route path={createListingPath} element={<CreateDraft />} />

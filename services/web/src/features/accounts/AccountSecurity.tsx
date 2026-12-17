@@ -3,11 +3,14 @@ import { useNavigate } from 'react-router'
 import { PreviewDialog } from '../../components/PreviewDialog/PreviewDialog'
 import { AccountSaveBar, AccountToggle } from './AccountControls'
 import { useSession } from './browser-session'
+import { StudentBadge } from '../../components/StudentBadge/StudentBadge'
+import type { StudentVerification } from './studentVerification.mock'
 
-export function AccountSecurity({ email, visible, dirty, onChange, onSave, onDiscard }: {
+export function AccountSecurity({ email, visible, dirty, onChange, onSave, onDiscard, student, onVerifyStudent }: {
   email: string
   visible: boolean; dirty: boolean; onChange: (visible: boolean) => void
   onSave: () => void; onDiscard: () => void
+  student: StudentVerification | null; onVerifyStudent: () => void
 }) {
   const { logout } = useSession()
   const navigate = useNavigate()
@@ -31,6 +34,9 @@ export function AccountSecurity({ email, visible, dirty, onChange, onSave, onDis
     <form className="account-panel" aria-labelledby="account-section-heading" onSubmit={(event) => { event.preventDefault(); onSave() }}>
       <div className="account-form-content">
         <div className="account-security-block"><h3>Sign-in email</h3><p className="small muted">{email}</p></div>
+        <div className="account-security-block"><h3>Student verification</h3>{student
+          ? <><StudentBadge detail={student.school} /><p className="small muted">Expires {student.expires}.</p></>
+          : <><p className="small muted">Verify your enrollment with your campus email to get a verified student badge.</p><button type="button" className="button" onClick={onVerifyStudent}>Verify student status</button></>}</div>
         <AccountToggle title="Show my profile" description="Let signed-in members view your profile." checked={visible} onChange={onChange} />
         <div className="account-private-details"><h3>Private information</h3><p className="small muted">Your full name, email address, and housing preferences are not included in your public profile.</p></div>
         <div className="account-session"><span className="account-session-icon" aria-hidden="true">↳</span><div><h3>Current session</h3><p className="small muted">This browser</p></div><span className="account-status">Active now</span></div>

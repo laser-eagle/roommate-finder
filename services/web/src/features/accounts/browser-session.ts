@@ -44,7 +44,8 @@ export async function logout(scope: SignOutScope = 'this-device'): Promise<void>
 }
 
 export function isPrivatePath(path: string): boolean {
-  return /^\/(account|saved|managers)(\/|$)/i.test(path) || isCreateListingPath(path.toLowerCase())
+  return /^\/(account|saved|managers|shortlist|applications|household|admin)(\/|$)/i.test(path)
+    || /^\/listings\/[^/]+\/apply\/?$/i.test(path) || isCreateListingPath(path.toLowerCase())
 }
 
 function appPagePath(url: URL): string | null {
